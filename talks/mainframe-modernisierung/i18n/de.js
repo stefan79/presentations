@@ -105,7 +105,7 @@ window.I18N.de = [
 
           <!-- The ten objection chips — one DOM set. They start scattered (chaos) and MOVE to their column on the fragment step. -->
           <span class="qchip mchip m1">„Ein Mainframe ist zu groß dafür."</span>
-          <span class="qchip mchip m2">„Sind Spezifikation und Tests vollständig?"</span>
+          <span class="qchip mchip m2">„Wir haben keine vollständige Spezifikation."</span>
           <span class="qchip mchip m3">„Halluziniert."</span>
           <span class="qchip mchip m4">„Unklare Kosten."</span>
           <span class="qchip mchip m5">„Sloppy."</span>
@@ -242,7 +242,7 @@ window.I18N.de = [
         <aside class="notes">Nach „Code allein migrieren wir nie": wie wir es stattdessen tun — die Übergangsarchitektur nach dem Strangler-Muster. Fassade/Router schaltet je Bereich auf Neu; die CDC-Naht hält beide Datenbestände aktuell; Adapter überbrücken. Overlap ist per Bereich, nicht bestandsweit. ~1,5 min.</aside>
           <div class="takeaway"><span class="tk-label">Takeaway</span><span class="tk-text">Beide Systeme laufen parallel. Der Umstieg wird reversibel statt zum Stichtagsrisiko.</span></div>`,
 
-/* 11 */ `<span class="qchip answer">„Sind Spezifikation und Tests vollständig?"</span>
+/* 11 */ `<span class="qchip answer">„Wir haben keine vollständige Spezifikation."</span>
         <h2 class="title">Ein Graph aus Technik und <span class="ac">Fachlogik</span></h2>
 
         <div class="graph" id="g5" style="height:330px; margin-top:6px;">
@@ -254,8 +254,8 @@ window.I18N.de = [
           <span class="fragment" data-fragment-index="1" data-conn aria-hidden="true" style="position:absolute;width:0;height:0;"></span>
 
           <!-- panel labels -->
-          <div class="gband" style="top:0; left:2%; color:var(--epam-blue);">Technik — Estate Scanner (aus Code)</div>
-          <div class="gband fragment" data-fragment-index="0" style="top:0; left:56%; color:var(--epam-accent);">Fachlichkeit — FINIUS (aus Spezifikationen)</div>
+          <div class="gband" style="top:0; left:2%; color:var(--epam-blue); line-height:1.22;">Technik — deterministisch aus dem Bestand<br><span style="font-size:9px; font-weight:500; color:var(--epam-subtle); letter-spacing:0.01em;">Estate Scanner · Code · Call Graphs · Datenzugriffe · Jobs · Schnittstellen</span></div>
+          <div class="gband fragment" data-fragment-index="0" style="top:0; left:56%; color:var(--epam-accent); line-height:1.22;">Fachlogik — aus vorhandener Evidenz rekonstruiert<br><span style="font-size:9px; font-weight:500; color:var(--epam-subtle); letter-spacing:0.01em;">FINIUS · Tickets · Verhalten · Menschen · vorhandene Doku · Code</span></div>
 
           <!-- technical nodes (left) — incl. terminal + java dependencies -->
           <div class="gnode gtech" data-g="terminal" style="left:8%;  top:85px;"><span class="ty">Terminal 3270</span><b>Sachbearbeiter</b></div>
@@ -271,17 +271,22 @@ window.I18N.de = [
           <div class="gnode gbiz fragment" data-fragment-index="0" data-g="bs" style="left:65%; top:92px;"><span class="ty">Business Service</span><b>Beitrag berechnen</b></div>
           <div class="gnode gbiz fragment" data-fragment-index="0" data-g="boV" style="left:90%; top:150px;"><span class="ty">Business Object</span><b>Vertrag</b></div>
           <div class="gnode gbiz fragment" data-fragment-index="0" data-g="boK" style="left:65%; top:255px;"><span class="ty">Business Object</span><b>Kunde</b></div>
-          <div class="gnode gbiz fragment" data-fragment-index="0" data-g="rq" style="left:90%; top:268px;"><span class="ty">Requirement</span><b>Rundung §4</b></div>
+          <div class="gnode gbiz fragment" data-fragment-index="0" data-g="rq" style="left:90%; top:268px;"><span class="ty">Fachregel</span><b>Rundung §4</b></div>
         </div>
-        <div class="sup-line" style="text-align:center; margin-top:6px;"><span style="color:#5B6875;">──</span> technische Abhängigkeit &nbsp;·&nbsp; <span style="color:var(--epam-accent);">╌ ╌</span> Quellenverweis — FINIUS verbindet Technik und Fachlichkeit</div>
+        <div class="sup-line" style="text-align:center; margin-top:6px;"><span style="color:#5B6875;">──</span> technische Abhängigkeit &nbsp;·&nbsp; <span style="color:var(--epam-accent);">╌ ╌</span> Quellenverweis — FINIUS verbindet Technik und Fachlogik</div>
 
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:12px;">
-          <div class="body-line" style="max-width:70%;">Im Graphen steht nicht nur Code. Jeder Knoten, jede Kante trägt ihren <span class="ac">Quellenverweis</span> <span class="sh">(Citation)</span>, vollständig und widerspruchsfrei.</div>
-          <div><span class="xref">aus fünf Zeugen gespeist</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-top:12px;">
+          <div style="max-width:66%;">
+            <div class="body-line">Im Graphen steht nicht nur, was technisch existiert — wir verknüpfen es mit dem, was wir über seine <span class="ac">fachliche Bedeutung</span> belegen können.</div>
+            <div class="body-line" style="margin-top:8px;">Jede fachliche Aussage bleibt mit ihrer <span class="ac">Quelle</span> verbunden. Lücken und Widersprüche werden sichtbar — sie werden nicht von der KI aufgefüllt.</div>
+          </div>
+          <div style="border:1px solid rgba(0,201,167,0.42); background:rgba(0,201,167,0.06); border-radius:10px; padding:8px 14px; min-width:252px;">
+            <div style="font-family:var(--r-heading-font); font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--epam-accent); margin-bottom:5px;">Fünf Zeugen der Fachlichkeit</div>
+            <div style="font-size:14px; color:#C9D1D9; line-height:1.45;">Code · Laufzeitverhalten · Tickets · Doku · Menschen</div>
+          </div>
         </div>
-        <div class="body-line" style="margin-top:8px;">Beim Abgleich prüfen wir, wie genau Spezifikation und Code übereinstimmen — <span class="ac">Abweichungen fallen früh auf</span> und wir beginnen früh, sie zu beheben.</div>
-        <aside class="notes">Der Graph ist nicht nur Code: der Estate Scanner liest die Technik (JCL, COBOL, CICS, DB2, VSAM, MQ) und ihre Interaktionen; FINIUS extrahiert Business Services, Business Objects und Anforderungen aus den Spezifikationen und verbindet sie. Der Abgleich der beiden Graphen validiert, wie gut Spezifikation und Code übereinstimmen — Diskrepanzen werden früh sichtbar und früh behoben. Das adressiert die Sorge, ob Spezifikation und Tests vollständig sind. ~1,5 min.</aside>
-          <div class="takeaway"><span class="tk-label">Takeaway</span><span class="tk-text">Erst wenn Technik und Regeln verknüpft sind, ist der Bestand verstanden.</span></div>`,
+        <aside class="notes">Anschluss an „Code ist keine Spezifikation": Code ist nicht wertlos — technische Fakten (Aufrufe, Abhängigkeiten, Datenzugriffe, Jobs, Schnittstellen) extrahieren wir deterministisch aus dem Bestand (Estate Scanner, Call Graphs, CICS/JCL, MQ, DB2/VSAM). Für die Fachlichkeit ist Code nur einer von mehreren Zeugen: er zeigt, WAS passiert, aber nicht zuverlässig, WARUM es so gewollt ist. Deshalb ein gemeinsamer Graph — links deterministisch ermittelte Technik, rechts aus Evidenz rekonstruierte Fachlogik (fünf Zeugen: Code, Laufzeitverhalten, Tickets/Fehlerhistorie, vorhandene Doku, Menschen/Tribal Knowledge). Jede fachliche Aussage behält ihren Quellenverweis; Lücken und Widersprüche werden sichtbar statt von der KI aufgefüllt. Adressiert die Sorge: keine vollständige Spezifikation. ~1,5 min.</aside>
+          <div class="takeaway"><span class="tk-label">Takeaway</span><span class="tk-text">Erst wenn technische Fakten und belegte Fachlogik verbunden sind, ist der Bestand verstanden.</span></div>`,
 
 /* 12 */ `<h2 class="title">Der Graph bestimmt die <span class="ac">Reihenfolge der Wellen</span></h2>
         <div style="display:flex; gap:20px; margin-top:12px; align-items:flex-start;">
@@ -320,7 +325,7 @@ window.I18N.de = [
             <div class="sup-line" style="font-style:italic; margin:4px 0 8px;">klassisch: Assessment &amp; Discovery</div>
             <span class="qchip" style="display:block; font-size:12px; padding:5px 9px; margin-bottom:4px;">„Ein Mainframe ist zu groß dafür."</span>
             <div class="sup-line" style="margin:2px 0 8px; color:var(--epam-accent);">→ Übergangsarchitektur, Schnitt in Wellen</div>
-            <span class="qchip" style="display:block; font-size:12px; padding:5px 9px; margin-bottom:4px;">„Sind Spezifikation und Tests vollständig?"</span>
+            <span class="qchip" style="display:block; font-size:12px; padding:5px 9px; margin-bottom:4px;">„Wir haben keine vollständige Spezifikation."</span>
             <div class="sup-line" style="margin:2px 0 8px; color:var(--epam-accent);">→ Estate Scanner: Regeln, Tests, Simulationen</div>
             <div style="margin-top:auto"><div class="chip" style="display:block; font-size:12px; border-color:var(--epam-accent); background:rgba(0,201,167,0.08); color:var(--epam-accent);">Ergebnis: Landkarte · Wellen · Regeln · Testgerüst</div></div>
           </div>
@@ -549,7 +554,7 @@ window.I18N.de = [
             <div class="sup-line" style="font-style:italic; margin:4px 0 8px;">klassisch: Assessment &amp; Discovery</div>
             <span class="qchip" style="display:block; font-size:12px; padding:5px 9px; margin-bottom:4px;">„Ein Mainframe ist zu groß dafür."</span>
             <div class="sup-line" style="margin:2px 0 8px; color:var(--epam-accent);">→ Übergangsarchitektur, Schnitt in Wellen</div>
-            <span class="qchip" style="display:block; font-size:12px; padding:5px 9px; margin-bottom:4px;">„Sind Spezifikation und Tests vollständig?"</span>
+            <span class="qchip" style="display:block; font-size:12px; padding:5px 9px; margin-bottom:4px;">„Wir haben keine vollständige Spezifikation."</span>
             <div class="sup-line" style="margin:2px 0 8px; color:var(--epam-accent);">→ Estate Scanner: Regeln, Tests, Simulationen</div>
             <div style="margin-top:auto"><div class="chip" style="display:block; font-size:12px; border-color:var(--epam-accent); background:rgba(0,201,167,0.08); color:var(--epam-accent);">Ergebnis: Landkarte · Wellen · Regeln · Testgerüst</div></div>
           </div>
@@ -824,7 +829,7 @@ window.I18N.de = [
             <div class="sup-line" style="font-style:italic; margin:4px 0 8px;">klassisch: Assessment &amp; Discovery</div>
             <span class="qchip" style="display:block; font-size:12px; padding:5px 9px; margin-bottom:4px;">„Ein Mainframe ist zu groß dafür."</span>
             <div class="sup-line" style="margin:2px 0 8px; color:var(--epam-accent);">→ Übergangsarchitektur, Schnitt in Wellen</div>
-            <span class="qchip" style="display:block; font-size:12px; padding:5px 9px; margin-bottom:4px;">„Sind Spezifikation und Tests vollständig?"</span>
+            <span class="qchip" style="display:block; font-size:12px; padding:5px 9px; margin-bottom:4px;">„Wir haben keine vollständige Spezifikation."</span>
             <div class="sup-line" style="margin:2px 0 8px; color:var(--epam-accent);">→ Estate Scanner: Regeln, Tests, Simulationen</div>
             <div style="margin-top:auto"><div class="chip" style="display:block; font-size:12px; border-color:var(--epam-accent); background:rgba(0,201,167,0.08); color:var(--epam-accent);">Ergebnis: Landkarte · Wellen · Regeln · Testgerüst</div></div>
           </div>
@@ -978,7 +983,7 @@ window.I18N.de = [
             <div class="sup-line" style="font-style:italic; margin:4px 0 8px;">klassisch: Assessment &amp; Discovery</div>
             <span class="qchip" style="display:block; font-size:12px; padding:5px 9px; margin-bottom:4px;">„Ein Mainframe ist zu groß dafür."</span>
             <div class="sup-line" style="margin:2px 0 8px; color:var(--epam-accent);">→ Übergangsarchitektur, Schnitt in Wellen</div>
-            <span class="qchip" style="display:block; font-size:12px; padding:5px 9px; margin-bottom:4px;">„Sind Spezifikation und Tests vollständig?"</span>
+            <span class="qchip" style="display:block; font-size:12px; padding:5px 9px; margin-bottom:4px;">„Wir haben keine vollständige Spezifikation."</span>
             <div class="sup-line" style="margin:2px 0 8px; color:var(--epam-accent);">→ Estate Scanner: Regeln, Tests, Simulationen</div>
             <div style="margin-top:auto"><div class="chip" style="display:block; font-size:12px; border-color:var(--epam-accent); background:rgba(0,201,167,0.08); color:var(--epam-accent);">Ergebnis: Landkarte · Wellen · Regeln · Testgerüst</div></div>
           </div>
