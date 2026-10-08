@@ -131,8 +131,8 @@
         </aside>
       </section>
 
-      <!-- ═══════════════════════ 01 / 11 — current state / baseline ═══════════════════════ -->
-      <section data-marker="01 / 11">
+      <!-- ═══════════════════════ 01 / 12 — current state / baseline ═══════════════════════ -->
+      <section data-marker="01 / 12">
         <h2 class="title">What we have assessed <span class="ac">so far</span></h2>
         <div class="km">A report describing the schema of these systems &mdash; with a mapping to the marketplace requirements and to the six semantic layers of data.</div>
 
@@ -140,7 +140,7 @@
           <div style="flex:1.05;">
             <div class="lh"><span class="dot" style="background:var(--l-phys);"></span>Sources reviewed</div>
             <ul class="clean">
-              <li><b>DDEx</b> &mdash; data-exchange export projection</li>
+              <li><b>DEx</b> &mdash; data-exchange export projection</li>
               <li><b>Collibra</b> &mdash; business glossary &amp; catalog</li>
               <li><b>Ingestion layer</b> &mdash; pipelines and their metadata</li>
               <li><b>Data models in PowerDesigner</b> &mdash; soon to be replaced by <b>erwin</b></li>
@@ -164,11 +164,11 @@
 
         <div class="cap">The current baseline &mdash; the six semantic layers follow.</div>
 
-        <aside class="notes">Current state we are working from. Assessed so far: DDEx, Collibra, the ingestion layer and its metadata, and data models built in PowerDesigner (migration to erwin is planned). The PowerDesigner models are exposed to Collibra, but not all data is exposed there. The deliverable to date is a report that documents the schema of these systems, maps it to the marketplace requirements, and maps it to the six semantic-layer dimensions assessed over the next slides.</aside>
+        <aside class="notes">Current state we are working from. Assessed so far: DEx, Collibra, the ingestion layer and its metadata, and data models built in PowerDesigner (migration to erwin is planned). The PowerDesigner models are exposed to Collibra, but not all data is exposed there. The deliverable to date is a report that documents the schema of these systems, maps it to the marketplace requirements, and maps it to the six semantic-layer dimensions assessed over the next slides.</aside>
       </section>
 
-      <!-- ═══════════════════════ 02 / 11 ═══════════════════════ -->
-      <section data-marker="02 / 11">
+      <!-- ═══════════════════════ 02 / 12 ═══════════════════════ -->
+      <section data-marker="02 / 12">
         <h2 class="title">Six semantic layers enable <span class="ac">different kinds of prompts</span></h2>
         <div class="km">A useful business answer can depend on several layers at once &mdash; these are distinct responsibilities, not sequential stages.</div>
 
@@ -177,7 +177,7 @@
           <tbody>
             <tr><td><b style="border-left:4px solid var(--l-phys); padding-left:9px; display:inline-block;">Physical</b></td><td>Assets, schemas and delivery interfaces</td><td><span class="q">&ldquo;Which tables and interfaces hold account identifiers and currency?&rdquo;</span></td></tr>
             <tr><td><b style="border-left:4px solid var(--l-biz); padding-left:9px; display:inline-block;">Business</b></td><td>Definitions, classifications and relationships</td><td><span class="q">&ldquo;What counts as a deposit, and how does it relate to accounts?&rdquo;</span></td></tr>
-            <tr><td><b style="border-left:4px solid var(--l-ana); padding-left:9px; display:inline-block;">Analytical</b></td><td>Metrics, grain, units and reporting time</td><td><span class="q">&ldquo;What is total deposit balance by currency at quarter end?&rdquo;</span></td></tr>
+            <tr><td><b style="border-left:4px solid var(--l-ana); padding-left:9px; display:inline-block;">Analytical</b></td><td>Metrics, grain, units and reporting time</td><td><span class="q">&ldquo;How to determine the total deposit balance by currency at quarter end?&rdquo;</span></td></tr>
             <tr><td><b style="border-left:4px solid var(--l-qry); padding-left:9px; display:inline-block;">Query</b></td><td>Keys, joins, cardinality and composition</td><td><span class="q">&ldquo;Combine deposits, accounts and positions without counting positions twice.&rdquo;</span></td></tr>
             <tr><td><b style="border-left:4px solid var(--l-gov); padding-left:9px; display:inline-block;">Governance</b></td><td>Accountability, permitted use and protection</td><td><span class="q">&ldquo;Can my team use this customer view, and what requires masking?&rdquo;</span></td></tr>
             <tr><td><b style="border-left:4px solid var(--l-evi); padding-left:9px; display:inline-block;">Evidence</b></td><td>Sources, versions, approval and answer trace</td><td><span class="q">&ldquo;Show the sources, definitions and rules behind this answer.&rdquo;</span></td></tr>
@@ -187,8 +187,8 @@
         <aside class="notes">Prompts illustrate the intended capability. They are not claims that today's assessed metadata can answer them. The same six layer colours recur on the assessment slides (3–5).</aside>
       </section>
 
-      <!-- ═══════════════════════ 03 / 11 ═══════════════════════ -->
-      <section data-marker="03 / 11">
+      <!-- ═══════════════════════ 03 / 12 ═══════════════════════ -->
+      <section data-marker="03 / 12">
         <h2 class="title">Physical and business metadata provide a <span class="ac">useful starting point</span></h2>
         <div class="km">Structure and terminology are documented; cross-system bindings and precise relationship meaning remain partial.</div>
 
@@ -216,13 +216,13 @@
         </div>
 
         <div class="tk-strip"><b>Validate</b> the path from enterprise concept to physical field &mdash; identity, meaning and version.</div>
-        <div class="fn">Provisional support in reviewed metadata models; not measured data completeness. No aggregate score.</div>
+        <div class="fn">Scores assessed from the metadata in Collibra, DEx and the Ingestion Layer &mdash; how each was derived is documented in the published paper.</div>
 
-        <aside class="notes">Evidence combines Collibra, the DEX export projection, the Deposit logical structure and ingestion documentation. Native modelling files and deployed schemas were not part of this assessment. The paper does not credit FIBO alignment as an established capability. Scale: 0 none · 2 isolated · 4 coherent but partial · 6 substantial with unresolved rules · 8 most concepts connected · 10 complete and unambiguous.</aside>
+        <aside class="notes">Evidence combines Collibra, the DEx export projection, the Deposit logical structure and ingestion documentation. Native modelling files and deployed schemas were not part of this assessment. The paper does not credit FIBO alignment as an established capability. Scale: 0 none · 2 isolated · 4 coherent but partial · 6 substantial with unresolved rules · 8 most concepts connected · 10 complete and unambiguous.</aside>
       </section>
 
-      <!-- ═══════════════════════ 04 / 11 ═══════════════════════ -->
-      <section data-marker="04 / 11">
+      <!-- ═══════════════════════ 04 / 12 ═══════════════════════ -->
+      <section data-marker="04 / 12">
         <h2 class="title">Calculations and joins still require <span class="ac">explicit rules</span></h2>
         <div class="km">Described fields and relationships provide inputs for analysis; dependable execution needs additional contracts.</div>
 
@@ -250,13 +250,13 @@
         </div>
 
         <div class="tk-strip"><b>Confirm</b> counting units, formulas, keys, cardinality and time before generating calculations or combined views.</div>
-        <div class="fn">Ratings assess reviewed model support. &ldquo;Not assessed&rdquo; means essential evidence remains unreviewed.</div>
+        <div class="fn">Scores assessed from the metadata in Collibra, DEx and the Ingestion Layer &mdash; how each was derived is documented in the published paper.</div>
 
         <aside class="notes">Model files may contribute declared keys and relationships. FIBO navigation does not establish a valid SQL join, an approved metric or a cross-product composition rule.</aside>
       </section>
 
-      <!-- ═══════════════════════ 05 / 11 ═══════════════════════ -->
-      <section data-marker="05 / 11">
+      <!-- ═══════════════════════ 05 / 12 ═══════════════════════ -->
+      <section data-marker="05 / 12">
         <h2 class="title">Governed answers need <span class="ac">connected policies and evidence</span></h2>
         <div class="km">Ownership and policy context are documented more strongly than enforcement and answer traceability.</div>
 
@@ -284,56 +284,85 @@
         </div>
 
         <div class="tk-strip"><b>Connect</b> definitions and mappings to accountable owners, applicable policy and an explainable answer path.</div>
-        <div class="fn">Provisional metadata-model assessment; data population and operational enforcement require separate verification.</div>
+        <div class="fn">Scores assessed from the metadata in Collibra, DEx and the Ingestion Layer &mdash; how each was derived is documented in the published paper.</div>
 
         <aside class="notes">This concerns support in the reviewed material. It does not assert that permissions, lineage or approval processes are absent elsewhere in the bank.</aside>
       </section>
 
-      <!-- ═══════════════════════ 06 / 11 ═══════════════════════ -->
-      <section data-marker="06 / 11">
-        <h2 class="title">Model files may contain the missing <span class="ac">physical-to-enterprise links</span></h2>
-        <div class="km">Explore the relationships already maintained by PowerDesigner/erwin modellers and enterprise data owners.</div>
+      <!-- ═══════════════════════ 06 / 12 — linkage already in the models ═══════════════════════ -->
+      <section data-marker="06 / 12">
+        <h2 class="title">The models already carry the <span class="ac">linkage we need</span></h2>
+        <div class="km">The Erwin/PowerDesigner exports hold more relationships than the catalog shows &mdash; physical models link to the ELDM, which is modelled on the EDM and FIBO.</div>
 
         <div style="display:flex; gap:28px; align-items:center;">
           <ul class="clean" style="flex:1.05;">
-            <li><span class="lbl">Reported practice:</span> physical models reference the ELM and EDM.</li>
-            <li><span class="lbl">Hypothesis:</span> the ELM follows FIBO; explicit concept mappings need verification.</li>
-            <li><span class="lbl">Explore directly:</span> model objects, enterprise IDs, logical/physical mappings, relationships, extensions and versions.</li>
-            <li><span class="lbl">Test:</span> can these references be reconciled with catalogued physical assets and products?</li>
+            <li><span class="lbl">Already exported:</span> the models carry <b>physical &rarr; ELDM &rarr; EDM / FIBO</b> linkage &mdash; richer than what reaches Collibra today.</li>
+            <li><span class="lbl">Heard from the Enterprise Data Team:</span> they model on <b>FIBO</b>.</li>
+            <li><span class="lbl">Validate:</span> inspect specific <b>PowerDesigner / Erwin</b> examples to see how far FIBO modelling goes and confirm the value hypothesis.</li>
+            <li><span class="lbl">Goal:</span> a <b>complete FIBO ontology</b> to dock the data products onto &mdash; enabling richer navigation.</li>
           </ul>
 
           <div style="flex:0.95;">
             <div class="flow" style="gap:6px;">
               <div class="node"><span class="ty">deployed</span>Physical model</div>
               <div class="conn"><span class="g">&rarr;</span><span class="c">links to;<br>inspect files</span></div>
-              <div class="node teal"><span class="ty">ELDM &middot; in PowerDesigner</span>Enterprise logical<br>data model</div>
+              <div class="node teal"><span class="ty">ELDM &middot; Erwin / PowerDesigner</span>Enterprise logical<br>data model</div>
               <div class="conn"><span class="g">&rarr;</span><span class="c">modelled on;<br>verify mapping</span></div>
-              <div class="node gold"><span class="ty">ontology</span>FIBO</div>
+              <div class="node gold"><span class="ty">ontology</span>EDM / FIBO</div>
             </div>
-            <div class="cap" style="margin-top:16px;">PowerDesigner holds both the physical model and the enterprise logical data model.</div>
+            <div class="cap" style="margin-top:16px;">EDM classes group the ELDM models; the exported relationships are richer than the catalog view.</div>
           </div>
         </div>
 
-        <aside class="notes">Request a representative physical model, its referenced logical/enterprise models, mapping artefacts and necessary extensions. Test the available native files or supported exports directly; establish format and tool version with the modellers.
-        PowerDesigner supports model-to-model mappings; erwin documents XML model export — these product capabilities do not prove that the bank's files include usable enterprise references. SAP mapping docs: https://help.sap.com/docs/SAP_POWERDESIGNER/1c741f9f80fb4ee4b189535407dd0686/c7e268236e1b10149731f0b898974a8d.html · erwin XML export: https://bookshelf.quest.com/bookshelf/9.8.00/Bookshelf_Files/HTML/erwin%20Help/Save_a_Model_in_XML_Format_XML_Export.html
-        Confirm what ELM and EDM mean locally and how they relate. The supplied FIBO notes use ELDM; do not assume all three names identify the same artefact. A FIBO-inspired logical model may have no explicit FIBO URIs; any reconstructed alignment would require separate review.</aside>
+        <aside class="notes">The exported Erwin/PowerDesigner models carry physical-to-logical links and ELDM-to-FIBO modelling that the catalog does not fully surface today. The Enterprise Data Team has told us they model on FIBO. Next step: inspect specific PowerDesigner/Erwin examples to understand the extent of FIBO coverage and validate the value hypothesis — a complete FIBO ontology the data products dock onto, enabling richer navigation. Impacts the PoC scope (slide 11). Confirm locally what EDM (enterprise data model) and ELDM (enterprise logical data model) mean and how they relate; a FIBO-inspired logical model may carry no explicit FIBO URIs, so any reconstructed alignment needs separate review. erwin XML export: https://bookshelf.quest.com/bookshelf/9.8.00/Bookshelf_Files/HTML/erwin%20Help/Save_a_Model_in_XML_Format_XML_Export.html</aside>
       </section>
 
-      <!-- ═══════════════════════ 07 / 11 ═══════════════════════ -->
-      <section data-marker="07 / 11">
+      <!-- ═══════════════════════ 07 / 12 — why FIBO first ═══════════════════════ -->
+      <section data-marker="07 / 12">
+        <h2 class="title">Add FIBO first &mdash; <span class="ac">start with the business entities</span></h2>
+        <div class="km">Users first find the right product, then request access, then learn how to use it &mdash; so we start with business-entity navigation.</div>
+
+        <div style="display:flex; gap:30px; align-items:stretch; margin-top:4px;">
+          <div style="flex:1;">
+            <div class="lh"><span class="dot" style="background:var(--l-biz);"></span>The typical user journey</div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+              <div class="node teal" style="align-items:flex-start; text-align:left;"><span class="ty">start here &middot; first use case</span>1 &middot; Find the right data products</div>
+              <div class="conn"><span class="g">&darr;</span></div>
+              <div class="node ghost" style="align-items:flex-start; text-align:left;"><span class="ty">then</span>2 &middot; Request access</div>
+              <div class="conn"><span class="g">&darr;</span></div>
+              <div class="node ghost" style="align-items:flex-start; text-align:left;"><span class="ty">then</span>3 &middot; Understand how to use the data</div>
+            </div>
+          </div>
+
+          <div style="flex:1.12;">
+            <div class="lh"><span class="dot" style="background:var(--l-ana);"></span>Why FIBO first</div>
+            <ul class="clean">
+              <li><b>Business entities are the first use case</b> &mdash; finding the right products.</li>
+              <li>FIBO adds a <b>rich set of nodes and edges</b> we can attach further properties to &mdash; e.g. quality-check scans per column type.</li>
+              <li>Follow the <b>Enterprise Data Team's FIBO approach</b> &mdash; and show them that <b>HAL</b> gives it first-class support.</li>
+            </ul>
+            <div class="fn" style="margin-top:10px;">Other semantic layers scored lower &mdash; we include them as the model grows.</div>
+          </div>
+        </div>
+
+        <aside class="notes">Rationale for sequencing FIBO / business entities first. Users typically (1) find the right data products, (2) request access, (3) understand how to use the data; the first use case is discovery, which is a business-entity problem. FIBO gives a rich node/edge structure we can hang additional properties on (for example quality-check scan results per column type), so it is a good first layer. Acknowledge that the other categories scored lower and must be included over time. Strategically, follow the Enterprise Data Team's existing FIBO approach and demonstrate that HAL provides first-class support for it.</aside>
+      </section>
+
+      <!-- ═══════════════════════ 08 / 12 ═══════════════════════ -->
+      <section data-marker="08 / 12">
         <h2 class="title">The catalog stays primary; Neo4j adds the <span class="ac">FIBO reference</span></h2>
         <div class="km">Map the models into Knowledge Catalog; a Neo4j graph holds only the FIBO reference. One MCP layer over both serves the discovery service.</div>
 
         <div style="display:flex; align-items:center; gap:12px; margin-top:10px;">
           <!-- model sources feed the catalog -->
-          <div class="node" style="flex:0 0 150px;"><span class="ty">inputs</span>Model sources<span style="font-size:11px; color:var(--epam-subtle); font-weight:400; margin-top:4px;">physical &middot; ELDM &middot; mappings</span></div>
-          <div class="conn" style="min-width:84px;"><span class="g">&rarr;</span><span class="c">map model<br>sources in</span></div>
+          <div class="node" style="flex:0 0 172px;"><span class="ty">data sources we load</span>Inputs<span style="font-size:11px; color:var(--epam-subtle); font-weight:400; margin-top:4px;">DEx &middot; Collibra &middot; PowerDesigner &middot; Ingestion&nbsp;Layer</span></div>
+          <div class="conn" style="min-width:84px;"><span class="g">&rarr;</span><span class="c">load as<br>inputs</span></div>
 
           <!-- MCP layer wrapping Knowledge Catalog + Neo4j -->
           <div style="flex:1; border:1.5px solid var(--epam-blue); border-radius:14px; background:rgba(0,160,227,0.05); padding:11px 14px 14px;">
             <div style="font-family:var(--r-heading-font); font-weight:700; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--epam-blue); text-align:center; margin-bottom:10px;">MCP layer &middot; one interface over both stores</div>
             <div style="display:flex; gap:10px; align-items:stretch;">
-              <div class="node ghost" style="flex:1;"><span class="ty">primary &middot; use as much as possible</span>Knowledge Catalog<span style="font-size:11px; color:var(--epam-subtle); font-weight:400; margin-top:4px;">assets &middot; ELDM &middot; links to FIBO concepts</span></div>
+              <div class="node ghost" style="flex:1;"><span class="ty">primary &middot; use as much as possible</span>Knowledge Catalog<span style="font-size:11px; color:var(--epam-subtle); font-weight:400; margin-top:4px;">assets &middot; ELDM &middot; links to FIBO concepts</span><span style="font-size:10.5px; color:var(--l-ana); font-weight:600; margin-top:5px;">data sink &mdash; stores metadata, generates none of its own</span></div>
               <div class="conn" style="min-width:108px;"><span class="g">&harr;</span><span class="c">back-references &mdash;<br>navigate from<br>both sides</span></div>
               <div class="node gold" style="flex:1;"><span class="ty">FIBO map only &middot; no physical data</span>Neo4j &middot; FIBO reference<span style="font-size:11px; color:var(--epam-subtle); font-weight:400; margin-top:4px;">back-call per catalog link</span></div>
             </div>
@@ -347,13 +376,13 @@
 
         <div class="cap">Catalog-first. Neo4j holds only the FIBO reference; every catalog&ndash;FIBO link is cross-referenced both ways. Proposed PoC architecture.</div>
 
-        <aside class="notes">Catalog-first by design: map the model sources (physical assets, the enterprise logical data model and its mappings) into Knowledge Catalog and use its native support as much as possible — entries, aspects and built-in glossary-to-asset/column links.
+        <aside class="notes">Catalog-first by design: load the data sources we intend to ingest (DEx, Collibra, PowerDesigner and the ingestion layer) into Knowledge Catalog and use its native support as much as possible — entries, aspects and built-in glossary-to-asset/column links. Knowledge Catalog is a data sink: it stores metadata and generates none of its own.
         Neo4j holds only the FIBO reference ontology (the FIBO map); no physical or enterprise objects are duplicated into the graph. Every link the catalog holds from an enterprise-logical-model concept to a FIBO concept gets a back-reference node in Neo4j, and Neo4j keeps a back-call into the catalog — so a user can navigate from either side. A single MCP layer wraps the catalog and the graph and serves the discovery service.
         Validate FIBO import fidelity: Neo4j's ontology loader imports a restricted set of constructs and an imported graph does not establish complete OWL reasoning. Resolve catalog access for the requesting user before returning protected metadata; candidate mappings stay labelled candidates. Refs: FIBO OWL/RDF https://spec.edmcouncil.org/fibo/page/owl · Neo4j ontology import https://neo4j.com/labs/neosemantics/5.14/importing-ontologies/ · Google metadata model https://docs.cloud.google.com/knowledge-catalog/docs/metadata-overview</aside>
       </section>
 
-      <!-- ═══════════════════════ 08 / 11 ═══════════════════════ -->
-      <section data-marker="08 / 11">
+      <!-- ═══════════════════════ 09 / 12 ═══════════════════════ -->
+      <section data-marker="09 / 12">
         <h2 class="title">Semantic navigation answers questions that <span class="ac">technical names miss</span></h2>
         <div class="km">Return products together with the financial relationship that makes each product relevant.</div>
 
@@ -380,14 +409,14 @@
         <aside class="notes">These are proposed test questions, not demonstrated results. &ldquo;Counterparty&rdquo;, &ldquo;issuer&rdquo; and &ldquo;reference entity&rdquo; are distinct roles; sharing a party identifier does not establish the role. Actual organisation/group membership requires instance data, identifiers and effective-time rules.</aside>
       </section>
 
-      <!-- ═══════════════════════ 09 / 11 ═══════════════════════ -->
-      <section data-marker="09 / 11">
+      <!-- ═══════════════════════ 10 / 12 ═══════════════════════ -->
+      <section data-marker="10 / 12">
         <h2 class="title">The graph should also reveal <span class="ac">mapping gaps and model changes</span></h2>
         <div class="km">The same connections can help modellers and enterprise data teams inspect semantic coverage.</div>
 
         <div style="display:flex; gap:28px; align-items:flex-start;">
           <ul class="clean" style="flex:1;">
-            <li><span class="q" style="color:#fff;">&ldquo;Which ELM concepts have no reviewed mapping to a physical model or catalog entry?&rdquo;</span></li>
+            <li><span class="q" style="color:#fff;">&ldquo;Which ELDM concepts have no reviewed mapping to a physical model or catalog entry?&rdquo;</span></li>
             <li><span class="q" style="color:#fff;">&ldquo;Which mapped physical columns have an unresolved FIBO alignment?&rdquo;</span></li>
             <li><span class="q" style="color:#fff;">&ldquo;Which data products depend on an enterprise definition that changed between model versions?&rdquo;</span></li>
             <li><span class="q" style="color:#fff;">&ldquo;Show the source, model version and approval state behind this discovery result.&rdquo;</span></li>
@@ -411,60 +440,62 @@
         <aside class="notes">A missing edge may mean absent mapping, an omitted source file or an extraction problem. Coverage reports need a declared denominator and import scope. Change-impact results describe model dependencies; executed transformation lineage requires additional evidence. Model-file consumption primarily tests physical/business mapping support and source traceability; the other semantic layers retain their separate requirements.</aside>
       </section>
 
-      <!-- ═══════════════════════ 10 / 11 ═══════════════════════ -->
-      <section data-marker="10 / 11">
-        <h2 class="title">Connect the owners, inspect the models, <span class="ac">then build the PoC</span></h2>
-        <div class="km">Establish usable sources and agreed semantics before implementing the navigation experiment.</div>
+      <!-- ═══════════════════════ 11 / 12 ═══════════════════════ -->
+      <section data-marker="11 / 12">
+        <h2 class="title">Pick a few EDM classes, talk to the modellers, <span class="ac">build the PoC</span></h2>
+        <div class="km">Scope the exploration around 2&ndash;3 EDM classes and their attached ELDM models &mdash; with the Erwin/PowerDesigner modellers.</div>
 
         <div class="cards">
           <div class="card">
             <div class="ct"><span class="n">1</span> Connect to the modellers</div>
-            <div class="cl"><b>Who:</b> PowerDesigner/erwin leads</div>
-            <div class="out">&rarr; Representative model files, tool versions, referenced models/extensions and an extraction test of enterprise bindings.</div>
+            <div class="cl"><b>Who:</b> Erwin leads <span style="color:var(--epam-subtle);">(PowerDesigner is being decommissioned)</span></div>
+            <div class="out">&rarr; Representative Erwin models/exports, versions and extensions; an extraction test of the FIBO/enterprise bindings.</div>
           </div>
           <div class="card">
             <div class="ct"><span class="n">2</span> Connect to enterprise data</div>
-            <div class="cl"><b>Who:</b> ELDM owners and stewards</div>
-            <div class="out">&rarr; Confirmed terminology, model authority, actual FIBO alignment, approved mapping meanings and a reviewed question set.</div>
+            <div class="cl"><b>Who:</b> EDM / ELDM owners and stewards</div>
+            <div class="out">&rarr; Confirmed FIBO alignment, model authority, approved mapping meanings and a reviewed question set.</div>
           </div>
         </div>
 
         <!-- 1 + 2 merge into a created artefact → then the PoC -->
         <div style="display:flex; align-items:center; gap:12px; margin-top:12px;">
           <div style="flex:1; border:1px solid rgba(0,201,167,0.5); background:rgba(0,201,167,0.07); border-radius:10px; padding:10px 14px; font-size:14px; color:#E6E9ED; line-height:1.3;">
-            <b style="color:var(--epam-accent);">1 + 2 &rarr; we create:</b> an <b>Enterprise Logical Data Model ontology</b> in PowerDesigner &mdash; the document we produce.
+            <b style="color:var(--epam-accent);">1 + 2 &rarr; we create:</b> a <b>complete FIBO ontology</b> plus the <b>ELDM/EDM mappings</b> &mdash; the artefact we produce.
           </div>
           <div class="conn" style="min-width:56px;"><span class="g">&rarr;</span></div>
-          <div class="card accent" style="flex:0 0 330px;">
+          <div class="card accent" style="flex:0 0 340px;">
             <div class="ct"><span class="n">3</span> Create the PoC</div>
-            <div class="cl">Built <b>from the ELDM ontology</b>: Neo4j FIBO reference, catalog bindings and explainable discovery / coverage queries.</div>
+            <div class="cl">Pick the EDM class with the <b>richest FIBO set</b> (the baseline); <b>validate the data is also in the ingestion layer</b>; dock the data products and enable navigation.</div>
           </div>
         </div>
 
-        <div class="gate" style="margin-top:12px;"><b>Scope:</b> one business area, a few connected data products, ~20&ndash;30 reviewed questions. Candidate domains: party, trading/instruments and exposure &mdash; subject to source availability.</div>
+        <div class="gate" style="margin-top:12px;"><b>Scope:</b> 2&ndash;3 EDM classes with their attached ELDM models. Source of record: <b>Erwin</b> (PowerDesigner being decommissioned). Validate the data is also available in the ingestion layer to make the PoC more interesting.</div>
 
-        <aside class="notes">Steps 1 and 2 converge on a created artefact: an Enterprise Logical Data Model ontology authored in PowerDesigner — this is the document we produce. The PoC is then built from that ontology. The question count and domain are proposed PoC scope, not agreed commitments. Select a domain represented in available models; the Deposit evidence does not demonstrate coverage of the trading example. Begin with metadata discovery and mapping evidence; business-record calculations need a further scope decision.</aside>
+        <aside class="notes">Scope the exploration as 2–3 EDM classes with their attached ELDM models, chosen with the Erwin/PowerDesigner modellers. Use Erwin as the source of record — PowerDesigner is being decommissioned. Pick the EDM class that has the richest FIBO set (or whatever is considered the baseline), and validate that the underlying data is also available in the ingestion layer, which makes the PoC more interesting. The artefact we create from steps 1+2 is a complete FIBO ontology plus the ELDM/EDM mappings; the PoC docks the data products onto it. Begin with metadata discovery and mapping evidence; business-record calculations need a further scope decision.</aside>
       </section>
 
-      <!-- ═══════════════════════ 11 / 11 ═══════════════════════ -->
-      <section data-marker="11 / 11">
-        <h2 class="title">What we need <span class="ac">to proceed</span></h2>
-        <div class="km">Two enablers before we engage the modellers and build the PoC.</div>
+      <!-- ═══════════════════════ 12 / 12 ═══════════════════════ -->
+      <section data-marker="12 / 12">
+        <h2 class="title">Approval to engage the <span class="ac">Enterprise Data team</span></h2>
+        <div class="km">Tim's go-ahead to move beyond HAL toward the Enterprise Data people &mdash; this is a global solution.</div>
 
         <div class="cards" style="margin-top:8px;">
           <div class="card accent">
             <div class="ct"><span class="n">1</span> Approval &mdash; from Tim</div>
-            <div class="cl">Green-light to approach the <b>enterprise logical data modellers</b> (enterprise architecture) and offer them a <b>feedback approach</b> and a <b>PoC</b>.</div>
+            <div class="cl">Move <b>beyond HAL</b> to work with the <b>Enterprise Data people</b> &mdash; offer them a <b>feedback approach</b> and a <b>PoC</b>.</div>
           </div>
           <div class="card accent">
             <div class="ct"><span class="n">2</span> Development setup</div>
-            <div class="cl">A <b>MacBook</b> configured to run the <b>Gemini</b> tooling correctly in the coding workspace (<b>Coder / Codespaces</b>) &mdash; we use AI to generate the PoC.</div>
+            <div class="cl">A <b>MacBook</b> able to run the <b>Gemini</b> tooling in the coding workspace (<b>Coder / Codespaces</b>) &mdash; we use AI to generate the PoC.</div>
           </div>
         </div>
 
-        <div class="decision" style="margin-top:18px;">Approve the modeller engagement <span class="sep">+</span> provision the AI development setup</div>
+        <div style="margin-top:16px; border-left:3px solid var(--epam-blue); background:rgba(0,160,227,0.06); padding:10px 14px; border-radius:0 8px 8px 0; font-size:14px; color:#E6E9ED; line-height:1.34;"><b style="color:var(--epam-blue);">Global solution.</b> The semantic-layer PoC is <b style="color:#fff;">not</b> attached to the marketplace MVP/PoC &mdash; but the <b style="color:#fff;">same graph / Knowledge Catalog feeds both</b> the semantic tools and the marketplace, so the business exploration is likely <b style="color:#fff;">reusable for marketplace users</b> early on.</div>
 
-        <aside class="notes">Two asks to start. (1) Approval from Tim to move toward the enterprise logical data modellers (enterprise architecture) with a feedback approach and a PoC. (2) A development setup — a MacBook configured so the Gemini tooling runs correctly in the coding workspace (Coder / Codespaces), because the PoC will be AI-generated.</aside>
+        <div class="decision" style="margin-top:14px;">Approve the Enterprise-Data engagement <span class="sep">+</span> provision the AI development setup</div>
+
+        <aside class="notes">This is Tim's approval to move outside HAL and engage the Enterprise Data people with a feedback approach and a PoC. Framing: the semantic-layer PoC is a global solution and is not attached to the marketplace MVP/PoC; however the same graph and Knowledge Catalog feed both the semantic tooling and the marketplace, and the business exploration is likely to be relevant to marketplace users early on, so it can be reused. Second ask: a development setup — a MacBook that runs the Gemini tooling in the coding workspace (Coder / Codespaces) — because the PoC will be AI-generated.</aside>
       </section>
 
     </div>
