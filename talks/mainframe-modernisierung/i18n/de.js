@@ -1069,11 +1069,25 @@ window.I18N.de = [
         <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between; padding:0 92px 0 64px;">
           <div style="max-width:720px; text-align:left;">
             <div style="font-family:var(--r-heading-font); font-weight:800; font-size:52px; line-height:1.1; letter-spacing:-0.03em; color:#fff;">Versicherung <span style="color:var(--epam-blue);">neu gedacht</span>:<br>Mit messbarem Mehrwert f&uuml;r<br>Kunden und Unternehmen.</div>
-            <div style="margin-top:104px; font-size:22px; color:var(--epam-subtle);">QR-Code scannen und mehr erfahren&hellip;</div>
+            <div style="margin-top:84px; font-size:22px; color:var(--epam-subtle);">Sprecht uns an &mdash; wir freuen uns auf den Austausch.</div>
           </div>
-          <img src="assets/cta-qr.png" alt="QR-Code" style="width:250px; height:250px; flex:0 0 auto;">
+          <div style="flex:0 0 auto; min-width:380px; text-align:left;">
+            <div style="font-family:var(--r-heading-font); font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--epam-accent); margin-bottom:18px;">Eure Ansprechpartner</div>
+            <div style="display:flex; flex-direction:column; gap:22px;">
+              <div style="border-left:3px solid var(--epam-blue); padding-left:16px;">
+                <div style="font-family:var(--r-heading-font); font-size:24px; font-weight:700; color:#fff; line-height:1.15;">Joachim Ullerich</div>
+                <div style="font-size:16px; color:var(--epam-subtle); margin-top:3px;">Client Partner</div>
+                <a href="mailto:joachim_ullerich@epam.com" style="font-size:17px; color:var(--epam-blue); text-decoration:none; margin-top:6px; display:inline-block;">joachim_ullerich@epam.com</a>
+              </div>
+              <div style="border-left:3px solid var(--epam-accent); padding-left:16px;">
+                <div style="font-family:var(--r-heading-font); font-size:24px; font-weight:700; color:#fff; line-height:1.15;">Stefan Siprell</div>
+                <div style="font-size:16px; color:var(--epam-subtle); margin-top:3px;">Solution Architecture</div>
+                <a href="mailto:stefan_siprell@epam.com" style="font-size:17px; color:var(--epam-blue); text-decoration:none; margin-top:6px; display:inline-block;">stefan_siprell@epam.com</a>
+              </div>
+            </div>
+          </div>
         </div>
-        <aside class="notes">Abschluss-CTA: QR-Code f&uuml;hrt zu weiterf&uuml;hrendem Material. Danach der Lageplan zum Stand im Geb&auml;ude Atlantik.</aside>`,
+        <aside class="notes">Abschluss-CTA: konkrete Ansprechpartner f&uuml;r Folgegespr&auml;che &mdash; Joachim Ullerich (Client Partner) und Stefan Siprell (Solution Architecture). Danach der Lageplan zum Stand im Geb&auml;ude Atlantik.</aside>`,
 
 /* 34 */ `<div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; padding:40px 56px 34px; box-sizing:border-box;">
           <div style="display:flex; align-items:center; gap:18px;">
