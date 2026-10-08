@@ -119,8 +119,8 @@
   <div class="reveal">
     <div class="slides">
 
-      <!-- ═══════════════════════ COVER (MQ series sheet) ═══════════════════════ -->
-      <section class="cover" data-background-image="assets/cover.png" data-background-size="cover" data-background-position="center" style="padding:0;">
+      <!-- ═══════════════════════ COVER (Deutsche Bank towers — MQ analysis series) ═══════════════════════ -->
+      <section class="cover" data-background-image="assets/cover-db-frankfurt.jpg" data-background-size="cover" data-background-position="center" style="padding:0;">
         <div style="position:absolute; left:0; right:0; bottom:0; padding:44px 6% 30px; background:linear-gradient(0deg, rgba(13,17,23,0.96) 0%, rgba(13,17,23,0.84) 58%, rgba(13,17,23,0) 100%); text-align:left;">
           <h1 style="font-size:40px; margin:0; line-height:1.08; letter-spacing:-0.02em;">Semantic layers &amp; FIBO-based model discovery</h1>
           <p style="font-size:17px; color:var(--epam-blue); font-weight:600; letter-spacing:0.01em; margin:16px 0 0;">Connect enterprise &amp; physical models to FIBO and Knowledge Catalog &mdash; a bounded PoC</p>
@@ -131,29 +131,40 @@
         </aside>
       </section>
 
-      <!-- ═══════════════════════ 01 / 11 ═══════════════════════ -->
+      <!-- ═══════════════════════ 01 / 11 — current state / baseline ═══════════════════════ -->
       <section data-marker="01 / 11">
-        <h2 class="title">Activate enterprise models for <span class="ac">semantic data discovery</span></h2>
-        <div class="km">Existing modelling knowledge may provide the bridge between business questions and physical data products.</div>
+        <h2 class="title">What we have assessed <span class="ac">so far</span></h2>
+        <div class="km">A report describing the schema of these systems &mdash; with a mapping to the marketplace requirements and to the six semantic layers of data.</div>
 
-        <ul class="clean" style="margin-bottom:22px;">
-          <li>Six <b>semantic layers</b> explain what dependable answers require.</li>
-          <li>The assessment identifies <b>supported dimensions</b> and <b>unresolved rules</b>.</li>
-          <li>Proposed next step: consume model files and test <b>FIBO navigation</b> with <b>Neo4j</b> and <b>Google Knowledge Catalog</b>.</li>
-        </ul>
+        <div style="display:flex; gap:30px; align-items:center; margin-top:6px;">
+          <div style="flex:1.05;">
+            <div class="lh"><span class="dot" style="background:var(--l-phys);"></span>Sources reviewed</div>
+            <ul class="clean">
+              <li><b>DDEx</b> &mdash; data-exchange export projection</li>
+              <li><b>Collibra</b> &mdash; business glossary &amp; catalog</li>
+              <li><b>Ingestion layer</b> &mdash; pipelines and their metadata</li>
+              <li><b>Data models in PowerDesigner</b> &mdash; soon to be replaced by <b>erwin</b></li>
+            </ul>
+            <div class="fn" style="margin-top:8px;">The PowerDesigner models are exposed to Collibra &mdash; but they do not expose all of the data.</div>
+          </div>
 
-        <div class="flow" style="margin-top:4px;">
-          <div class="node teal"><span class="ty">Ask</span>Business question</div>
-          <div class="conn"><span class="g">&rarr;</span></div>
-          <div class="node"><span class="ty">Enterprise model</span>Enterprise meaning</div>
-          <div class="conn"><span class="g">&rarr;</span></div>
-          <div class="node"><span class="ty">Catalog</span>Physical assets</div>
-          <div class="conn"><span class="g">&rarr;</span></div>
-          <div class="node ghost"><span class="ty">Deliver</span>Data products</div>
+          <div class="conn" style="min-width:60px;"><span class="g">&rarr;</span></div>
+
+          <div style="flex:1;">
+            <div class="card accent">
+              <div class="ct">Schema report</div>
+              <div class="cl">Describes the schema of the systems on the left.</div>
+              <div style="margin-top:11px; display:flex; flex-direction:column; gap:8px;">
+                <span class="chip" style="border-color:rgba(0,160,227,0.5); color:#Cfe8f7;">&rarr; Mapping to the marketplace requirements</span>
+                <span class="chip" style="border-color:rgba(0,201,167,0.5); color:#bdeee2;">&rarr; Mapping to the six semantic layers</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="cap">Proposed discovery path</div>
 
-        <aside class="notes">This is a proposal for exploration. The bank's explicit ELM–FIBO mappings and the contents of native modelling files have not yet been inspected.</aside>
+        <div class="cap">The current baseline &mdash; the six semantic layers follow.</div>
+
+        <aside class="notes">Current state we are working from. Assessed so far: DDEx, Collibra, the ingestion layer and its metadata, and data models built in PowerDesigner (migration to erwin is planned). The PowerDesigner models are exposed to Collibra, but not all data is exposed there. The deliverable to date is a report that documents the schema of these systems, maps it to the marketplace requirements, and maps it to the six semantic-layer dimensions assessed over the next slides.</aside>
       </section>
 
       <!-- ═══════════════════════ 02 / 11 ═══════════════════════ -->
@@ -294,16 +305,12 @@
           <div style="flex:0.95;">
             <div class="flow" style="gap:6px;">
               <div class="node"><span class="ty">deployed</span>Physical model</div>
-              <div class="conn"><span class="g">&harr;</span><span class="c">reported;<br>inspect files</span></div>
-              <div class="node teal"><span class="ty">ELM / EDM</span>Enterprise model</div>
-              <div class="conn"><span class="g">&harr;</span><span class="c">hypothesis;<br>verify mappings</span></div>
+              <div class="conn"><span class="g">&rarr;</span><span class="c">links to;<br>inspect files</span></div>
+              <div class="node teal"><span class="ty">ELDM &middot; in PowerDesigner</span>Enterprise logical<br>data model</div>
+              <div class="conn"><span class="g">&rarr;</span><span class="c">modelled on;<br>verify mapping</span></div>
               <div class="node gold"><span class="ty">ontology</span>FIBO</div>
             </div>
-            <div class="flow" style="margin-top:18px; justify-content:flex-start; gap:6px; padding-left:4px;">
-              <div class="node"><span class="ty">deployed</span>Physical model</div>
-              <div class="conn"><span class="g">&rarr;</span><span class="c">match deployed<br>asset identity</span></div>
-              <div class="node ghost"><span class="ty">Google</span>Knowledge&nbsp;Catalog</div>
-            </div>
+            <div class="cap" style="margin-top:16px;">PowerDesigner holds both the physical model and the enterprise logical data model.</div>
           </div>
         </div>
 
@@ -314,46 +321,35 @@
 
       <!-- ═══════════════════════ 07 / 11 ═══════════════════════ -->
       <section data-marker="07 / 11">
-        <h2 class="title">Neo4j and Knowledge Catalog connect <span class="ac">meaning to discoverable assets</span></h2>
-        <div class="km">Proposed architecture: traverse the semantic graph, then resolve the resulting concepts to governed catalog entries.</div>
+        <h2 class="title">The catalog stays primary; Neo4j adds the <span class="ac">FIBO reference</span></h2>
+        <div class="km">Map the models into Knowledge Catalog; a Neo4j graph holds only the FIBO reference. One MCP layer over both serves the discovery service.</div>
 
-        <!-- FIBO reference graph (top) -->
-        <div style="display:flex; justify-content:center;">
-          <div class="node gold" style="min-width:300px;"><span class="ty">complete · versioned</span>FIBO reference graph</div>
-        </div>
-        <div style="display:flex; justify-content:center; margin:2px 0;"><div class="conn"><span class="g">&darr;</span><span class="c">versioned ontology import</span></div></div>
+        <div style="display:flex; align-items:center; gap:12px; margin-top:10px;">
+          <!-- model sources feed the catalog -->
+          <div class="node" style="flex:0 0 150px;"><span class="ty">inputs</span>Model sources<span style="font-size:11px; color:var(--epam-subtle); font-weight:400; margin-top:4px;">physical &middot; ELDM &middot; mappings</span></div>
+          <div class="conn" style="min-width:84px;"><span class="g">&rarr;</span><span class="c">map model<br>sources in</span></div>
 
-        <!-- middle row: sources → Neo4j → catalog -->
-        <div style="display:flex; align-items:stretch; justify-content:center; gap:8px;">
-          <div class="node" style="flex:0 0 160px;"><span class="ty">left</span>Model sources<span style="font-size:11px; color:var(--epam-subtle); font-weight:400; margin-top:4px;">physical · ELM/EDM · explicit mappings</span></div>
-          <div class="conn"><span class="g">&rarr;</span><span class="c">extract IDs,<br>relationships &amp;<br>mapping evidence</span></div>
-
-          <div style="flex:0 0 auto; border:1.5px solid var(--epam-blue); border-radius:12px; background:rgba(0,160,227,0.06); padding:10px 14px;">
-            <div style="font-family:var(--r-heading-font); font-weight:700; font-size:14px; color:#fff; text-align:center; margin-bottom:8px;">Neo4j graph</div>
-            <div style="display:flex; gap:8px;">
-              <span class="chip" style="border-color:rgba(227,160,0,0.5); color:#F3C969;">FIBO concepts</span>
-              <span class="chip" style="border-color:rgba(0,201,167,0.5); color:#49D9BC;">Enterprise objects</span>
-              <span class="chip" style="border-color:rgba(0,160,227,0.5); color:#6CC6F0;">Physical objects</span>
+          <!-- MCP layer wrapping Knowledge Catalog + Neo4j -->
+          <div style="flex:1; border:1.5px solid var(--epam-blue); border-radius:14px; background:rgba(0,160,227,0.05); padding:11px 14px 14px;">
+            <div style="font-family:var(--r-heading-font); font-weight:700; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--epam-blue); text-align:center; margin-bottom:10px;">MCP layer &middot; one interface over both stores</div>
+            <div style="display:flex; gap:10px; align-items:stretch;">
+              <div class="node ghost" style="flex:1;"><span class="ty">primary &middot; use as much as possible</span>Knowledge Catalog<span style="font-size:11px; color:var(--epam-subtle); font-weight:400; margin-top:4px;">assets &middot; ELDM &middot; links to FIBO concepts</span></div>
+              <div class="conn" style="min-width:108px;"><span class="g">&harr;</span><span class="c">back-references &mdash;<br>navigate from<br>both sides</span></div>
+              <div class="node gold" style="flex:1;"><span class="ty">FIBO map only &middot; no physical data</span>Neo4j &middot; FIBO reference<span style="font-size:11px; color:var(--epam-subtle); font-weight:400; margin-top:4px;">back-call per catalog link</span></div>
             </div>
-            <div style="text-align:center; font-size:11px; color:var(--epam-subtle); margin-top:7px;">+ reviewed alignment links</div>
           </div>
-
-          <div class="conn"><span class="g">&rarr;</span><span class="c">reconcile asset IDs<br>&amp; schema paths</span></div>
-          <div class="node ghost" style="flex:0 0 160px;"><span class="ty">right</span>Knowledge Catalog<span style="font-size:11px; color:var(--epam-subtle); font-weight:400; margin-top:4px;">identity · schemas · context · ownership · lineage</span></div>
         </div>
 
-        <!-- discovery service (bottom) -->
-        <div style="display:flex; justify-content:center; margin:2px 0;"><div class="conn"><span class="g">&uarr;</span><span class="c">graph traversal + authorised catalog lookup</span></div></div>
+        <div style="display:flex; justify-content:center; margin:6px 0;"><div class="conn"><span class="g">&darr;</span><span class="c">served via MCP</span></div></div>
         <div style="display:flex; justify-content:center;">
-          <div class="node teal" style="min-width:420px;"><span class="ty">discovery service</span>Relevant products · semantic paths · sources · unresolved mappings</div>
+          <div class="node teal" style="min-width:460px;"><span class="ty">discovery service</span>Relevant products &middot; semantic paths &middot; sources &middot; unresolved mappings</div>
         </div>
 
-        <div class="cap">Proposed PoC architecture. Complete FIBO reference scope; one bounded bank domain.</div>
+        <div class="cap">Catalog-first. Neo4j holds only the FIBO reference; every catalog&ndash;FIBO link is cross-referenced both ways. Proposed PoC architecture.</div>
 
-        <aside class="notes">&ldquo;Complete&rdquo; means a selected published FIBO production release, with required imports/dependencies accounted for; local mapping coverage remains separately measurable. FIBO publishes OWL/RDF artefacts: https://spec.edmcouncil.org/fibo/page/owl
-        Preserve the source ontology and identifiers. Validate import fidelity, including complex statements: Neo4j's specialised ontology loader imports a restricted set of constructs; an imported graph does not establish complete OWL reasoning. Choose and test a suitable RDF import/projection approach and confirm runtime compatibility: https://neo4j.com/labs/neosemantics/5.14/importing-ontologies/
-        Knowledge Catalog supports entries, aspects and built-in links, including glossary-to-asset/column definitions. Use that native support as the baseline; test whether the proposed graph adds necessary navigation — a generic &ldquo;related&rdquo; link must not replace a precise financial relationship: https://docs.cloud.google.com/knowledge-catalog/docs/metadata-overview
-        Keep the graph a reproducible projection of source-owned definitions, with mapping type, source/version, reviewer and approval state. Resolve catalog access for the requesting user before returning protected metadata. Candidate mappings remain labelled candidates.</aside>
+        <aside class="notes">Catalog-first by design: map the model sources (physical assets, the enterprise logical data model and its mappings) into Knowledge Catalog and use its native support as much as possible — entries, aspects and built-in glossary-to-asset/column links.
+        Neo4j holds only the FIBO reference ontology (the FIBO map); no physical or enterprise objects are duplicated into the graph. Every link the catalog holds from an enterprise-logical-model concept to a FIBO concept gets a back-reference node in Neo4j, and Neo4j keeps a back-call into the catalog — so a user can navigate from either side. A single MCP layer wraps the catalog and the graph and serves the discovery service.
+        Validate FIBO import fidelity: Neo4j's ontology loader imports a restricted set of constructs and an imported graph does not establish complete OWL reasoning. Resolve catalog access for the requesting user before returning protected metadata; candidate mappings stay labelled candidates. Refs: FIBO OWL/RDF https://spec.edmcouncil.org/fibo/page/owl · Neo4j ontology import https://neo4j.com/labs/neosemantics/5.14/importing-ontologies/ · Google metadata model https://docs.cloud.google.com/knowledge-catalog/docs/metadata-overview</aside>
       </section>
 
       <!-- ═══════════════════════ 08 / 11 ═══════════════════════ -->
@@ -379,19 +375,7 @@
           </tbody>
         </table>
 
-        <div class="flow" style="margin-top:14px; gap:5px; font-size:13px;">
-          <div class="node"><span class="ty">start</span>Product</div>
-          <div class="conn" style="min-width:40px;"><span class="g">&rarr;</span></div>
-          <div class="node"><span class="ty">physical</span>Asset</div>
-          <div class="conn" style="min-width:40px;"><span class="g">&rarr;</span></div>
-          <div class="node teal"><span class="ty">enterprise</span>Concept</div>
-          <div class="conn" style="min-width:52px;"><span class="g">&rarr;</span><span class="c">FIBO<br>relationship</span></div>
-          <div class="node teal"><span class="ty">enterprise</span>Related concept</div>
-          <div class="conn" style="min-width:40px;"><span class="g">&rarr;</span></div>
-          <div class="node ghost"><span class="ty">result</span>Mapped asset / product</div>
-        </div>
-
-        <div class="cap">Discovery identifies relevant metadata. Exposure calculations require governed business data and analytical rules.</div>
+        <div class="cap" style="margin-top:16px;">Discovery identifies relevant metadata. Exposure calculations require governed business data and analytical rules.</div>
 
         <aside class="notes">These are proposed test questions, not demonstrated results. &ldquo;Counterparty&rdquo;, &ldquo;issuer&rdquo; and &ldquo;reference entity&rdquo; are distinct roles; sharing a party identifier does not establish the role. Actual organisation/group membership requires instance data, identifiers and effective-time rules.</aside>
       </section>
@@ -440,49 +424,47 @@
           </div>
           <div class="card">
             <div class="ct"><span class="n">2</span> Connect to enterprise data</div>
-            <div class="cl"><b>Who:</b> ELM/EDM owners and stewards</div>
+            <div class="cl"><b>Who:</b> ELDM owners and stewards</div>
             <div class="out">&rarr; Confirmed terminology, model authority, actual FIBO alignment, approved mapping meanings and a reviewed question set.</div>
-          </div>
-          <div class="card accent">
-            <div class="ct"><span class="n">3</span> Create the PoC</div>
-            <div class="cl"><b>Who:</b> Neo4j, Knowledge Catalog &amp; platform owners, with the domain team</div>
-            <div class="out">&rarr; Complete versioned FIBO import, one domain's models, catalog bindings and explainable discovery/coverage queries.</div>
           </div>
         </div>
 
-        <div class="gate"><b>Scope:</b> one business area, a few connected data products, ~20&ndash;30 reviewed questions. Candidate domains: party, trading/instruments and exposure &mdash; subject to source availability.</div>
+        <!-- 1 + 2 merge into a created artefact → then the PoC -->
+        <div style="display:flex; align-items:center; gap:12px; margin-top:12px;">
+          <div style="flex:1; border:1px solid rgba(0,201,167,0.5); background:rgba(0,201,167,0.07); border-radius:10px; padding:10px 14px; font-size:14px; color:#E6E9ED; line-height:1.3;">
+            <b style="color:var(--epam-accent);">1 + 2 &rarr; we create:</b> an <b>Enterprise Logical Data Model ontology</b> in PowerDesigner &mdash; the document we produce.
+          </div>
+          <div class="conn" style="min-width:56px;"><span class="g">&rarr;</span></div>
+          <div class="card accent" style="flex:0 0 330px;">
+            <div class="ct"><span class="n">3</span> Create the PoC</div>
+            <div class="cl">Built <b>from the ELDM ontology</b>: Neo4j FIBO reference, catalog bindings and explainable discovery / coverage queries.</div>
+          </div>
+        </div>
 
-        <aside class="notes">The question count and domain are proposed PoC scope, not agreed commitments. Select a domain represented in available models; the Deposit evidence does not demonstrate coverage of the trading example. Record availability, ownership and effort before agreeing dates. Begin with metadata discovery and mapping evidence; business-record calculations need a further scope decision. Gate before building: sample files, mapping owners, catalog access and evaluation scope confirmed.</aside>
+        <div class="gate" style="margin-top:12px;"><b>Scope:</b> one business area, a few connected data products, ~20&ndash;30 reviewed questions. Candidate domains: party, trading/instruments and exposure &mdash; subject to source availability.</div>
+
+        <aside class="notes">Steps 1 and 2 converge on a created artefact: an Enterprise Logical Data Model ontology authored in PowerDesigner — this is the document we produce. The PoC is then built from that ontology. The question count and domain are proposed PoC scope, not agreed commitments. Select a domain represented in available models; the Deposit evidence does not demonstrate coverage of the trading example. Begin with metadata discovery and mapping evidence; business-record calculations need a further scope decision.</aside>
       </section>
 
       <!-- ═══════════════════════ 11 / 11 ═══════════════════════ -->
       <section data-marker="11 / 11">
-        <h2 class="title">Continue only if the PoC demonstrates <span class="ac">additional discovery value</span></h2>
-        <div class="km">Measure the contribution of model extraction and FIBO separately, then decide how much architecture is justified.</div>
+        <h2 class="title">What we need <span class="ac">to proceed</span></h2>
+        <div class="km">Two enablers before we engage the modellers and build the PoC.</div>
 
-        <div class="cards">
-          <div class="card">
-            <div class="ct"><span class="n">1</span> Knowledge Catalog</div>
-            <div class="cl">Current search, glossary links and metadata &mdash; the native baseline.</div>
-          </div>
-          <div class="card">
-            <div class="ct"><span class="n">2</span> + Enterprise/physical models</div>
-            <div class="cl">Additional value from recovered model relationships.</div>
+        <div class="cards" style="margin-top:8px;">
+          <div class="card accent">
+            <div class="ct"><span class="n">1</span> Approval &mdash; from Tim</div>
+            <div class="cl">Green-light to approach the <b>enterprise logical data modellers</b> (enterprise architecture) and offer them a <b>feedback approach</b> and a <b>PoC</b>.</div>
           </div>
           <div class="card accent">
-            <div class="ct"><span class="n">3</span> + FIBO in Neo4j</div>
-            <div class="cl">Additional value from financial roles, hierarchies and graph navigation.</div>
+            <div class="ct"><span class="n">2</span> Development setup</div>
+            <div class="cl">A <b>MacBook</b> configured to run the <b>Gemini</b> tooling correctly in the coding workspace (<b>Coder / Codespaces</b>) &mdash; we use AI to generate the PoC.</div>
           </div>
         </div>
 
-        <div class="tk-strip" style="margin-top:14px;"><b>Success evidence:</b> relevant-product precision/recall · correct, traceable paths · measured mapping coverage · useful results beyond the preceding baseline · acceptable response time and maintenance effort.</div>
+        <div class="decision" style="margin-top:18px;">Approve the modeller engagement <span class="sep">+</span> provision the AI development setup</div>
 
-        <div class="decision">Extend native catalog support <span class="sep">/</span> continue graph approach <span class="sep">/</span> investigate formal reasoning</div>
-        <div class="fn"><b style="color:#C9D1D9;">Decision requested:</b> nominate the modelling, enterprise data and platform owners; provide a representative model package and catalog sample; agree one domain and PoC acceptance criteria.</div>
-
-        <aside class="notes">Agree thresholds before implementation. Include missing mappings, ambiguous roles, model changes and denied catalog access in the test set. Results must expose uncertainty rather than silently completing a path. Retain Neo4j only if demonstrated value justifies synchronisation, governance and operating effort. If formal OWL inference is needed, evaluate it explicitly.
-
-Architecture choices to test (qualitative, not costs): A. Extend native catalog &amp; model bindings — reuse existing catalog surfaces; shortest if native links suffice; risk: native representation may limit required paths. B. Catalog + Neo4j navigation PoC (recommended) — tests the intended financial navigation; explainable discovery across roles and hierarchies; risk: projection fidelity and synchronisation. C. Add formal ontology reasoning — answers supported by explicit inference rules; risk: reasoning fidelity and added operational dependencies; longer unless inference is already required. Recommend B as an experiment; choose A if the native baseline meets the questions adequately; investigate C only when reviewed questions require inference beyond the validated traversal.</aside>
+        <aside class="notes">Two asks to start. (1) Approval from Tim to move toward the enterprise logical data modellers (enterprise architecture) with a feedback approach and a PoC. (2) A development setup — a MacBook configured so the Gemini tooling runs correctly in the coding workspace (Coder / Codespaces), because the PoC will be AI-generated.</aside>
       </section>
 
     </div>
