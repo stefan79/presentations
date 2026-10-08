@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semantic layers and FIBO-based model discovery</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../templates/themes/epam.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/plugin/highlight/monokai.css">
+  <style>
+    /* ─────────────────────────────────────────────────────────────
+       Semantic layers & FIBO discovery · house style epam · 16:9 (1280×720)
+       Single language (English). Marker + footer injected from data-marker.
+       Six layer colours are shared across the assessment slides.
+       ───────────────────────────────────────────────────────────── */
+    :root {
+      --r-main-font-size: 22px;
+      --l-phys: #00A0E3;  /* Physical   */
+      --l-biz:  #00C9A7;  /* Business   */
+      --l-ana:  #E3A000;  /* Analytical */
+      --l-qry:  #B98CFF;  /* Query      */
+      --l-gov:  #FF8C6B;  /* Governance */
+      --l-evi:  #5BC8F5;  /* Evidence   */
+    }
+    .reveal::after { display: none !important; }   /* no global watermark */
+
+    .reveal .slides section { padding: 42px 56px 44px; height: 720px; box-sizing: border-box; }
+    /* Content slides (marked) centre vertically; cover keeps its own layout. */
+    .reveal .slides > section.present:not(.cover) { display: flex !important; flex-direction: column; justify-content: center; }
+
+    /* ── Title band ── */
+    .reveal .title { font-family: var(--r-heading-font); font-weight: 700; color: #fff;
+      font-size: 27px; line-height: 1.16; letter-spacing: -0.02em; margin: 0 0 4px; max-width: 94%; }
+    .reveal .title .ac { color: var(--epam-blue); }
+    .reveal .km { color: var(--epam-subtle); font-size: 15px; line-height: 1.35; margin: 2px 0 14px; max-width: 92%; }
+    .reveal .km .ac { color: var(--epam-accent); font-weight: 600; font-style: normal; }
+
+    /* ── Marker + footer ── */
+    .reveal .marker { position: absolute; top: 20px; left: 56px; font-family: var(--r-heading-font); font-size: 14px; color: var(--epam-subtle); letter-spacing: 0.08em; font-weight: 500; }
+    .reveal .deck-footer { position: absolute; bottom: 14px; left: 56px; right: 56px; display: flex; justify-content: space-between; font-size: 11px; color: rgba(139,148,158,0.75); letter-spacing: 0.04em; font-family: var(--r-heading-font); }
+    .reveal .deck-footer .mid { color: var(--epam-subtle); }
+
+    /* ── Bullets ── */
+    .reveal ul.clean { list-style: none; margin: 0; padding: 0; }
+    .reveal ul.clean > li { position: relative; padding-left: 20px; margin: 9px 0; font-size: 17px; line-height: 1.34; color: #E6E9ED; }
+    .reveal ul.clean > li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: var(--epam-blue); }
+    .reveal ul.clean > li b { color: #fff; }
+    .reveal .lbl { color: var(--epam-accent); font-weight: 700; }
+
+    /* ── Flow nodes ── */
+    .reveal .flow { display: flex; align-items: stretch; justify-content: center; gap: 10px; flex-wrap: nowrap; }
+    .reveal .node { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      background: rgba(0,160,227,0.10); border: 1.5px solid var(--epam-blue); border-radius: 11px; padding: 12px 16px; color: #fff; font-weight: 600; font-family: var(--r-heading-font); font-size: 15px; line-height: 1.2; }
+    .reveal .node .ty { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--epam-subtle); font-weight: 600; margin-bottom: 3px; }
+    .reveal .node.teal { background: rgba(0,201,167,0.10); border-color: var(--epam-accent); }
+    .reveal .node.ghost { background: rgba(139,148,158,0.07); border-color: rgba(139,148,158,0.4); color: #C9D1D9; }
+    .reveal .node.gold { background: rgba(227,160,0,0.10); border-color: var(--l-ana); }
+    .reveal .conn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 74px; }
+    .reveal .conn .g { color: var(--epam-subtle); font-size: 20px; line-height: 1; }
+    .reveal .conn .c { font-size: 10px; color: var(--epam-subtle); text-align: center; line-height: 1.18; }
+
+    /* ── Rating tables ── */
+    .reveal .pair { display: flex; gap: 30px; align-items: flex-start; }
+    .reveal .pair > div { flex: 1; min-width: 0; }
+    .reveal .lh { font-family: var(--r-heading-font); font-weight: 700; font-size: 15px; color: #fff; display: flex; align-items: center; gap: 8px; margin: 0 0 7px; }
+    .reveal .lh .dot { width: 11px; height: 11px; border-radius: 3px; flex: 0 0 auto; }
+    table.rt { width: 100%; border-collapse: collapse; }
+    table.rt td { padding: 5px 8px; border-bottom: 1px solid rgba(139,148,158,0.09); color: #C9D1D9; font-size: 14px; line-height: 1.25; }
+    table.rt td.dim { }
+    table.rt td.sc { text-align: right; white-space: nowrap; width: 1%; }
+    .reveal .rate { display: inline-block; min-width: 42px; text-align: center; padding: 2px 8px; border-radius: 6px; font-family: var(--r-heading-font); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .reveal .r-weak { color: #E06C6C; background: rgba(224,108,108,0.13); }
+    .reveal .r-mid  { color: #E3A000; background: rgba(227,160,0,0.13); }
+    .reveal .r-ok   { color: #00C9A7; background: rgba(0,201,167,0.13); }
+    .reveal .r-na   { color: #8B949E; background: rgba(139,148,158,0.10); font-style: italic; font-weight: 600; font-size: 11px; letter-spacing: 0.03em; }
+
+    /* ── Generic content tables ── */
+    table.grid { width: 100%; border-collapse: collapse; }
+    table.grid th { text-align: left; font-family: var(--r-heading-font); font-size: 12px; font-weight: 600; color: var(--epam-subtle); text-transform: uppercase; letter-spacing: 0.05em; padding: 7px 12px; border-bottom: 1px solid var(--epam-blue); vertical-align: bottom; }
+    table.grid td { padding: 8px 12px; border-bottom: 1px solid rgba(139,148,158,0.1); color: #C9D1D9; font-size: 14.5px; line-height: 1.32; vertical-align: top; }
+    table.grid td b, table.grid td .q { color: #fff; }
+    table.grid td .q { font-style: italic; }
+
+    /* ── Takeaway strip + footnote + caption ── */
+    .reveal .tk-strip { border-left: 3px solid var(--epam-accent); background: rgba(0,201,167,0.06); padding: 8px 14px; border-radius: 0 8px 8px 0; font-size: 14.5px; color: #E6E9ED; margin-top: 14px; }
+    .reveal .tk-strip b { color: var(--epam-accent); }
+    .reveal .fn { font-size: 11.5px; color: var(--epam-subtle); font-style: italic; margin-top: 10px; line-height: 1.3; }
+    .reveal .cap { text-align: center; font-size: 12px; color: var(--epam-subtle); font-style: italic; margin-top: 10px; }
+
+    /* ── Chips / state tags ── */
+    .reveal .chip { display: inline-block; background: var(--epam-surface); border: 1px solid var(--epam-border); border-radius: 8px; padding: 6px 11px; font-size: 13px; color: #C9D1D9; }
+    .reveal .state { display: inline-block; font-family: var(--r-heading-font); font-size: 11px; font-weight: 700; letter-spacing: 0.03em; padding: 2px 8px; border-radius: 5px; text-transform: uppercase; }
+    .reveal .s-rev { color: #00C9A7; background: rgba(0,201,167,0.14); }
+    .reveal .s-cand { color: #E3A000; background: rgba(227,160,0,0.14); }
+    .reveal .s-unres { color: #E06C6C; background: rgba(224,108,108,0.14); }
+    .reveal .s-out { color: #8B949E; background: rgba(139,148,158,0.12); }
+
+    /* ── Cards (steps / columns) ── */
+    .reveal .cards { display: flex; gap: 16px; align-items: stretch; }
+    .reveal .card { flex: 1; background: var(--epam-surface); border: 1px solid var(--epam-border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+    .reveal .card.accent { border-color: rgba(0,201,167,0.55); }
+    .reveal .card .ct { font-family: var(--r-heading-font); font-weight: 700; font-size: 15px; color: #fff; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+    .reveal .card .ct .n { font-family: var(--r-heading-font); font-weight: 800; font-size: 18px; background: linear-gradient(135deg, var(--epam-blue), var(--epam-accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .reveal .card .cl { font-size: 13px; color: var(--epam-subtle); line-height: 1.32; }
+    .reveal .card .cl b { color: #C9D1D9; }
+    .reveal .out { font-size: 12px; color: var(--epam-accent); margin-top: 8px; line-height: 1.3; }
+
+    .reveal .gate { border: 1px dashed rgba(0,201,167,0.5); background: rgba(0,201,167,0.05); border-radius: 10px; padding: 9px 14px; font-size: 13.5px; color: #E6E9ED; text-align: center; margin-top: 14px; }
+    .reveal .gate b { color: var(--epam-accent); }
+    .reveal .decision { border-radius: 10px; padding: 9px 14px; font-size: 14px; color: #fff; text-align: center; margin-top: 14px;
+      background: linear-gradient(90deg, rgba(0,160,227,0.14), rgba(0,201,167,0.10)); border: 1px solid rgba(0,160,227,0.4); }
+    .reveal .decision .sep { color: var(--epam-subtle); margin: 0 8px; }
+
+    .reveal a { color: var(--epam-blue); }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ═══════════════════════ COVER (MQ series sheet) ═══════════════════════ -->
+      <section class="cover" data-background-image="assets/cover.png" data-background-size="cover" data-background-position="center" style="padding:0;">
+        <div style="position:absolute; left:0; right:0; bottom:0; padding:44px 6% 30px; background:linear-gradient(0deg, rgba(13,17,23,0.96) 0%, rgba(13,17,23,0.84) 58%, rgba(13,17,23,0) 100%); text-align:left;">
+          <h1 style="font-size:40px; margin:0; line-height:1.08; letter-spacing:-0.02em;">Semantic layers &amp; FIBO-based model discovery</h1>
+          <p style="font-size:17px; color:var(--epam-blue); font-weight:600; letter-spacing:0.01em; margin:16px 0 0;">Connect enterprise &amp; physical models to FIBO and Knowledge Catalog &mdash; a bounded PoC</p>
+          <p style="font-size:14px; color:#fff; margin:10px 0 0;"><strong>Stefan Siprell</strong> &middot; EPAM &middot; Public</p>
+        </div>
+        <aside class="notes">
+          A proposal for exploration, not a report of results. We assess the metadata model (its types, properties, relationships and constraints), not estate-wide data population. Everything FIBO-specific is a hypothesis until the bank's ELM–FIBO mappings and native modelling files are inspected. Source: Chapter 1 of metadata-landscape-and-gaps-v2-ingestion.md (working draft, 2 Oct 2026).
+        </aside>
+      </section>
+
+      <!-- ═══════════════════════ 01 / 11 ═══════════════════════ -->
+      <section data-marker="01 / 11">
+        <h2 class="title">Activate enterprise models for <span class="ac">semantic data discovery</span></h2>
+        <div class="km">Existing modelling knowledge may provide the bridge between business questions and physical data products.</div>
+
+        <ul class="clean" style="margin-bottom:22px;">
+          <li>Six <b>semantic layers</b> explain what dependable answers require.</li>
+          <li>The assessment identifies <b>supported dimensions</b> and <b>unresolved rules</b>.</li>
+          <li>Proposed next step: consume model files and test <b>FIBO navigation</b> with <b>Neo4j</b> and <b>Google Knowledge Catalog</b>.</li>
+        </ul>
+
+        <div class="flow" style="margin-top:4px;">
+          <div class="node teal"><span class="ty">Ask</span>Business question</div>
+          <div class="conn"><span class="g">&rarr;</span></div>
+          <div class="node"><span class="ty">Enterprise model</span>Enterprise meaning</div>
+          <div class="conn"><span class="g">&rarr;</span></div>
+          <div class="node"><span class="ty">Catalog</span>Physical assets</div>
+          <div class="conn"><span class="g">&rarr;</span></div>
+          <div class="node ghost"><span class="ty">Deliver</span>Data products</div>
+        </div>
+        <div class="cap">Proposed discovery path</div>
+
+        <aside class="notes">This is a proposal for exploration. The bank's explicit ELM–FIBO mappings and the contents of native modelling files have not yet been inspected.</aside>
+      </section>
+
+      <!-- ═══════════════════════ 02 / 11 ═══════════════════════ -->
+      <section data-marker="02 / 11">
+        <h2 class="title">Six semantic layers enable <span class="ac">different kinds of prompts</span></h2>
+        <div class="km">A useful business answer can depend on several layers at once &mdash; these are distinct responsibilities, not sequential stages.</div>
+
+        <table class="grid" style="margin-top:2px;">
+          <thead><tr><th style="width:21%;">Layer</th><th style="width:33%;">Context it supplies</th><th>Example prompt</th></tr></thead>
+          <tbody>
+            <tr><td><b style="border-left:4px solid var(--l-phys); padding-left:9px; display:inline-block;">Physical</b></td><td>Assets, schemas and delivery interfaces</td><td><span class="q">&ldquo;Which tables and interfaces hold account identifiers and currency?&rdquo;</span></td></tr>
+            <tr><td><b style="border-left:4px solid var(--l-biz); padding-left:9px; display:inline-block;">Business</b></td><td>Definitions, classifications and relationships</td><td><span class="q">&ldquo;What counts as a deposit, and how does it relate to accounts?&rdquo;</span></td></tr>
+            <tr><td><b style="border-left:4px solid var(--l-ana); padding-left:9px; display:inline-block;">Analytical</b></td><td>Metrics, grain, units and reporting time</td><td><span class="q">&ldquo;What is total deposit balance by currency at quarter end?&rdquo;</span></td></tr>
+            <tr><td><b style="border-left:4px solid var(--l-qry); padding-left:9px; display:inline-block;">Query</b></td><td>Keys, joins, cardinality and composition</td><td><span class="q">&ldquo;Combine deposits, accounts and positions without counting positions twice.&rdquo;</span></td></tr>
+            <tr><td><b style="border-left:4px solid var(--l-gov); padding-left:9px; display:inline-block;">Governance</b></td><td>Accountability, permitted use and protection</td><td><span class="q">&ldquo;Can my team use this customer view, and what requires masking?&rdquo;</span></td></tr>
+            <tr><td><b style="border-left:4px solid var(--l-evi); padding-left:9px; display:inline-block;">Evidence</b></td><td>Sources, versions, approval and answer trace</td><td><span class="q">&ldquo;Show the sources, definitions and rules behind this answer.&rdquo;</span></td></tr>
+          </tbody>
+        </table>
+
+        <aside class="notes">Prompts illustrate the intended capability. They are not claims that today's assessed metadata can answer them. The same six layer colours recur on the assessment slides (3–5).</aside>
+      </section>
+
+      <!-- ═══════════════════════ 03 / 11 ═══════════════════════ -->
+      <section data-marker="03 / 11">
+        <h2 class="title">Physical and business metadata provide a <span class="ac">useful starting point</span></h2>
+        <div class="km">Structure and terminology are documented; cross-system bindings and precise relationship meaning remain partial.</div>
+
+        <div class="pair">
+          <div>
+            <div class="lh"><span class="dot" style="background:var(--l-phys);"></span>Physical semantics</div>
+            <table class="rt">
+              <tr><td class="dim">P1. Asset identity</td><td class="sc"><span class="rate r-ok">6/10</span></td></tr>
+              <tr><td class="dim">P2. Schema and structure</td><td class="sc"><span class="rate r-ok">6/10</span></td></tr>
+              <tr><td class="dim">P3. Delivery interfaces</td><td class="sc"><span class="rate r-ok">6/10</span></td></tr>
+              <tr><td class="dim">P4. Business-to-physical mappings</td><td class="sc"><span class="rate r-mid">4/10</span></td></tr>
+              <tr><td class="dim">P5. Transformation lineage</td><td class="sc"><span class="rate r-weak">2/10</span></td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="lh"><span class="dot" style="background:var(--l-biz);"></span>Business semantics</div>
+            <table class="rt">
+              <tr><td class="dim">B1. Concept definitions and scope</td><td class="sc"><span class="rate r-ok">6/10</span></td></tr>
+              <tr><td class="dim">B2. Classification and hierarchy</td><td class="sc"><span class="rate r-ok">6/10</span></td></tr>
+              <tr><td class="dim">B3. Concept relationships</td><td class="sc"><span class="rate r-mid">4/10</span></td></tr>
+              <tr><td class="dim">B4. Controlled vocabularies</td><td class="sc"><span class="rate r-ok">6/10</span></td></tr>
+              <tr><td class="dim">B5. Terminology alignment</td><td class="sc"><span class="rate r-mid">3/10</span></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="tk-strip"><b>Validate</b> the path from enterprise concept to physical field &mdash; identity, meaning and version.</div>
+        <div class="fn">Provisional support in reviewed metadata models; not measured data completeness. No aggregate score.</div>
+
+        <aside class="notes">Evidence combines Collibra, the DEX export projection, the Deposit logical structure and ingestion documentation. Native modelling files and deployed schemas were not part of this assessment. The paper does not credit FIBO alignment as an established capability. Scale: 0 none · 2 isolated · 4 coherent but partial · 6 substantial with unresolved rules · 8 most concepts connected · 10 complete and unambiguous.</aside>
+      </section>
+
+      <!-- ═══════════════════════ 04 / 11 ═══════════════════════ -->
+      <section data-marker="04 / 11">
+        <h2 class="title">Calculations and joins still require <span class="ac">explicit rules</span></h2>
+        <div class="km">Described fields and relationships provide inputs for analysis; dependable execution needs additional contracts.</div>
+
+        <div class="pair">
+          <div>
+            <div class="lh"><span class="dot" style="background:var(--l-ana);"></span>Analytical semantics</div>
+            <table class="rt">
+              <tr><td class="dim">A1. Metric definitions</td><td class="sc"><span class="rate r-weak">2/10</span></td></tr>
+              <tr><td class="dim">A2. Grain and aggregation</td><td class="sc"><span class="rate r-weak">2/10</span></td></tr>
+              <tr><td class="dim">A3. Analytical dimensions</td><td class="sc"><span class="rate r-weak">2/10</span></td></tr>
+              <tr><td class="dim">A4. Units and currency</td><td class="sc"><span class="rate r-weak">2/10</span></td></tr>
+              <tr><td class="dim">A5. Analytical time</td><td class="sc"><span class="rate r-mid">3/10</span></td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="lh"><span class="dot" style="background:var(--l-qry);"></span>Query semantics</div>
+            <table class="rt">
+              <tr><td class="dim">Q1. Business-key identity</td><td class="sc"><span class="rate r-mid">3/10</span></td></tr>
+              <tr><td class="dim">Q2. Join paths and cardinality</td><td class="sc"><span class="rate r-mid">3/10</span></td></tr>
+              <tr><td class="dim">Q3. Temporal and version alignment</td><td class="sc"><span class="rate r-mid">3/10</span></td></tr>
+              <tr><td class="dim">Q4. Duplicate and grain control</td><td class="sc"><span class="rate r-weak">2/10</span></td></tr>
+              <tr><td class="dim">Q5. Product-composition contracts</td><td class="sc"><span class="rate r-na">Not assessed</span></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="tk-strip"><b>Confirm</b> counting units, formulas, keys, cardinality and time before generating calculations or combined views.</div>
+        <div class="fn">Ratings assess reviewed model support. &ldquo;Not assessed&rdquo; means essential evidence remains unreviewed.</div>
+
+        <aside class="notes">Model files may contribute declared keys and relationships. FIBO navigation does not establish a valid SQL join, an approved metric or a cross-product composition rule.</aside>
+      </section>
+
+      <!-- ═══════════════════════ 05 / 11 ═══════════════════════ -->
+      <section data-marker="05 / 11">
+        <h2 class="title">Governed answers need <span class="ac">connected policies and evidence</span></h2>
+        <div class="km">Ownership and policy context are documented more strongly than enforcement and answer traceability.</div>
+
+        <div class="pair">
+          <div>
+            <div class="lh"><span class="dot" style="background:var(--l-gov);"></span>Governance semantics</div>
+            <table class="rt">
+              <tr><td class="dim">G1. Accountability and roles</td><td class="sc"><span class="rate r-ok">6/10</span></td></tr>
+              <tr><td class="dim">G2. Lifecycle and publication</td><td class="sc"><span class="rate r-ok">5/10</span></td></tr>
+              <tr><td class="dim">G3. Classification and policy scope</td><td class="sc"><span class="rate r-ok">6/10</span></td></tr>
+              <tr><td class="dim">G4. Permissions and masking</td><td class="sc"><span class="rate r-weak">2/10</span></td></tr>
+              <tr><td class="dim">G5. Restrictions on derived views</td><td class="sc"><span class="rate r-na">Not assessed</span></td></tr>
+            </table>
+          </div>
+          <div>
+            <div class="lh"><span class="dot" style="background:var(--l-evi);"></span>Evidence semantics</div>
+            <table class="rt">
+              <tr><td class="dim">E1. Source attribution</td><td class="sc"><span class="rate r-ok">5/10</span></td></tr>
+              <tr><td class="dim">E2. Version and effective time</td><td class="sc"><span class="rate r-mid">4/10</span></td></tr>
+              <tr><td class="dim">E3. Derivation traceability</td><td class="sc"><span class="rate r-weak">2/10</span></td></tr>
+              <tr><td class="dim">E4. Validation and approval evidence</td><td class="sc"><span class="rate r-mid">4/10</span></td></tr>
+              <tr><td class="dim">E5. Answer provenance</td><td class="sc"><span class="rate r-na">Not assessed</span></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="tk-strip"><b>Connect</b> definitions and mappings to accountable owners, applicable policy and an explainable answer path.</div>
+        <div class="fn">Provisional metadata-model assessment; data population and operational enforcement require separate verification.</div>
+
+        <aside class="notes">This concerns support in the reviewed material. It does not assert that permissions, lineage or approval processes are absent elsewhere in the bank.</aside>
+      </section>
+
+      <!-- ═══════════════════════ 06 / 11 ═══════════════════════ -->
+      <section data-marker="06 / 11">
+        <h2 class="title">Model files may contain the missing <span class="ac">physical-to-enterprise links</span></h2>
+        <div class="km">Explore the relationships already maintained by PowerDesigner/erwin modellers and enterprise data owners.</div>
+
+        <div style="display:flex; gap:28px; align-items:center;">
+          <ul class="clean" style="flex:1.05;">
+            <li><span class="lbl">Reported practice:</span> physical models reference the ELM and EDM.</li>
+            <li><span class="lbl">Hypothesis:</span> the ELM follows FIBO; explicit concept mappings need verification.</li>
+            <li><span class="lbl">Explore directly:</span> model objects, enterprise IDs, logical/physical mappings, relationships, extensions and versions.</li>
+            <li><span class="lbl">Test:</span> can these references be reconciled with catalogued physical assets and products?</li>
+          </ul>
+
+          <div style="flex:0.95;">
+            <div class="flow" style="gap:6px;">
+              <div class="node"><span class="ty">deployed</span>Physical model</div>
+              <div class="conn"><span class="g">&harr;</span><span class="c">reported;<br>inspect files</span></div>
+              <div class="node teal"><span class="ty">ELM / EDM</span>Enterprise model</div>
+              <div class="conn"><span class="g">&harr;</span><span class="c">hypothesis;<br>verify mappings</span></div>
+              <div class="node gold"><span class="ty">ontology</span>FIBO</div>
+            </div>
+            <div class="flow" style="margin-top:18px; justify-content:flex-start; gap:6px; padding-left:4px;">
+              <div class="node"><span class="ty">deployed</span>Physical model</div>
+              <div class="conn"><span class="g">&rarr;</span><span class="c">match deployed<br>asset identity</span></div>
+              <div class="node ghost"><span class="ty">Google</span>Knowledge&nbsp;Catalog</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">Request a representative physical model, its referenced logical/enterprise models, mapping artefacts and necessary extensions. Test the available native files or supported exports directly; establish format and tool version with the modellers.
+        PowerDesigner supports model-to-model mappings; erwin documents XML model export — these product capabilities do not prove that the bank's files include usable enterprise references. SAP mapping docs: https://help.sap.com/docs/SAP_POWERDESIGNER/1c741f9f80fb4ee4b189535407dd0686/c7e268236e1b10149731f0b898974a8d.html · erwin XML export: https://bookshelf.quest.com/bookshelf/9.8.00/Bookshelf_Files/HTML/erwin%20Help/Save_a_Model_in_XML_Format_XML_Export.html
+        Confirm what ELM and EDM mean locally and how they relate. The supplied FIBO notes use ELDM; do not assume all three names identify the same artefact. A FIBO-inspired logical model may have no explicit FIBO URIs; any reconstructed alignment would require separate review.</aside>
+      </section>
+
+      <!-- ═══════════════════════ 07 / 11 ═══════════════════════ -->
+      <section data-marker="07 / 11">
+        <h2 class="title">Neo4j and Knowledge Catalog connect <span class="ac">meaning to discoverable assets</span></h2>
+        <div class="km">Proposed architecture: traverse the semantic graph, then resolve the resulting concepts to governed catalog entries.</div>
+
+        <!-- FIBO reference graph (top) -->
+        <div style="display:flex; justify-content:center;">
+          <div class="node gold" style="min-width:300px;"><span class="ty">complete · versioned</span>FIBO reference graph</div>
+        </div>
+        <div style="display:flex; justify-content:center; margin:2px 0;"><div class="conn"><span class="g">&darr;</span><span class="c">versioned ontology import</span></div></div>
+
+        <!-- middle row: sources → Neo4j → catalog -->
+        <div style="display:flex; align-items:stretch; justify-content:center; gap:8px;">
+          <div class="node" style="flex:0 0 160px;"><span class="ty">left</span>Model sources<span style="font-size:11px; color:var(--epam-subtle); font-weight:400; margin-top:4px;">physical · ELM/EDM · explicit mappings</span></div>
+          <div class="conn"><span class="g">&rarr;</span><span class="c">extract IDs,<br>relationships &amp;<br>mapping evidence</span></div>
+
+          <div style="flex:0 0 auto; border:1.5px solid var(--epam-blue); border-radius:12px; background:rgba(0,160,227,0.06); padding:10px 14px;">
+            <div style="font-family:var(--r-heading-font); font-weight:700; font-size:14px; color:#fff; text-align:center; margin-bottom:8px;">Neo4j graph</div>
+            <div style="display:flex; gap:8px;">
+              <span class="chip" style="border-color:rgba(227,160,0,0.5); color:#F3C969;">FIBO concepts</span>
+              <span class="chip" style="border-color:rgba(0,201,167,0.5); color:#49D9BC;">Enterprise objects</span>
+              <span class="chip" style="border-color:rgba(0,160,227,0.5); color:#6CC6F0;">Physical objects</span>
+            </div>
+            <div style="text-align:center; font-size:11px; color:var(--epam-subtle); margin-top:7px;">+ reviewed alignment links</div>
+          </div>
+
+          <div class="conn"><span class="g">&rarr;</span><span class="c">reconcile asset IDs<br>&amp; schema paths</span></div>
+          <div class="node ghost" style="flex:0 0 160px;"><span class="ty">right</span>Knowledge Catalog<span style="font-size:11px; color:var(--epam-subtle); font-weight:400; margin-top:4px;">identity · schemas · context · ownership · lineage</span></div>
+        </div>
+
+        <!-- discovery service (bottom) -->
+        <div style="display:flex; justify-content:center; margin:2px 0;"><div class="conn"><span class="g">&uarr;</span><span class="c">graph traversal + authorised catalog lookup</span></div></div>
+        <div style="display:flex; justify-content:center;">
+          <div class="node teal" style="min-width:420px;"><span class="ty">discovery service</span>Relevant products · semantic paths · sources · unresolved mappings</div>
+        </div>
+
+        <div class="cap">Proposed PoC architecture. Complete FIBO reference scope; one bounded bank domain.</div>
+
+        <aside class="notes">&ldquo;Complete&rdquo; means a selected published FIBO production release, with required imports/dependencies accounted for; local mapping coverage remains separately measurable. FIBO publishes OWL/RDF artefacts: https://spec.edmcouncil.org/fibo/page/owl
+        Preserve the source ontology and identifiers. Validate import fidelity, including complex statements: Neo4j's specialised ontology loader imports a restricted set of constructs; an imported graph does not establish complete OWL reasoning. Choose and test a suitable RDF import/projection approach and confirm runtime compatibility: https://neo4j.com/labs/neosemantics/5.14/importing-ontologies/
+        Knowledge Catalog supports entries, aspects and built-in links, including glossary-to-asset/column definitions. Use that native support as the baseline; test whether the proposed graph adds necessary navigation — a generic &ldquo;related&rdquo; link must not replace a precise financial relationship: https://docs.cloud.google.com/knowledge-catalog/docs/metadata-overview
+        Keep the graph a reproducible projection of source-owned definitions, with mapping type, source/version, reviewer and approval state. Resolve catalog access for the requesting user before returning protected metadata. Candidate mappings remain labelled candidates.</aside>
+      </section>
+
+      <!-- ═══════════════════════ 08 / 11 ═══════════════════════ -->
+      <section data-marker="08 / 11">
+        <h2 class="title">Semantic navigation answers questions that <span class="ac">technical names miss</span></h2>
+        <div class="km">Return products together with the financial relationship that makes each product relevant.</div>
+
+        <table class="grid">
+          <thead><tr><th style="width:46%;">Example query</th><th>Expected metadata answer</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="q">&ldquo;Which products represent organisations as counterparties, issuers or reference entities?&rdquo;</span></td>
+              <td>Separate product lists by financial role, with the enterprise and physical mappings that support each result.</td>
+            </tr>
+            <tr>
+              <td><span class="q">&ldquo;Find products containing interest-rate swaps, including subtypes under different local names.&rdquo;</span></td>
+              <td>Products reached through validated ontology hierarchy and enterprise-classification links.</td>
+            </tr>
+            <tr>
+              <td><span class="q">&ldquo;Starting from an OTC derivatives product, which other products could support corporate-group exposure analysis?&rdquo;</span></td>
+              <td>Party, ownership, instrument and exposure product candidates, with semantic paths and missing analytical/join rules.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="flow" style="margin-top:14px; gap:5px; font-size:13px;">
+          <div class="node"><span class="ty">start</span>Product</div>
+          <div class="conn" style="min-width:40px;"><span class="g">&rarr;</span></div>
+          <div class="node"><span class="ty">physical</span>Asset</div>
+          <div class="conn" style="min-width:40px;"><span class="g">&rarr;</span></div>
+          <div class="node teal"><span class="ty">enterprise</span>Concept</div>
+          <div class="conn" style="min-width:52px;"><span class="g">&rarr;</span><span class="c">FIBO<br>relationship</span></div>
+          <div class="node teal"><span class="ty">enterprise</span>Related concept</div>
+          <div class="conn" style="min-width:40px;"><span class="g">&rarr;</span></div>
+          <div class="node ghost"><span class="ty">result</span>Mapped asset / product</div>
+        </div>
+
+        <div class="cap">Discovery identifies relevant metadata. Exposure calculations require governed business data and analytical rules.</div>
+
+        <aside class="notes">These are proposed test questions, not demonstrated results. &ldquo;Counterparty&rdquo;, &ldquo;issuer&rdquo; and &ldquo;reference entity&rdquo; are distinct roles; sharing a party identifier does not establish the role. Actual organisation/group membership requires instance data, identifiers and effective-time rules.</aside>
+      </section>
+
+      <!-- ═══════════════════════ 09 / 11 ═══════════════════════ -->
+      <section data-marker="09 / 11">
+        <h2 class="title">The graph should also reveal <span class="ac">mapping gaps and model changes</span></h2>
+        <div class="km">The same connections can help modellers and enterprise data teams inspect semantic coverage.</div>
+
+        <div style="display:flex; gap:28px; align-items:flex-start;">
+          <ul class="clean" style="flex:1;">
+            <li><span class="q" style="color:#fff;">&ldquo;Which ELM concepts have no reviewed mapping to a physical model or catalog entry?&rdquo;</span></li>
+            <li><span class="q" style="color:#fff;">&ldquo;Which mapped physical columns have an unresolved FIBO alignment?&rdquo;</span></li>
+            <li><span class="q" style="color:#fff;">&ldquo;Which data products depend on an enterprise definition that changed between model versions?&rdquo;</span></li>
+            <li><span class="q" style="color:#fff;">&ldquo;Show the source, model version and approval state behind this discovery result.&rdquo;</span></li>
+          </ul>
+
+          <div style="flex:1;">
+            <div style="font-family:var(--r-heading-font); font-size:12px; color:var(--epam-subtle); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Illustrative result</div>
+            <table class="grid" style="font-size:13px;">
+              <thead><tr><th>Enterprise concept</th><th>Physical / catalog binding</th><th>FIBO alignment</th><th>Evidence</th></tr></thead>
+              <tbody>
+                <tr><td>Deposit</td><td>DEPOSIT_BAL.CCY</td><td><span class="state s-rev">reviewed</span></td><td><span class="state s-rev">reviewed</span></td></tr>
+                <tr><td>Account identifier</td><td>ACCT.ACCT_ID</td><td><span class="state s-cand">candidate</span></td><td><span class="state s-cand">candidate</span></td></tr>
+                <tr><td>Counterparty role</td><td><span style="color:var(--epam-subtle);">&mdash;</span></td><td><span class="state s-unres">unresolved</span></td><td><span class="state s-unres">unresolved</span></td></tr>
+                <tr><td>Interest-rate swap subtype</td><td>TRADE.INSTR_CD</td><td><span class="state s-out">outside scope</span></td><td><span class="state s-cand">candidate</span></td></tr>
+              </tbody>
+            </table>
+            <div style="font-size:11px; color:var(--epam-subtle); margin-top:6px;">States: <span class="state s-rev">reviewed</span> <span class="state s-cand">candidate</span> <span class="state s-unres">unresolved</span> <span class="state s-out">outside imported scope</span></div>
+          </div>
+        </div>
+
+        <aside class="notes">A missing edge may mean absent mapping, an omitted source file or an extraction problem. Coverage reports need a declared denominator and import scope. Change-impact results describe model dependencies; executed transformation lineage requires additional evidence. Model-file consumption primarily tests physical/business mapping support and source traceability; the other semantic layers retain their separate requirements.</aside>
+      </section>
+
+      <!-- ═══════════════════════ 10 / 11 ═══════════════════════ -->
+      <section data-marker="10 / 11">
+        <h2 class="title">Connect the owners, inspect the models, <span class="ac">then build the PoC</span></h2>
+        <div class="km">Establish usable sources and agreed semantics before implementing the navigation experiment.</div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="ct"><span class="n">1</span> Connect to the modellers</div>
+            <div class="cl"><b>Who:</b> PowerDesigner/erwin leads</div>
+            <div class="out">&rarr; Representative model files, tool versions, referenced models/extensions and an extraction test of enterprise bindings.</div>
+          </div>
+          <div class="card">
+            <div class="ct"><span class="n">2</span> Connect to enterprise data</div>
+            <div class="cl"><b>Who:</b> ELM/EDM owners and stewards</div>
+            <div class="out">&rarr; Confirmed terminology, model authority, actual FIBO alignment, approved mapping meanings and a reviewed question set.</div>
+          </div>
+          <div class="card accent">
+            <div class="ct"><span class="n">3</span> Create the PoC</div>
+            <div class="cl"><b>Who:</b> Neo4j, Knowledge Catalog &amp; platform owners, with the domain team</div>
+            <div class="out">&rarr; Complete versioned FIBO import, one domain's models, catalog bindings and explainable discovery/coverage queries.</div>
+          </div>
+        </div>
+
+        <div class="gate"><b>Scope:</b> one business area, a few connected data products, ~20&ndash;30 reviewed questions. Candidate domains: party, trading/instruments and exposure &mdash; subject to source availability.</div>
+
+        <aside class="notes">The question count and domain are proposed PoC scope, not agreed commitments. Select a domain represented in available models; the Deposit evidence does not demonstrate coverage of the trading example. Record availability, ownership and effort before agreeing dates. Begin with metadata discovery and mapping evidence; business-record calculations need a further scope decision. Gate before building: sample files, mapping owners, catalog access and evaluation scope confirmed.</aside>
+      </section>
+
+      <!-- ═══════════════════════ 11 / 11 ═══════════════════════ -->
+      <section data-marker="11 / 11">
+        <h2 class="title">Continue only if the PoC demonstrates <span class="ac">additional discovery value</span></h2>
+        <div class="km">Measure the contribution of model extraction and FIBO separately, then decide how much architecture is justified.</div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="ct"><span class="n">1</span> Knowledge Catalog</div>
+            <div class="cl">Current search, glossary links and metadata &mdash; the native baseline.</div>
+          </div>
+          <div class="card">
+            <div class="ct"><span class="n">2</span> + Enterprise/physical models</div>
+            <div class="cl">Additional value from recovered model relationships.</div>
+          </div>
+          <div class="card accent">
+            <div class="ct"><span class="n">3</span> + FIBO in Neo4j</div>
+            <div class="cl">Additional value from financial roles, hierarchies and graph navigation.</div>
+          </div>
+        </div>
+
+        <div class="tk-strip" style="margin-top:14px;"><b>Success evidence:</b> relevant-product precision/recall · correct, traceable paths · measured mapping coverage · useful results beyond the preceding baseline · acceptable response time and maintenance effort.</div>
+
+        <div class="decision">Extend native catalog support <span class="sep">/</span> continue graph approach <span class="sep">/</span> investigate formal reasoning</div>
+        <div class="fn"><b style="color:#C9D1D9;">Decision requested:</b> nominate the modelling, enterprise data and platform owners; provide a representative model package and catalog sample; agree one domain and PoC acceptance criteria.</div>
+
+        <aside class="notes">Agree thresholds before implementation. Include missing mappings, ambiguous roles, model changes and denied catalog access in the test set. Results must expose uncertainty rather than silently completing a path. Retain Neo4j only if demonstrated value justifies synchronisation, governance and operating effort. If formal OWL inference is needed, evaluate it explicitly.
+
+Architecture choices to test (qualitative, not costs): A. Extend native catalog &amp; model bindings — reuse existing catalog surfaces; shortest if native links suffice; risk: native representation may limit required paths. B. Catalog + Neo4j navigation PoC (recommended) — tests the intended financial navigation; explainable discovery across roles and hierarchies; risk: projection fidelity and synchronisation. C. Add formal ontology reasoning — answers supported by explicit inference rules; risk: reasoning fidelity and added operational dependencies; longer unless inference is already required. Recommend B as an experiment; choose A if the native baseline meets the questions adequately; investigate C only when reviewed questions require inference beyond the validated traversal.</aside>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+  <script src="../../node_modules/reveal.js/plugin/notes/notes.js"></script>
+  <script src="../../node_modules/reveal.js/plugin/highlight/highlight.js"></script>
+  <script>
+    // Section marker (top-left) + three-part footer on every marked slide.
+    // Cover carries no data-marker → no marker, no footer.
+    document.querySelectorAll('.reveal .slides section[data-marker]').forEach(function (s) {
+      var m = s.dataset.marker;
+      var marker = document.createElement('div');
+      marker.className = 'marker'; marker.textContent = m; s.appendChild(marker);
+      var f = document.createElement('div');
+      f.className = 'deck-footer';
+      f.innerHTML = '<span>EPAM · Public</span><span class="mid">Semantic layers &amp; FIBO discovery</span><span>' + m + '</span>';
+      s.appendChild(f);
+    });
+
+    Reveal.initialize({
+      width: 1280, height: 720, margin: 0.04,
+      center: false, hash: true, slideNumber: false, transition: 'slide',
+      plugins: [RevealNotes, RevealHighlight]
+    });
+  </script>
+</body>
+</html>
