@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angriff ist die beste Verteidigung</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../templates/themes/epam.css">
+  <style>
+    /* ─────────────────────────────────────────────────────────────
+       Angriff ist die beste Verteidigung · Keynote-Teil Stefan Siprell
+       Keynote style: near-black, white text, ONE accent (EPAM cyan).
+       Spec pt → px at ~0.85 of true 96dpi scale (1280×720 canvas).
+       ───────────────────────────────────────────────────────────── */
+    :root {
+      --bg: #0F1115;
+      --ac: #00A0E3;          /* the one accent */
+      --mute: #8B949E;
+      --line: rgba(139,148,158,0.45);
+      --r-background-color: #0F1115;
+      --r-main-font-size: 28px;
+    }
+    .reveal-viewport { background-image: none !important; background-color: var(--bg) !important; }
+    .reveal::after { display: none !important; }
+    .reveal .slides section { padding: 64px 72px 72px; height: 720px; box-sizing: border-box; text-align: left; }
+    .reveal .slides > section.present:not(.cover):not(.closing) { display: flex !important; flex-direction: column; }
+    .reveal p { margin: 0; line-height: 1.3; }
+    .reveal h1, .reveal h2 { text-align: left; }
+    .reveal h1::after, .reveal h2::after { display: none !important; content: none !important; }
+    .reveal h2 { color: #fff; }
+    .reveal .ac, .reveal h2 .ac, .reveal h1 .ac { color: var(--ac); }
+
+    /* ── Title + rhythm ── */
+    .reveal .ti { font-family: var(--r-heading-font); font-weight: 700; color: #fff; font-size: 54px; line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 24px; max-width: 100%; }
+    .reveal .body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .reveal .t { font-size: 28px; color: #E6E9ED; line-height: 1.3; }
+    .reveal .t26 { font-size: 27px; color: #E6E9ED; line-height: 1.3; }
+    .reveal .sup { font-size: 19px; color: var(--mute); line-height: 1.35; }
+    .reveal .hero { font-family: var(--r-heading-font); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--ac); }
+    .reveal .kern { font-family: var(--r-heading-font); font-weight: 600; color: var(--ac); line-height: 1.2; letter-spacing: -0.01em; }
+    .reveal .src { position: absolute; left: 72px; right: 72px; bottom: 44px; font-size: 15px; color: var(--mute); line-height: 1.3; }
+
+    /* ── Marker + footer ── */
+    .reveal .marker { position: absolute; top: 24px; left: 72px; font-family: var(--r-heading-font); font-size: 19px; color: var(--mute); letter-spacing: 0.08em; font-weight: 500; }
+    .reveal .deck-footer { position: absolute; bottom: 16px; left: 72px; right: 72px; display: flex; justify-content: space-between; font-size: 14px; color: rgba(139,148,158,0.75); letter-spacing: 0.04em; font-family: var(--r-heading-font); }
+    .reveal .deck-footer .mid { color: var(--mute); }
+
+    /* ── Placeholder tags ── */
+    .reveal .tag { font-size: 14px; font-weight: 500; line-height: 1.3; }
+    .reveal .tag.red { color: #FF5A5A; }
+    .reveal .tag.org { color: #FFA033; }
+
+    /* ── Cover ── */
+    .reveal section.cover { padding: 0 72px; }
+    .reveal .cover h1 { position: absolute; left: 72px; top: 215px; width: 1100px; font-size: 100px; line-height: 1.02; letter-spacing: -0.035em; margin: 0; font-weight: 800; color: #fff; }
+    .reveal .cover .rule { position: absolute; left: 72px; top: 440px; width: 120px; height: 3px; background: var(--ac); }
+    .reveal .cover h2.sub { position: absolute; left: 72px; top: 468px; font-size: 40px; font-weight: 500; color: #fff; margin: 0; letter-spacing: -0.015em; }
+    .reveal .cover .meta { position: absolute; left: 72px; top: 560px; font-size: 19px; color: var(--mute); letter-spacing: 0.02em; }
+    .reveal .cover .logo { position: absolute; left: 72px; bottom: 44px; height: 38px; }
+    .reveal .cover .foot { position: absolute; right: 72px; bottom: 50px; font-size: 14px; color: rgba(139,148,158,0.75); font-family: var(--r-heading-font); }
+
+    /* ── Slide 02: Unterschriften ── */
+    .reveal .cols { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto repeat(4, 1fr); column-gap: 0; flex: 1; min-height: 0; }
+    .reveal .cols .h { font-family: var(--r-heading-font); font-weight: 700; font-size: 32px; color: #fff; padding-bottom: 10px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .reveal .cols .h.r { color: var(--ac); padding-left: 56px; }
+    .reveal .cols .l { display: flex; align-items: center; gap: 18px; font-size: 28px; color: #C9D1D9; border-right: 1px solid var(--line); padding-right: 32px; }
+    .reveal .cols .r { display: flex; align-items: center; gap: 18px; font-size: 28px; color: #fff; padding-left: 56px; }
+    .reveal .cols .r.last { font-weight: 700; }
+    .reveal .cols svg.ic { flex: 0 0 auto; }
+    .reveal .q { font-family: var(--r-heading-font); font-weight: 600; font-size: 36px; line-height: 1.2; color: var(--ac); margin-top: 20px; letter-spacing: -0.015em; }
+
+    /* ── Slide 03: two stat blocks ── */
+    .reveal .stats { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 72px; flex: 1; align-content: start; }
+    .reveal .stats .lab { font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 12px; }
+    .reveal .stats .hero { font-size: 160px; margin-bottom: 12px; }
+    .reveal .stats .hero.w { color: #fff; }
+
+    /* ── Slides 04 / 06: hero left, text right ── */
+    .reveal .pairgrid { display: grid; grid-template-columns: 0.9fr 1.7fr; column-gap: 56px; align-items: center; flex: 1; min-height: 0; }
+    .reveal .pairgrid .hero { font-size: 190px; }
+    .reveal .pairgrid .txt > * + * { margin-top: 24px; }
+
+    /* ── Slide 05 timelines ── */
+    .reveal .tl-grid { display: grid; grid-template-columns: 720px 1fr; column-gap: 48px; flex: 1; min-height: 0; }
+    .reveal .tl-grid .t { font-size: 24px; }
+    .reveal .tl-grid .txt > * + * { margin-top: 24px; }
+    .reveal .tl-lab { font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); margin: 0 0 4px; }
+
+    /* ── Slide 07 ── */
+    .reveal .plan-grid { display: grid; grid-template-columns: 700px 1fr; column-gap: 40px; flex: 1; min-height: 0; }
+    .reveal .plan-grid .t { font-size: 23px; line-height: 1.25; }
+    .reveal .plan-grid .txt > * + * { margin-top: 14px; }
+    .reveal .inset { margin-top: 12px; border: 1.5px dashed rgba(255,90,90,0.7); border-radius: 8px; display: flex; align-items: center; padding: 8px 12px; }
+    .reveal .inset .tag { font-size: 13px; }
+
+    /* ── Slide 09 ── */
+    .reveal .tg { display: grid; grid-template-columns: 0.8fr 2fr; column-gap: 56px; flex: 1; min-height: 0; align-items: start; }
+    .reveal .tg .hero { font-size: 150px; margin-bottom: 12px; }
+    .reveal .tg .t { font-size: 25px; }
+    .reveal .tg .txt > * + * { margin-top: 20px; }
+    .reveal .vbox { margin-top: 24px; border: 1.5px solid var(--ac); border-radius: 14px; padding: 14px 22px; display: flex; gap: 22px; align-items: center; }
+    .reveal .vbox .vh { font-family: var(--r-heading-font); font-weight: 700; font-size: 22px; color: #fff; margin-bottom: 4px; }
+    .reveal .vbox .vb { font-size: 21px; color: #C9D1D9; line-height: 1.3; }
+
+    /* ── Slide 10 cards ── */
+    .reveal .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; flex: 1; min-height: 0; max-height: 330px; }
+    .reveal .c3 { border: 1.5px solid var(--line); border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .reveal .c3 .ch { font-family: var(--r-heading-font); font-weight: 700; font-size: 26px; color: #fff; display: flex; align-items: center; gap: 14px; }
+    .reveal .c3 .cb { font-size: 22px; color: #C9D1D9; line-height: 1.35; }
+
+    /* ── Closing ── */
+    .reveal section.closing { padding: 0 72px; }
+    .reveal .closing .ln { position: absolute; left: 72px; margin: 0; font-family: var(--r-heading-font); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; color: #fff; }
+    .reveal .closing .l1 { top: 150px; font-size: 80px; }
+    .reveal .closing .l2 { top: 275px; font-size: 80px; }
+    .reveal .closing .l3 { top: 385px; font-size: 98px; color: var(--ac); }
+    .reveal .closing .hand { position: absolute; right: 72px; bottom: 44px; font-size: 27px; color: var(--mute); }
+
+    /* ── Appendix ── */
+    .reveal .srcs { column-count: 2; column-gap: 48px; font-size: 16px; line-height: 1.4; color: #C9D1D9; list-style: none; margin: 0; padding: 0; }
+    .reveal .srcs li { margin: 0 0 14px; break-inside: avoid; padding-left: 0; }
+    .reveal .srcs li b { color: #fff; font-weight: 600; }
+    .reveal ul.srcs > li::before { display: none; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ═══════ 01 · COVER ═══════ -->
+      <section class="cover" data-background-color="#0F1115">
+        <h1>Angriff ist die beste Verteidigung</h1>
+        <div class="rule"></div>
+        <h2 class="sub">KI wird Massenware – <span class="ac">für Angreifer zuerst</span></h2>
+        <div class="meta">Stefan Siprell · EPAM Systems · SiBe-Arbeitskreis · 17. November 2026</div>
+        <img class="logo" src="../../templates/themes/epam-logo.png" alt="EPAM">
+        <aside class="notes">
+          „Ich mache es kurz: Wir müssen KI angreifend einsetzen. In der Entwicklung, im Betrieb, in der Abwehr. Und zwar bevor andere das gegen uns tun. In den nächsten 20 Minuten zeige ich Ihnen, warum das keine Option mehr ist, sondern Pflicht." (0:30)
+        </aside>
+      </section>
+
+      <!-- ═══════ 02 · Unterschrift ═══════ -->
+      <section data-marker="02 / 10">
+        <h2 class="ti">Angreifer brauchen <span class="ac">keine einzige Unterschrift</span></h2>
+        <div class="body">
+          <div class="cols">
+            <div class="h">Verteidiger</div>
+            <div class="h r fragment" data-fragment-index="1">Angreifer</div>
+
+            <div class="l"><svg class="ic" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#8B949E" stroke-width="2"><rect x="6" y="17" width="22" height="9" rx="2"/><path d="M12 17v-6a5 5 0 0 1 10 0v6"/><path d="M4 30h26"/></svg>Budgetrunde</div>
+            <div class="r fragment" data-fragment-index="1"><svg class="ic" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#00A0E3" stroke-width="2.4" stroke-linecap="round"><path d="M27 17a10 10 0 1 1-4-8"/><path d="M26 4v6h-6"/></svg>Ausprobieren</div>
+
+            <div class="l"><svg class="ic" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#8B949E" stroke-width="2"><rect x="6" y="17" width="22" height="9" rx="2"/><path d="M12 17v-6a5 5 0 0 1 10 0v6"/><path d="M4 30h26"/></svg>Ausschreibung</div>
+            <div class="r fragment" data-fragment-index="1"><span style="width:34px;flex:0 0 auto"></span>Scheitern</div>
+
+            <div class="l"><svg class="ic" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#8B949E" stroke-width="2"><rect x="6" y="17" width="22" height="9" rx="2"/><path d="M12 17v-6a5 5 0 0 1 10 0v6"/><path d="M4 30h26"/></svg>Datenschutzprüfung</div>
+            <div class="r fragment" data-fragment-index="1"><span style="width:34px;flex:0 0 auto"></span>Wiederholen</div>
+
+            <div class="l"><svg class="ic" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#8B949E" stroke-width="2"><rect x="6" y="17" width="22" height="9" rx="2"/><path d="M12 17v-6a5 5 0 0 1 10 0v6"/><path d="M4 30h26"/></svg>Freigabe im Change-Termin</div>
+            <div class="r last fragment" data-fragment-index="1"><span style="width:34px;flex:0 0 auto"></span>Tausendfach. Rund um die Uhr.</div>
+          </div>
+          <p class="q fragment" data-fragment-index="2">Wie viele Unterschriften brauchen Sie, um eine Sicherheitslücke zu schließen?</p>
+        </div>
+        <div class="tag red" style="position:absolute;left:72px;bottom:36px;">[CONFIRM: Vertraulichkeitsstufe „Öffentlich" im Footer?]</div>
+        <aside class="notes">
+          „Schauen Sie auf die linke Seite. So sieht bei uns Sicherheit aus: Budget, Ausschreibung, Datenschutz, Change-Termin. Alles richtig, alles wichtig. Und jetzt die rechte Seite: Der Angreifer fragt niemanden. Er probiert, scheitert, probiert wieder. Tausendfach. Ohne Governance, ohne Codequalität, ohne Freigabe. Meine Frage an Sie: Wie viele Unterschriften brauchen Sie, um eine Lücke zu schließen?" Pause, Handzeichen abwarten. (1:45)
+        </aside>
+      </section>
+
+      <!-- ═══════ 03 · Angriff läuft schon ═══════ -->
+      <section data-marker="03 / 10">
+        <h2 class="ti">Der Angriff läuft schon – <span class="ac">mit KI am Steuer</span></h2>
+        <div class="body">
+          <div class="stats">
+            <div class="lab">International</div>
+            <div class="lab">Deutschland</div>
+            <div class="hero">80–90 %</div>
+            <div class="hero w">Jedes 6.</div>
+            <div>
+              <p class="t26">der Angriffsarbeit erledigte die KI selbst.</p>
+              <p class="sup" style="margin-top:14px;">Staatlich gesteuerte Spionagekampagne gegen rund 30 Ziele, September 2025</p>
+            </div>
+            <div>
+              <p class="t26">Unternehmen in Deutschland hat KI-gestützte Angriffe oder Betrugsversuche bereits registriert.</p>
+            </div>
+          </div>
+        </div>
+        <div class="src">Quelle: Anthropic, Threat Report (November 2025) · BSI und TÜV-Verband, KI-Sicherheitsstudie 2026</div>
+        <aside class="notes">
+          „Das ist kein Zukunftsszenario. Im September 2025 hat eine staatlich gesteuerte Gruppe rund 30 Unternehmen und Behörden angegriffen. Die Menschen haben nur noch die Ziele ausgesucht und an wenigen Stellen freigegeben. Den Rest, 80 bis 90 Prozent der Arbeit, hat die KI erledigt. Und in Deutschland? Laut BSI und TÜV hat bereits jedes sechste Unternehmen KI-gestützte Angriffe registriert. Zur Ehrlichkeit gehört: Vollautonome Angriffe ohne jeden Menschen sieht Google bisher noch nicht. Noch nicht." (1:50)
+        </aside>
+      </section>
+
+      <!-- ═══════ 04 · 50 Dollar ═══════ -->
+      <section data-marker="04 / 10">
+        <h2 class="ti" style="font-size:50px;">Eine 27 Jahre alte Lücke kostet <span class="ac">heute nur noch 50&nbsp;Dollar</span></h2>
+        <div class="body">
+          <div class="pairgrid">
+            <div class="hero">50 $</div>
+            <div class="txt">
+              <p class="t26">OpenBSD gilt als eines der sichersten Betriebssysteme der Welt.</p>
+              <p class="t26">Eine KI fand dort eine Lücke, die 27 Jahre lang übersehen wurde.</p>
+              <div>
+                <p class="sup">Der entscheidende Durchlauf: unter 50 Dollar. Die gesamte Suche: unter 20.000 Dollar.</p>
+                <p class="sup" style="margin-top:8px;">Firefox: 22 Lücken in 14 Tagen, für rund 4.000 Dollar.</p>
+              </div>
+            </div>
+          </div>
+          <p class="kern" style="font-size:30px; font-style:italic; margin-bottom:44px;">Früher brauchte es einen Meisterdieb. Heute rüttelt ein Automat an jeder Tür.</p>
+        </div>
+        <div class="src">Quelle: Anthropic Frontier Red Team (April 2026) · Anthropic und Mozilla (März 2026)</div>
+        <aside class="notes">
+          „Früher war die Suche nach einer unbekannten Lücke teuer. Sie brauchten Spezialisten, Wochen oder Monate, Budgets im sechsstelligen Bereich. Heute: OpenBSD, gebaut von Leuten, die von Sicherheit besessen sind. Eine KI findet dort eine Lücke, die 27 Jahre lang niemand gesehen hat. Der entscheidende Durchlauf kostete unter 50 Dollar, die ganze Suchkampagne unter 20.000. Ich gebe als Entwickler pro Tag mehr für KI aus, als Anthropic für Firefox gebraucht hat. Die Schwachstellensuche ist zur Massenware geworden. Für jeden. Auch für die Gegenseite." (2:00)
+        </aside>
+      </section>
+
+      <!-- ═══════ 05 · Zeitfenster ═══════ -->
+      <section data-marker="05 / 10">
+        <h2 class="ti" style="font-size:50px;">Das Zeitfenster ist zu: <span class="ac">Angriffe kommen vor dem Patch</span></h2>
+        <div class="body">
+          <div class="tl-grid">
+            <div>
+              <p class="tl-lab">Früher</p>
+              <svg viewBox="0 0 720 100" width="720" height="100" style="display:block">
+                <line x1="40" y1="34" x2="650" y2="34" stroke="#8B949E" stroke-width="2"/>
+                <rect x="60" y="28" width="360" height="12" rx="3" fill="rgba(139,148,158,0.4)"/>
+                <text x="240" y="30" text-anchor="middle" font-size="16" fill="#8B949E" dy="-8">Wochen bis Monate</text>
+                <circle cx="60" cy="34" r="9" fill="#0F1115" stroke="#fff" stroke-width="2.5"/>
+                <circle cx="440" cy="34" r="9" fill="#0F1115" stroke="#fff" stroke-width="2.5"/>
+                <circle cx="640" cy="34" r="9" fill="#0F1115" stroke="#fff" stroke-width="2.5"/>
+                <g font-size="15" fill="#C9D1D9" text-anchor="middle"><text x="60" y="72">Lücke entdeckt</text><text x="440" y="72">Patch</text><text x="640" y="72">Angriff</text></g>
+              </svg>
+              <div class="fragment" data-fragment-index="1" style="margin-top:12px;">
+                <p class="tl-lab">Heute</p>
+                <svg viewBox="0 0 720 220" width="720" height="220" style="display:block">
+                  <line x1="40" y1="34" x2="650" y2="34" stroke="#8B949E" stroke-width="2"/>
+                  <circle cx="60" cy="34" r="9" fill="#0F1115" stroke="#fff" stroke-width="2.5"/>
+                  <circle cx="250" cy="34" r="12" fill="#00A0E3" stroke="#00A0E3"/>
+                  <circle cx="440" cy="34" r="9" fill="#0F1115" stroke="#fff" stroke-width="2.5"/>
+                  <g font-size="15" fill="#C9D1D9" text-anchor="middle"><text x="60" y="72">Lücke entdeckt</text><text x="440" y="72">Patch</text></g>
+                  <text x="250" y="72" text-anchor="middle" font-size="15" fill="#00A0E3" font-weight="700">Angriff</text>
+                  <path d="M250 90 v12 h190 v-12" fill="none" stroke="#00A0E3" stroke-width="2.5"/>
+                  <text x="345" y="168" text-anchor="middle" font-size="62" font-weight="800" fill="#00A0E3" font-family="Outfit, sans-serif" letter-spacing="-2">–7 Tage</text>
+                  <line x1="345" y1="102" x2="345" y2="124" stroke="#00A0E3" stroke-width="2.5"/>
+                </svg>
+              </div>
+            </div>
+            <div class="txt fragment" data-fragment-index="2">
+              <p class="t">Im Schnitt wird eine Lücke heute eine Woche vor dem Patch ausgenutzt.</p>
+              <p class="t">BSI-Präsidentin Plattner: Die Zeit zwischen Entdeckung und Angriff schrumpft drastisch.</p>
+              <p class="t">Nur 11 % der Unternehmen haben Notfallprozesse für KI-Vorfälle.</p>
+            </div>
+          </div>
+          <p class="kern fragment" data-fragment-index="2" style="font-size:30px; margin-bottom:44px;">Auf den Patch des Herstellers zu warten, ist keine Strategie mehr.</p>
+        </div>
+        <div class="src">Quelle: Google Mandiant, M-Trends 2026 · BSI (2026) · BSI und TÜV-Verband, KI-Sicherheitsstudie 2026</div>
+        <aside class="notes">
+          „Früher galt: Eine Lücke wird bekannt, der Hersteller liefert ein Update, und Sie haben ein paar Wochen Zeit. Diese Zeit gibt es nicht mehr. Nach Google wird eine Lücke heute im Schnitt eine Woche ausgenutzt, bevor es überhaupt ein Update gibt. Die BSI-Präsidentin sagt dasselbe. Und nur jedes zehnte Unternehmen hat einen Notfallplan für KI-Vorfälle. Wer auf den Hersteller wartet, wartet auf den Einbruch." (1:50)
+        </aside>
+      </section>
+
+      <!-- ═══════ 06 · Wer nicht selbst sucht ═══════ -->
+      <section data-marker="06 / 10">
+        <h2 class="ti" style="font-size:64px;"><span class="ac">Wer nicht selbst sucht</span>, wird gefunden</h2>
+        <div class="body">
+          <div class="pairgrid">
+            <div class="hero">423</div>
+            <div class="txt">
+              <p class="t26">geschlossene Sicherheitslücken in einem Monat bei Mozilla – rund 20-mal so viele wie im Schnitt 2025.</p>
+              <p class="t26">Künftig prüft die KI jede Änderung, bevor sie ins Produkt geht.</p>
+            </div>
+          </div>
+          <p style="font-size:26px; color:var(--mute); border-top:1px solid var(--line); padding-top:20px; margin-bottom:44px;">Und in Deutschland? Nur 31 % der KI-Anwender setzen KI für die eigene Sicherheit ein.</p>
+        </div>
+        <div class="src">Quelle: Mozilla (April / Mai 2026) · BSI und TÜV-Verband, KI-Sicherheitsstudie 2026</div>
+        <aside class="notes">
+          „Jetzt die gute Nachricht. Dasselbe Werkzeug steht auch uns zur Verfügung. Mozilla, der Hersteller von Firefox, hat genau das gemacht: die eigene Software mit KI angegriffen, bevor es andere tun. Ergebnis: 423 geschlossene Lücken in einem Monat. Normal waren gut 20. Und Mozilla geht weiter: Künftig prüft die KI jede einzelne Änderung, bevor sie ausgeliefert wird. In Deutschland nutzen dagegen nur 31 Prozent der KI-Anwender KI für die eigene Sicherheit. Merken Sie sich einen Satz: Wer nicht selbst sucht, wird gefunden." (1:50)
+        </aside>
+      </section>
+
+      <!-- ═══════ 07 · Lageplan ═══════ -->
+      <section data-marker="07 / 10">
+        <h2 class="ti" style="font-size:48px;">Tausend Funde – <span class="ac">nur der Lageplan sagt, welcher zählt</span></h2>
+        <div class="body">
+          <div class="plan-grid">
+            <div>
+              <svg viewBox="0 0 700 330" width="700" height="330" style="display:block" font-family="Outfit, sans-serif">
+                <defs>
+                  <g id="warn"><path d="M0 -14 L15 12 H-15 Z" fill="#0F1115" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -5 V4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="0" cy="8" r="1.3" fill="currentColor"/></g>
+                </defs>
+                <!-- connections -->
+                <g stroke="#8B949E" stroke-width="2" fill="none">
+                  <line x1="85" y1="76" x2="85" y2="165"/>
+                  <line x1="150" y1="48" x2="190" y2="48"/>
+                  <line x1="320" y1="48" x2="360" y2="48"/>
+                  <line x1="490" y1="48" x2="530" y2="48"/>
+                  <line x1="425" y1="76" x2="425" y2="165"/>
+                  <line x1="395" y1="76" x2="270" y2="165"/>
+                  <line x1="595" y1="76" x2="595" y2="165"/>
+                  <line x1="490" y1="193" x2="530" y2="193"/>
+                </g>
+                <!-- accent path (build 2) -->
+                <line class="fragment" data-fragment-index="1" x1="490" y1="193" x2="530" y2="193" stroke="#00A0E3" stroke-width="7"/>
+                <!-- rooms -->
+                <g fill="#0F1115" stroke="#C9D1D9" stroke-width="1.8">
+                  <rect x="20" y="20" width="130" height="56" rx="4"/>
+                  <rect x="190" y="20" width="130" height="56" rx="4"/>
+                  <rect x="360" y="20" width="130" height="56" rx="4"/>
+                  <rect x="530" y="20" width="130" height="56" rx="4"/>
+                  <rect x="20" y="165" width="130" height="56" rx="4"/>
+                  <rect x="190" y="165" width="130" height="56" rx="4"/>
+                  <rect x="360" y="165" width="130" height="56" rx="4"/>
+                  <rect x="530" y="165" width="130" height="56" rx="4" stroke="#00A0E3" stroke-width="3"/>
+                </g>
+                <g fill="#fff" font-size="19" font-weight="500" text-anchor="middle">
+                  <text x="85" y="55">Webshop</text><text x="255" y="55">Warenkorb</text><text x="425" y="55">Kasse</text><text x="595" y="55">Zahlung</text>
+                  <text x="85" y="199">Werbebanner</text><text x="255" y="199">Versand</text>
+                  <text x="425" y="193" font-size="17">Betrugs-</text><text x="425" y="211" font-size="17">erkennung</text>
+                  <text x="595" y="188">Kundendaten</text>
+                </g>
+                <text x="615" y="209" text-anchor="middle" font-size="13" fill="#00A0E3" font-weight="700" letter-spacing="1">KRONJUWEL</text>
+                <!-- vault icon -->
+                <g transform="translate(545 205)" fill="none" stroke="#00A0E3" stroke-width="1.6"><rect x="-8" y="-8" width="16" height="16" rx="2"/><circle r="3.5"/><path d="M0 -3.5V-6M0 3.5V6M-3.5 0H-6M3.5 0H6"/></g>
+                <!-- warning markers (identical) -->
+                <use href="#warn" x="146" y="168" style="color:#E6E9ED"/>
+                <use href="#warn" x="486" y="168" style="color:#E6E9ED"/>
+                <use class="fragment" data-fragment-index="1" href="#warn" x="486" y="168" style="color:#00A0E3"/>
+                <!-- labels -->
+                <g class="fragment" data-fragment-index="1">
+                  <line x1="85" y1="221" x2="85" y2="246" stroke="#8B949E" stroke-width="1.5"/>
+                  <line x1="425" y1="221" x2="425" y2="246" stroke="#00A0E3" stroke-width="1.5"/>
+                  <g font-size="16" fill="#C9D1D9">
+                    <text x="20" y="266">Gleicher Fund · Werbebanner</text>
+                    <text x="20" y="288">· Ticket an den Verantwortlichen</text>
+                  </g>
+                  <g font-size="16" fill="#00A0E3">
+                    <text x="360" y="266">Gleicher Fund · Betrugserkennung</text>
+                    <text x="360" y="288">· sofort gestoppt – zwei Schritte</text>
+                    <text x="360" y="310">bis zu den Zahlungsdaten</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="txt">
+              <p class="t">KI findet Lücken im Akkord.</p>
+              <p class="t">Entscheidend ist: Was hängt dran? Wie groß wäre der Schaden? Was zuerst?</p>
+              <p class="t">Der Lageplan entsteht automatisch aus Code, Infrastruktur und laufendem Betrieb.</p>
+              <div class="inset"><span class="tag red">[Stefan: Screenshot aus dem Estate Scanner (Referenzanwendung Astronomy Shop), Graph mit Kritikalitätsfärbung und Pfad zu den Kronjuwelen, ≥1200px breit, keine Kundendaten, bis 16.11. abends]</span></div>
+              <p class="sup" style="margin-top:8px; font-size:15px;">Beispiel: EPAM Estate Scanner auf einer öffentlichen Referenzanwendung</p>
+            </div>
+          </div>
+          <p class="kern fragment" data-fragment-index="2" style="font-size:28px; margin-bottom:36px;">Ein Brandmelder in der Abstellkammer ist nicht dasselbe wie einer im Serverraum.</p>
+        </div>
+        <div class="tag red" style="position:absolute;left:72px;bottom:34px;">[CONFIRM: Estate Scanner namentlich nennen, oder nur „so bauen wir das" ohne Produktnamen?]</div>
+        <aside class="notes">
+          „Wenn KI Lücken im Akkord findet, haben Sie ein neues Problem: Sie ertrinken in Funden. Die Frage ist nicht mehr: Gibt es eine Lücke? Sondern: Welche ist gefährlich? Schauen Sie auf den Plan. Zweimal dieselbe Schwachstelle, zweimal derselbe Alarm. Links im Werbebanner: ärgerlich, aber weit weg von allem Wertvollen. Rechts in der Betrugserkennung: zwei Schritte bis zu den Zahlungsdaten. Sie würden im Gebäude auch nicht jeden Brandmelder gleich behandeln. Dafür brauchen Sie einen Lageplan Ihrer IT, der sich selbst aktuell hält: aus dem Code, aus der Infrastruktur, aus dem laufenden Betrieb. Bei EPAM bauen wir das mit dem Estate Scanner. Jeder neue Fund landet sofort auf dem Plan: Was hängt dran, wie groß ist der Schaden, was kommt zuerst?" (2:00)
+        </aside>
+      </section>
+
+      <!-- ═══════ 08 · Mensch gibt frei ═══════ -->
+      <section data-marker="08 / 10">
+        <h2 class="ti">KI baut und repariert – <span class="ac">der Mensch gibt frei</span></h2>
+        <div class="body">
+          <svg viewBox="0 0 1136 250" width="1136" height="250" style="display:block" font-family="Outfit, sans-serif">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8B949E"/></marker></defs>
+            <!-- stations x = 100, 334, 568, 802, 1036 -->
+            <g stroke="#8B949E" stroke-width="2.2" fill="none" marker-end="url(#ah)">
+              <line x1="150" y1="90" x2="278" y2="90"/><line x1="384" y1="90" x2="512" y2="90"/>
+              <line x1="618" y1="90" x2="746" y2="90"/><line x1="852" y1="90" x2="980" y2="90"/>
+              <path d="M1036 36 C1036 -6 100 -6 100 36"/>
+            </g>
+            <g fill="#0F1115" stroke="#fff" stroke-width="2.5">
+              <circle cx="100" cy="90" r="50"/><circle cx="334" cy="90" r="50"/><circle cx="568" cy="90" r="50"/><circle cx="802" cy="90" r="50"/><circle cx="1036" cy="90" r="50" stroke="#2EC27E"/>
+            </g>
+            <!-- icons -->
+            <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="95" cy="85" r="14"/><line x1="105" y1="95" x2="118" y2="108"/>
+              <g stroke="#00A0E3"><rect x="310" y="68" width="22" height="18"/><rect x="336" y="68" width="22" height="18"/><rect x="310" y="90" width="22" height="18"/><rect x="336" y="90" width="22" height="18" stroke-width="4"/></g>
+              <path d="M548 112 L572 88 a12 12 0 1 0 -12 -12 l8 8 -6 6 -8 -8 a12 12 0 0 0 12 12"/>
+              <rect x="788" y="68" width="28" height="40" rx="3"/><path d="M794 80 l3 3 6 -6 M794 96 l3 3 6 -6 M808 82 h4 M808 98 h4" stroke-width="2.4"/>
+              <path d="M1020 90 l12 12 l22 -24" stroke="#2EC27E" stroke-width="5"/>
+            </g>
+            <g fill="#fff" font-size="23" font-weight="600" text-anchor="middle">
+              <text x="100" y="170">Finden</text><text x="334" y="170">Einordnen</text><text x="568" y="170">Beheben</text><text x="802" y="170">Prüfen</text><text x="1036" y="170">Bestätigen</text>
+            </g>
+            <!-- branch from Beheben -->
+            <g stroke="#8B949E" stroke-width="2" fill="none"><path d="M568 182 V204 M568 204 H290 V240 M568 204 H846 V240"/></g>
+          </svg>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:-2px;">
+            <div style="border:1.5px solid var(--line); border-radius:12px; padding:14px 20px; display:flex; gap:18px; align-items:center; height:108px; box-sizing:border-box;">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#8B949E" stroke-width="2.4" stroke-linejoin="round" style="flex:0 0 auto"><circle cx="22" cy="22" r="7"/><path d="M22 6v5M22 33v5M6 22h5M33 22h5M11 11l3.5 3.5M29.5 29.5L33 33M33 11l-3.5 3.5M14.5 29.5L11 33"/></svg>
+              <div><div style="font-family:var(--r-heading-font);font-weight:700;font-size:24px;color:#fff;">Routine</div><div style="font-size:21px;color:#C9D1D9;line-height:1.25;">Werbebanner, interne Werkzeuge: Die KI behebt selbst.</div></div>
+            </div>
+            <div style="border:1.5px solid var(--ac); border-radius:12px; padding:14px 20px; display:flex; gap:18px; align-items:center; height:108px; box-sizing:border-box;">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#00A0E3" stroke-width="2.4" stroke-linecap="round" style="flex:0 0 auto"><circle cx="15" cy="13" r="6"/><path d="M4 36c0-7 5-11 11-11 3 0 5 1 7 2"/><circle cx="31" cy="30" r="4"/><path d="M34 33l7 7M38 37l-3 3"/></svg>
+              <div><div style="font-family:var(--r-heading-font);font-weight:700;font-size:24px;color:var(--ac);">Kronjuwelen</div><div style="font-size:21px;color:#C9D1D9;line-height:1.25;">Zahlung, Kundendaten: gründliche Prüfung, ein Mensch gibt frei.</div></div>
+            </div>
+          </div>
+          <p class="kern" style="font-size:30px; margin-top:auto; margin-bottom:36px;">Behoben ist erst, was im Betrieb nachweislich wirkt.</p>
+        </div>
+        <div class="tag red" style="position:absolute;left:72px;bottom:34px;">[CONFIRM: Automatische Reparatur bei Routine-Systemen als eigene These vertreten? Der Zalando-PoC zeigt bewusst nur menschliche Fixes.]</div>
+        <aside class="notes">
+          „Wie sieht das in der Praxis aus? Ein Kreislauf: Die KI sucht rund um die Uhr, ordnet jeden Fund auf dem Lageplan ein und schlägt die Reparatur vor. Bei Routine, also beim Werbebanner, darf sie selbst reparieren. Bei den Kronjuwelen wird gründlicher geprüft, und ein Mensch gibt frei. Das ist für mich Human-in-the-Loop: nicht überall, sondern genau da, wo es zählt. Und am Ende gilt eine Regel: Behoben ist erst, was im laufenden Betrieb nachweislich wirkt. Nicht, was jemand im Ticket abgehakt hat." (1:50)
+        </aside>
+      </section>
+
+      <!-- ═══════ 09 · Selbst geschrieben ═══════ -->
+      <section data-marker="09 / 10">
+        <h2 class="ti">Selbst geschrieben heißt <span class="ac">noch lange nicht sicher</span></h2>
+        <div class="body">
+          <div class="tg">
+            <div>
+              <div class="hero">48 %</div>
+              <p class="t">aller Datenpannen laufen über Dritte.</p>
+            </div>
+            <div class="txt">
+              <p class="t">Niemand schreibt heute alles selbst: Open Source, Zulieferer, Cloud.</p>
+              <p class="t">KI-Code ist nicht automatisch sicher. Menschlicher Code auch nicht.</p>
+              <p class="t">Vertrauen entsteht durch Prüfung, nicht durch Urheberschaft.</p>
+              <div class="vbox">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#00A0E3" stroke-width="2.4" style="flex:0 0 auto"><path d="M20 28v-7a12 12 0 0 1 24 0v7"/><rect x="12" y="28" width="40" height="28" rx="4"/><path d="M26 28v28M38 28v28" stroke-width="1.8"/><circle cx="19" cy="42" r="1.8" fill="#00A0E3"/><circle cx="32" cy="42" r="1.8" fill="#00A0E3"/><circle cx="45" cy="42" r="1.8" fill="#00A0E3"/></svg>
+                <div><div class="vh">Und ein Vorteil, den kaum jemand sieht:</div><div class="vb">Kein Einzelner muss das ganze System kennen. Need-to-know, wie im Geheimschutz.</div></div>
+              </div>
+            </div>
+          </div>
+          <p class="kern" style="font-size:30px; margin-bottom:44px;">Nur dem Eigencode zu vertrauen, wäre strategischer Selbstmord.</p>
+        </div>
+        <div class="src" style="bottom:68px;"><span class="tag red">[CONFIRM: Kompartimentierungsthese als eigene These ohne Beleg vertreten?]</span></div>
+        <div class="src">Quelle: Verizon Data Breach Investigations Report 2026</div>
+        <aside class="notes">
+          „Ein Satz, den ich oft höre: Vertrauen kann ich nur Software, die wir selbst geschrieben haben. Das stimmt schon heute nicht. Fast jede zweite Datenpanne läuft über Dritte, über Zulieferer, Open Source, Dienstleister. Und KI-Code ist nicht automatisch sicher. Menschlicher aber auch nicht. Vertrauen entsteht durch Prüfung, nicht dadurch, wer etwas geschrieben hat. Es gibt sogar einen Vorteil: Wenn KI-Agenten die Teile zusammensetzen, muss kein einzelner Entwickler mehr das ganze System kennen. Need-to-know, wie Sie es aus dem Geheimschutz kennen. Victor hat es mir so geschrieben, und ich unterschreibe es: Nur dem Eigencode zu vertrauen, wäre strategischer Selbstmord." (1:50)
+        </aside>
+      </section>
+
+      <!-- ═══════ 10 · eigene KI ═══════ -->
+      <section data-marker="10 / 10">
+        <h2 class="ti">Wer verteidigt, <span class="ac">braucht eigene KI</span></h2>
+        <div class="body">
+          <div class="cards3">
+            <div class="c3">
+              <div class="ch"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#8B949E" stroke-width="2.2" style="flex:0 0 auto"><path d="M7 4h14l6 6v20H7z"/><circle cx="16" cy="19" r="5"/><path d="M20 23l5 5"/></svg>Der Fall</div>
+              <div class="cb">Juli 2026: Hugging Face klärt einen Angriff auf. Mitten in der Analyse verweigert die US-Cloud-KI die Mitarbeit. Das Team weicht auf ein eigenes Modell aus.</div>
+            </div>
+            <div class="c3">
+              <div class="ch"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#8B949E" stroke-width="2.2" style="flex:0 0 auto"><rect x="6" y="15" width="22" height="15" rx="3"/><path d="M11 15v-4a6 6 0 0 1 12 0v4"/><circle cx="17" cy="22.5" r="3"/></svg>Das Problem</div>
+              <div class="cb">Der Anbieter entscheidet, wer als Verteidiger gilt. Und er sieht jede Anfrage.</div>
+            </div>
+            <div class="c3">
+              <div class="ch"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#8B949E" stroke-width="2.2" style="flex:0 0 auto"><circle cx="17" cy="17" r="12" stroke-dasharray="1 0"/><g stroke-width="1.8"><circle cx="17" cy="8" r="1.2"/><circle cx="17" cy="26" r="1.2"/><circle cx="8" cy="17" r="1.2"/><circle cx="26" cy="17" r="1.2"/><circle cx="10.6" cy="10.6" r="1.2"/><circle cx="23.4" cy="10.6" r="1.2"/><circle cx="10.6" cy="23.4" r="1.2"/><circle cx="23.4" cy="23.4" r="1.2"/></g></svg>Die Folge</div>
+              <div class="cb">BSI: Es geht um nationale und europäische Sicherheit und Souveränität.</div>
+            </div>
+          </div>
+          <p class="t" style="color:var(--ac); font-size:28px; font-weight:600; margin-top:28px; margin-bottom:44px;">Lokale Modelle sind heute einsatzfähig. Halten Sie eines bereit – vor dem Ernstfall, nicht währenddessen.</p>
+        </div>
+        <div class="src" style="bottom:70px;"><span class="tag org">[VICTOR-SESSION: Abgrenzung zu Victors Prinzipien 2 und 3 (Data Control, Operational Sovereignty). Stefan benennt nur das Problem, Victor liefert die Antwort. Hugging-Face-Fall nur einmal erzählen, abstimmen bis 16.11.]</span></div>
+        <div class="src">Quelle: Cisco Talos (2026) · Axios (Oktober 2026) · BSI (April 2026)</div>
+        <aside class="notes">
+          „Eine letzte Frage, und die ist unbequem: Mit welcher KI verteidigen Sie sich? Im Juli 2026 musste Hugging Face einen Angriff aufklären. Mitten in der Analyse hat die KI des US-Cloudanbieters die Mitarbeit verweigert, aus Sicherheitsgründen. Das Team ist auf ein eigenes Modell ausgewichen. Das Ausweichmodell kam übrigens aus China. Eine Abhängigkeit gegen die nächste getauscht. Der Punkt ist: Wer fremde Modelle nutzt, lässt den Anbieter entscheiden, wer als Verteidiger gilt, und lässt ihn mitlesen. Das BSI sieht hier Fragen nationaler und europäischer Souveränität. Die gute Nachricht: Durch die Massenware-KI sind lokale Modelle heute einsatzfähig. Aber Sie müssen eins bereithalten, bevor es brennt." (2:00)
+        </aside>
+      </section>
+
+      <!-- ═══════ 11 · CLOSING ═══════ -->
+      <section class="closing" data-background-color="#000000">
+        <p class="ln l1 fragment" data-fragment-index="1">KI wird Massenware.</p>
+        <p class="ln l2 fragment" data-fragment-index="2">Für Angreifer ist sie es schon.</p>
+        <p class="ln l3 fragment" data-fragment-index="3">Wer nicht selbst sucht, wird gefunden.</p>
+        <p class="hand fragment" data-fragment-index="4">Bleibt die Frage: mit wessen KI? → Victor Sauermann</p>
+        <aside class="notes">
+          Click 1: „KI wird Massenware." Pause.<br>
+          Click 2: „Für Angreifer ist sie es schon." Pause.<br>
+          Click 3: „Wer nicht selbst sucht, wird gefunden." Lange Pause.<br>
+          Click 4: „Bleibt eine Frage: Mit wessen KI? Und dafür übergebe ich an Victor." (0:40)
+        </aside>
+      </section>
+
+      <!-- ═══════ APPENDIX A · Quellen ═══════ -->
+      <section data-marker="A">
+        <h2 class="ti" style="font-size:44px;">Quellen <span class="ac">für jede Zahl dieses Vortrags</span></h2>
+        <div class="body">
+          <ul class="srcs">
+            <li><b>80–90 % KI-Anteil, ~30 Ziele:</b> Anthropic, „Disrupting the first reported AI-orchestrated cyber espionage campaign", November 2025</li>
+            <li><b>Agenten bei Angreifern, noch nicht vollautonom:</b> Google Threat Intelligence Group, AI Threat Tracker Q3 2026</li>
+            <li><b>Jedes 6. Unternehmen, 11 % Notfallprozesse, 31 % KI für Sicherheit:</b> BSI und TÜV-Verband, KI-Sicherheitsstudie 2026 (07.10.2026)</li>
+            <li><b>OpenBSD &lt; 50 $ / &lt; 20.000 $:</b> Anthropic Frontier Red Team, „Claude Mythos Preview", April 2026</li>
+            <li><b>Firefox 22 Lücken, ~4.000 $:</b> Anthropic und Mozilla, März 2026</li>
+            <li><b>423 Lücken, ~20-facher Monatsschnitt:</b> Mozilla Hacks Blog „Behind the Scenes Hardening Firefox", Mai 2026 · Security Boulevard, Mai 2026</li>
+            <li><b>–7 Tage Time-to-Exploit:</b> Google Mandiant, M-Trends 2026</li>
+            <li><b>BSI-Präsidentin Plattner zu Zeitfenster und Souveränität:</b> BSI-Stellungnahmen April 2026 (u. a. CIO.de, t3n)</li>
+            <li><b>48 % Datenpannen über Dritte:</b> Verizon Data Breach Investigations Report 2026</li>
+            <li><b>Hugging Face, Juli 2026:</b> Cisco Talos „The safety penalty" · Axios „When AI models refuse to fight hackers", 21.10.2026</li>
+          </ul>
+        </div>
+        <aside class="notes">Anhang: zeigen, wenn jemand fragt „Woher stammt die Zahl?", oder als PDF nachreichen.</aside>
+      </section>
+
+      <!-- ═══════ APPENDIX B · Lageplan ═══════ -->
+      <section data-marker="B">
+        <h2 class="ti" style="font-size:44px;">So entsteht <span class="ac">ein Lageplan, der sich selbst aktualisiert</span></h2>
+        <div class="body">
+          <svg viewBox="0 0 1136 330" width="1136" height="330" style="display:block" font-family="Outfit, sans-serif">
+            <defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8B949E"/></marker></defs>
+            <g fill="#0F1115" stroke="#C9D1D9" stroke-width="1.8">
+              <rect x="0" y="10" width="270" height="58" rx="6"/><rect x="0" y="86" width="270" height="58" rx="6"/><rect x="0" y="162" width="270" height="58" rx="6"/><rect x="0" y="238" width="270" height="58" rx="6"/>
+              <rect x="430" y="70" width="276" height="180" rx="10" stroke="#00A0E3" stroke-width="3"/>
+              <rect x="866" y="70" width="270" height="58" rx="6"/><rect x="866" y="146" width="270" height="58" rx="6"/><rect x="866" y="222" width="270" height="58" rx="6"/>
+            </g>
+            <g fill="#fff" font-size="22" text-anchor="middle">
+              <text x="135" y="47">Code</text><text x="135" y="123">Infrastruktur</text><text x="135" y="199">Laufender Betrieb</text><text x="135" y="275">Sicherheitsbefunde</text>
+              <text x="1001" y="106">Freigabe neuer Software</text><text x="1001" y="182">Alarmbewertung</text><text x="1001" y="258">Entwickler-Arbeitsplatz</text>
+            </g>
+            <text x="568" y="170" text-anchor="middle" font-size="30" font-weight="700" fill="#00A0E3">Lageplan</text>
+            <g stroke="#8B949E" stroke-width="2" marker-end="url(#ab)" fill="none">
+              <line x1="272" y1="39" x2="426" y2="130"/><line x1="272" y1="115" x2="426" y2="145"/><line x1="272" y1="191" x2="426" y2="175"/><line x1="272" y1="267" x2="426" y2="195"/>
+              <line x1="708" y1="130" x2="862" y2="99"/><line x1="708" y1="160" x2="862" y2="175"/><line x1="708" y1="190" x2="862" y2="251"/>
+            </g>
+            <g transform="translate(396 278)" fill="none" stroke="#00A0E3" stroke-width="1.8"><rect x="-10" y="-10" width="20" height="20" rx="2"/><circle r="4"/><path d="M0 -4V-8M0 4V8M-4 0H-8M4 0H8"/></g>
+            <text x="418" y="284" font-size="17" fill="#C9D1D9">Kronjuwel – Sicherheitsteam bestätigt</text>
+          </svg>
+          <div style="margin-top:auto; margin-bottom:36px;" class="txt">
+            <p class="t" style="font-size:22px;">Die Kronjuwelen legt das Sicherheitsteam fest. Alles andere leitet sich ab.</p>
+            <p class="t" style="font-size:22px; margin-top:12px;">Je näher ein System an den Kronjuwelen liegt, desto strenger die Prüfung.</p>
+          </div>
+        </div>
+        <aside class="notes">Anhang: zeigen bei „Wie kommt man an so einen Lageplan?" oder „Was macht der Estate Scanner konkret?". Kernpunkt: Das Sicherheitsteam entscheidet, was kritisch ist; das Werkzeug leitet den Rest ab – anders als flache Schweregrad-Scores.</aside>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+  <script src="../../node_modules/reveal.js/plugin/notes/notes.js"></script>
+  <script>
+    // Section marker (top-left) + three-part footer on every marked slide.
+    // Cover and closing carry no data-marker → no marker, no footer.
+    document.querySelectorAll('.reveal .slides section[data-marker]').forEach(function (s) {
+      var m = s.dataset.marker;
+      var marker = document.createElement('div');
+      marker.className = 'marker'; marker.textContent = m; s.appendChild(marker);
+      var f = document.createElement('div');
+      f.className = 'deck-footer';
+      f.innerHTML = '<span>EPAM · Öffentlich</span><span class="mid">Angriff ist die beste Verteidigung</span><span>' + m + '</span>';
+      s.appendChild(f);
+    });
+
+    Reveal.initialize({
+      width: 1280, height: 720, margin: 0.04,
+      center: false, hash: true, slideNumber: false, transition: 'none',
+      plugins: [RevealNotes]
+    });
+  </script>
+</body>
+</html>
