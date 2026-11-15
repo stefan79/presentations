@@ -176,8 +176,6 @@
           <p class="kern" style="font-size:26px; margin-top:14px; margin-bottom:76px;">Was fast nichts mehr kostet, wird tausendfach versucht. Früher brauchte es einen Meisterdieb. Heute rüttelt ein Automat an jeder Tür.</p>
         </div>
         <div class="src">Quelle: Anthropic (04/2026, 11/2025) · Anthropic und Mozilla (03/2026) · BSI und TÜV-Verband, KI-Sicherheitsstudie 2026</div>
-        <div class="tag red" style="position:absolute;left:72px;bottom:64px;">[CONFIRM: Vertraulichkeitsstufe „Öffentlich" im Footer?]</div>
-
         <aside class="notes">
           „Ich mache es kurz: Wir müssen KI angreifend einsetzen, in der Entwicklung, im Betrieb, in der Abwehr. Und der Grund ist erst einmal ein ökonomischer. Früher war die Suche nach einer unbekannten Lücke teuer: Spezialisten, Wochen, sechsstellige Budgets. Heute findet eine KI in OpenBSD, einem Betriebssystem von sicherheitsbesessenen Leuten, eine Lücke, die 27 Jahre niemand gesehen hat. Der entscheidende Durchlauf: unter 50 Dollar. Wenn ein Versuch fast nichts kostet, wird er tausendfach gemacht. Genau das sehen wir: Bei einer staatlich gesteuerten Kampagne hat die KI 80 bis 90 Prozent der Arbeit erledigt. Und in Deutschland hat laut BSI und TÜV bereits jedes sechste Unternehmen KI-gestützte Angriffe registriert. Zur Ehrlichkeit gehört: Vollautonome Angriffe sieht Google bisher noch nicht. Noch nicht." (2:00)
         </aside>
@@ -307,7 +305,6 @@
           </div>
           <p class="kern" style="font-size:30px; margin-top:auto; margin-bottom:36px;">Behoben ist erst, was im Betrieb nachweislich wirkt.</p>
         </div>
-        <div class="tag red" style="position:absolute;left:72px;bottom:34px;">[CONFIRM: Automatische Reparatur bei Routine-Systemen als eigene These vertreten? Der Zalando-PoC zeigt bewusst nur menschliche Fixes.]</div>
         <aside class="notes">
           „Wie sieht das in der Praxis aus? Ein Kreislauf: Die KI sucht rund um die Uhr, ordnet jeden Fund auf dem Lageplan ein und schlägt die Reparatur vor. Bei Routine, also beim Werbebanner, darf sie selbst reparieren. Bei den Kronjuwelen wird gründlicher geprüft, und ein Mensch gibt frei. Das ist für mich Human-in-the-Loop: nicht überall, sondern genau da, wo es zählt. Und am Ende gilt eine Regel: Behoben ist erst, was im laufenden Betrieb nachweislich wirkt. Nicht, was jemand im Ticket abgehakt hat." (1:50)
         </aside>
@@ -344,8 +341,6 @@
           <p class="kern" style="font-size:28px; margin-top:16px; margin-bottom:44px;">Jede Korrektur fließt zurück: Jede Änderung verbessert die nächste.</p>
         </div>
         <div class="src">Reifegradmodell und Schwungrad: eigene Darstellung, EPAM</div>
-        <div class="tag red" style="position:absolute;left:72px;bottom:62px;">[CONFIRM: Stufe 4 als Richtung zeigen, nicht als Ist-Zustand? Reifegradmodell als „eigenes Modell" kennzeichnen?]</div>
-
         <aside class="notes">
           „Wie kommt man dahin? Über ein Schwungrad. Jedes Mal, wenn ein Mensch eine Änderung korrigiert, lernt die Pipeline das Muster. Sie weiß mehr über Ihre Organisation, Ihre Menschen und Ihren Code. Dadurch darf sie mehr selbst tun. Die Stufen kennen Sie von Autonomie-Stufen aus anderen Bereichen: Erst schlägt die KI im Editor etwas vor, das ist IDE-Assist. Dann erzeugt sie, und der Mensch gibt jeden Schritt frei: Human-in-the-Loop. Dann arbeitet sie selbst, der Mensch überwacht und greift ein: Human-on-the-Loop. Und am Ende steht die Dark Factory, in der kein Mensch mehr im Ablauf steht, sondern nur noch Regeln und Kronjuwelen festlegt. Die vierte Stufe ist eine Richtung, kein Ist-Zustand. Der Mensch verschwindet nicht, er rückt vom Tun zum Festlegen." (2:00)
         </aside>
@@ -380,8 +375,6 @@
           <p class="kern" style="font-size:28px; margin-top:auto; margin-bottom:40px;">Erst dieser Kontext sagt, wie gefährlich eine neue Lücke wirklich ist.</p>
         </div>
         <div class="src">Beispiel: EPAM Estate Scanner</div>
-        <div class="tag red" style="position:absolute;left:72px;bottom:62px;">[CONFIRM: „Gesamte Landschaft bis zur Codezeile" für den Estate Scanner so belegbar?]</div>
-
         <aside class="notes">
           „Lange galt: Wer eine IT-Landschaft verstehen will, muss wählen. Entweder die Breite, also die Architekturkarte, die alles zeigt und nichts erklärt. Oder die Tiefe, ein Code-Review, das einen kleinen Teil sehr genau kennt. Sie kennen das aus dem Gebäudeschutz: Entweder der Lageplan oder die Begehung vor Ort. Heute geht beides. Ein Werkzeug wie unser Estate Scanner liest Altsysteme, neue Plattform, Code und Betrieb in einen einzigen Graphen, nur lesend, ohne in Ihre Systeme zu schreiben. Ein CTO kann seine Landschaft bis zur Codezeile verstehen. Und nur dieser Kontext sagt Ihnen, wie gefährlich eine neue Lücke wirklich ist." (1:45)
         </aside>
@@ -454,13 +447,11 @@
               <p class="t">KI findet Lücken im Akkord.</p>
               <p class="t">Entscheidend ist: Was hängt dran? Wie groß wäre der Schaden? Was zuerst?</p>
               <p class="t">Der Lageplan entsteht automatisch aus Code, Infrastruktur und laufendem Betrieb.</p>
-              <div class="inset"><span class="tag red">[Stefan: Screenshot aus dem Estate Scanner (Referenzanwendung Astronomy Shop), Graph mit Kritikalitätsfärbung und Pfad zu den Kronjuwelen, ≥1200px breit, keine Kundendaten, bis 16.11. abends]</span></div>
               <p class="sup" style="margin-top:8px; font-size:15px;">Beispiel: EPAM Estate Scanner auf einer öffentlichen Referenzanwendung</p>
             </div>
           </div>
           <p class="kern fragment" data-fragment-index="2" style="font-size:28px; margin-bottom:36px;">Ein Brandmelder in der Abstellkammer ist nicht dasselbe wie einer im Serverraum.</p>
         </div>
-        <div class="tag red" style="position:absolute;left:72px;bottom:34px;">[CONFIRM: Estate Scanner namentlich nennen, oder nur „so bauen wir das" ohne Produktnamen?]</div>
         <aside class="notes">
           „Wenn KI Lücken im Akkord findet, haben Sie ein neues Problem: Sie ertrinken in Funden. Die Frage ist nicht mehr: Gibt es eine Lücke? Sondern: Welche ist gefährlich? Schauen Sie auf den Plan. Zweimal dieselbe Schwachstelle, zweimal derselbe Alarm. Links im Werbebanner: ärgerlich, aber weit weg von allem Wertvollen. Rechts in der Betrugserkennung: zwei Schritte bis zu den Zahlungsdaten. Sie würden im Gebäude auch nicht jeden Brandmelder gleich behandeln. Dafür brauchen Sie einen Lageplan Ihrer IT, der sich selbst aktuell hält: aus dem Code, aus der Infrastruktur, aus dem laufenden Betrieb. Bei EPAM bauen wir das mit dem Estate Scanner. Jeder neue Fund landet sofort auf dem Plan: Was hängt dran, wie groß ist der Schaden, was kommt zuerst?" (2:00)
         </aside>
@@ -474,7 +465,7 @@
             <div class="oc">
               <div class="ein">„Zu teuer."</div>
               <div class="ant">Eine Lücke zu finden kostet heute Dollar statt Monate. Teuer ist, sie nicht zu finden, bevor es ein anderer tut.</div>
-              <div class="bel">Firefox: 22 Lücken in 14 Tagen für rund 4.000 $ · OpenBSD: entscheidender Durchlauf unter 50 $.<br><span class="tag red">[CONFIRM: Vergleichszahl „Kosten einer Datenpanne" mit Quelle ergänzen?]</span></div>
+              <div class="bel">Firefox: 22 Lücken in 14 Tagen für rund 4.000 $ · OpenBSD: entscheidender Durchlauf unter 50 $.</div>
             </div>
             <div class="oc">
               <div class="ein">„Nicht gut genug."</div>
@@ -498,7 +489,7 @@
             <div class="oc">
               <div class="ein">„Vertrauen kann ich nur Eigencode."</div>
               <div class="ant">48 % aller Datenpannen laufen über Dritte. Niemand schreibt heute alles selbst. Vertrauen entsteht durch Prüfung, nicht durch Urheberschaft.</div>
-              <div class="bel" style="color:#C9D1D9;"><b style="color:#fff;">Ein Vorteil, den kaum jemand sieht:</b> Kein Einzelner muss das ganze System kennen. Need-to-know, wie im Geheimschutz.<br><span class="tag red">[CONFIRM: Kompartimentierungsthese als eigene These ohne Beleg vertreten?]</span></div>
+              <div class="bel" style="color:#C9D1D9;"><b style="color:#fff;">Ein Vorteil, den kaum jemand sieht:</b> Kein Einzelner muss das ganze System kennen. Need-to-know, wie im Geheimschutz.</div>
             </div>
             <div class="oc">
               <div class="ein">„Das sprengt unsere Governance."</div>
@@ -534,7 +525,6 @@
           </div>
           <p class="t" style="color:var(--ac); font-size:28px; font-weight:600; margin-top:28px; margin-bottom:44px;">Wer seine Pipeline an einen fremden Anbieter hängt, hängt auch seine Verteidigung daran.</p>
         </div>
-        <div class="src" style="bottom:70px;"><span class="tag org">[VICTOR-SESSION: Abgrenzung zu Victors Prinzipien 2 und 3 (Data Control, Operational Sovereignty). Stefan benennt nur das Problem, Victor liefert die Antwort. Hugging-Face-Fall nur einmal erzählen, abstimmen bis 16.11.]</span></div>
         <div class="src">Quelle: Cisco Talos (2026) · Axios (Oktober 2026) · BSI (April 2026)</div>
         <aside class="notes">
           „Eine letzte Frage, und die ist unbequem: Mit welcher KI verteidigen Sie sich? Im Juli 2026 musste Hugging Face einen Angriff aufklären. Mitten in der Analyse hat die KI des US-Cloudanbieters die Mitarbeit verweigert, aus Sicherheitsgründen. Das Team ist auf ein eigenes Modell ausgewichen. Das Ausweichmodell kam übrigens aus China. Eine Abhängigkeit gegen die nächste getauscht. Der Punkt ist: Wer fremde Modelle nutzt, lässt den Anbieter entscheiden, wer als Verteidiger gilt, und lässt ihn mitlesen. Das BSI sieht hier Fragen nationaler und europäischer Souveränität. Die gute Nachricht: Durch die Massenware-KI sind lokale Modelle heute einsatzfähig. Aber Sie müssen eins bereithalten, bevor es brennt." (2:00)
@@ -558,8 +548,6 @@
           <p class="t" style="font-size:24px; color:#C9D1D9; margin-top:20px;">Das Schwungrad macht Ihr Wissen zum Vorsprung. Es gehört in Ihre Infrastruktur, nicht in die eines anderen.</p>
           <p class="kern" style="font-size:30px; margin-top:auto; margin-bottom:116px;">Halten Sie eines bereit – vor dem Ernstfall, nicht währenddessen.</p>
         </div>
-        <div class="src" style="bottom:100px;"><span class="tag red">[CONFIRM: Beleg für „offene Modelle sind für Sicherheitsaufgaben heute einsatzfähig" (Leistungsvergleich)?]</span></div>
-        <div class="src" style="bottom:62px;"><span class="tag org">[VICTOR-SESSION: Übergabe: Stefan benennt Problem und Richtung, Victor liefert Data Control und Operational Sovereignty. Hugging-Face-Fall nur einmal erzählen, abstimmen bis 16.11.]</span></div>
         <div class="src">Quelle: BSI (April 2026)</div>
 
         <aside class="notes">
