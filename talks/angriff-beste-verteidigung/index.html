@@ -122,6 +122,24 @@
     .reveal .srcs li { margin: 0 0 14px; break-inside: avoid; padding-left: 0; }
     .reveal .srcs li b { color: #fff; font-weight: 600; }
     .reveal ul.srcs > li::before { display: none; }
+
+    /* ── v2: ladder, flywheel, objections ── */
+    .reveal .ladder { display: flex; align-items: flex-end; gap: 14px; }
+    .reveal .step { flex: 1; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 16px; box-sizing: border-box; }
+    .reveal .step.dir { border-style: dashed; border-color: var(--ac); }
+    .reveal .step .n { font-family: var(--r-heading-font); font-weight: 800; font-size: 22px; color: var(--ac); }
+    .reveal .step .nm { font-family: var(--r-heading-font); font-weight: 700; font-size: 22px; color: #fff; line-height: 1.15; margin: 2px 0 6px; }
+    .reveal .step .ai, .reveal .step .hu { font-size: 16px; color: #C9D1D9; line-height: 1.3; }
+    .reveal .step .hu { color: var(--mute); margin-top: 3px; }
+    .reveal .obj { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; min-height: 0; }
+    .reveal .oc { border: 1.5px solid var(--line); border-radius: 14px; padding: 20px 26px; display: flex; flex-direction: column; gap: 14px; }
+    .reveal .oc .ein { font-family: var(--r-heading-font); font-weight: 700; font-size: 30px; color: var(--mute); font-style: italic; }
+    .reveal .oc .ant { font-size: 25px; color: #fff; line-height: 1.3; }
+    .reveal .oc .bel { font-size: 17px; color: var(--mute); line-height: 1.4; border-top: 1px solid var(--line); padding-top: 10px; margin-top: auto; }
+    .reveal .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; min-height: 0; max-height: 300px; }
+    .reveal .vs .oc ul { list-style: none; margin: 0; padding: 0; }
+    .reveal .vs .oc li { font-size: 25px; color: #E6E9ED; line-height: 1.3; padding: 7px 0; margin: 0; }
+    .reveal .vs .oc li::before { display: none; }
   </style>
 </head>
 <body>
@@ -140,84 +158,34 @@
         </aside>
       </section>
 
-      <!-- ═══════ 02 · Unterschrift ═══════ -->
-      <section data-marker="02 / 10">
-        <h2 class="ti">Angreifer brauchen <span class="ac">keine einzige Unterschrift</span></h2>
+      <!-- ═══════ 02 ═══════ -->
+      <section data-marker="02 / 12">
+        <h2 class="ti">Angriffe werden <span class="ac">billiger – und damit mehr</span></h2>
         <div class="body">
-          <div class="cols">
-            <div class="h">Verteidiger</div>
-            <div class="h r fragment" data-fragment-index="1">Angreifer</div>
-
-            <div class="l"><svg class="ic" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#8B949E" stroke-width="2"><rect x="6" y="17" width="22" height="9" rx="2"/><path d="M12 17v-6a5 5 0 0 1 10 0v6"/><path d="M4 30h26"/></svg>Budgetrunde</div>
-            <div class="r fragment" data-fragment-index="1"><svg class="ic" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#00A0E3" stroke-width="2.4" stroke-linecap="round"><path d="M27 17a10 10 0 1 1-4-8"/><path d="M26 4v6h-6"/></svg>Ausprobieren</div>
-
-            <div class="l"><svg class="ic" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#8B949E" stroke-width="2"><rect x="6" y="17" width="22" height="9" rx="2"/><path d="M12 17v-6a5 5 0 0 1 10 0v6"/><path d="M4 30h26"/></svg>Ausschreibung</div>
-            <div class="r fragment" data-fragment-index="1"><span style="width:34px;flex:0 0 auto"></span>Scheitern</div>
-
-            <div class="l"><svg class="ic" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#8B949E" stroke-width="2"><rect x="6" y="17" width="22" height="9" rx="2"/><path d="M12 17v-6a5 5 0 0 1 10 0v6"/><path d="M4 30h26"/></svg>Datenschutzprüfung</div>
-            <div class="r fragment" data-fragment-index="1"><span style="width:34px;flex:0 0 auto"></span>Wiederholen</div>
-
-            <div class="l"><svg class="ic" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#8B949E" stroke-width="2"><rect x="6" y="17" width="22" height="9" rx="2"/><path d="M12 17v-6a5 5 0 0 1 10 0v6"/><path d="M4 30h26"/></svg>Freigabe im Change-Termin</div>
-            <div class="r last fragment" data-fragment-index="1"><span style="width:34px;flex:0 0 auto"></span>Tausendfach. Rund um die Uhr.</div>
-          </div>
-          <p class="q fragment" data-fragment-index="2">Wie viele Unterschriften brauchen Sie, um eine Sicherheitslücke zu schließen?</p>
-        </div>
-        <div class="tag red" style="position:absolute;left:72px;bottom:36px;">[CONFIRM: Vertraulichkeitsstufe „Öffentlich" im Footer?]</div>
-        <aside class="notes">
-          „Schauen Sie auf die linke Seite. So sieht bei uns Sicherheit aus: Budget, Ausschreibung, Datenschutz, Change-Termin. Alles richtig, alles wichtig. Und jetzt die rechte Seite: Der Angreifer fragt niemanden. Er probiert, scheitert, probiert wieder. Tausendfach. Ohne Governance, ohne Codequalität, ohne Freigabe. Meine Frage an Sie: Wie viele Unterschriften brauchen Sie, um eine Lücke zu schließen?" Pause, Handzeichen abwarten. (1:45)
-        </aside>
-      </section>
-
-      <!-- ═══════ 03 · Angriff läuft schon ═══════ -->
-      <section data-marker="03 / 10">
-        <h2 class="ti">Der Angriff läuft schon – <span class="ac">mit KI am Steuer</span></h2>
-        <div class="body">
-          <div class="stats">
-            <div class="lab">International</div>
-            <div class="lab">Deutschland</div>
-            <div class="hero">80–90 %</div>
-            <div class="hero w">Jedes 6.</div>
-            <div>
-              <p class="t26">der Angriffsarbeit erledigte die KI selbst.</p>
-              <p class="sup" style="margin-top:14px;">Staatlich gesteuerte Spionagekampagne gegen rund 30 Ziele, September 2025</p>
-            </div>
-            <div>
-              <p class="t26">Unternehmen in Deutschland hat KI-gestützte Angriffe oder Betrugsversuche bereits registriert.</p>
-            </div>
-          </div>
-        </div>
-        <div class="src">Quelle: Anthropic, Threat Report (November 2025) · BSI und TÜV-Verband, KI-Sicherheitsstudie 2026</div>
-        <aside class="notes">
-          „Das ist kein Zukunftsszenario. Im September 2025 hat eine staatlich gesteuerte Gruppe rund 30 Unternehmen und Behörden angegriffen. Die Menschen haben nur noch die Ziele ausgesucht und an wenigen Stellen freigegeben. Den Rest, 80 bis 90 Prozent der Arbeit, hat die KI erledigt. Und in Deutschland? Laut BSI und TÜV hat bereits jedes sechste Unternehmen KI-gestützte Angriffe registriert. Zur Ehrlichkeit gehört: Vollautonome Angriffe ohne jeden Menschen sieht Google bisher noch nicht. Noch nicht." (1:50)
-        </aside>
-      </section>
-
-      <!-- ═══════ 04 · 50 Dollar ═══════ -->
-      <section data-marker="04 / 10">
-        <h2 class="ti" style="font-size:50px;">Eine 27 Jahre alte Lücke kostet <span class="ac">heute nur noch 50&nbsp;Dollar</span></h2>
-        <div class="body">
-          <div class="pairgrid">
-            <div class="hero">50 $</div>
+          <div class="pairgrid" style="grid-template-columns:0.85fr 1.8fr;">
+            <div class="hero" style="font-size:150px;">50 $</div>
             <div class="txt">
-              <p class="t26">OpenBSD gilt als eines der sichersten Betriebssysteme der Welt.</p>
-              <p class="t26">Eine KI fand dort eine Lücke, die 27 Jahre lang übersehen wurde.</p>
-              <div>
-                <p class="sup">Der entscheidende Durchlauf: unter 50 Dollar. Die gesamte Suche: unter 20.000 Dollar.</p>
-                <p class="sup" style="margin-top:8px;">Firefox: 22 Lücken in 14 Tagen, für rund 4.000 Dollar.</p>
+              <p class="t26">OpenBSD gilt als eines der sichersten Betriebssysteme der Welt. Eine KI fand dort eine Lücke, die 27 Jahre lang übersehen wurde.</p>
+              <p class="sup">Der entscheidende Durchlauf: unter 50 Dollar. Die gesamte Suche: unter 20.000 Dollar. Firefox: 22 Lücken in 14 Tagen, für rund 4.000 Dollar.</p>
+              <div style="display:flex; gap:40px; margin-top:12px; align-items:baseline;">
+                <div><span style="font-family:var(--r-heading-font);font-weight:800;font-size:64px;color:#fff;letter-spacing:-0.03em;">80–90 %</span><div class="sup" style="margin-top:2px;">der Angriffsarbeit erledigte die KI selbst (Spionagekampagne, ~30 Ziele, 09/2025)</div></div>
+                <div><span style="font-family:var(--r-heading-font);font-weight:800;font-size:64px;color:#fff;letter-spacing:-0.03em;">Jedes 6.</span><div class="sup" style="margin-top:2px;">Unternehmen in Deutschland hat KI-gestützte Angriffe bereits registriert</div></div>
               </div>
             </div>
           </div>
-          <p class="kern" style="font-size:30px; font-style:italic; margin-bottom:44px;">Früher brauchte es einen Meisterdieb. Heute rüttelt ein Automat an jeder Tür.</p>
+          <p class="kern" style="font-size:26px; margin-top:14px; margin-bottom:76px;">Was fast nichts mehr kostet, wird tausendfach versucht. Früher brauchte es einen Meisterdieb. Heute rüttelt ein Automat an jeder Tür.</p>
         </div>
-        <div class="src">Quelle: Anthropic Frontier Red Team (April 2026) · Anthropic und Mozilla (März 2026)</div>
+        <div class="src">Quelle: Anthropic (04/2026, 11/2025) · Anthropic und Mozilla (03/2026) · BSI und TÜV-Verband, KI-Sicherheitsstudie 2026</div>
+        <div class="tag red" style="position:absolute;left:72px;bottom:64px;">[CONFIRM: Vertraulichkeitsstufe „Öffentlich" im Footer?]</div>
+
         <aside class="notes">
-          „Früher war die Suche nach einer unbekannten Lücke teuer. Sie brauchten Spezialisten, Wochen oder Monate, Budgets im sechsstelligen Bereich. Heute: OpenBSD, gebaut von Leuten, die von Sicherheit besessen sind. Eine KI findet dort eine Lücke, die 27 Jahre lang niemand gesehen hat. Der entscheidende Durchlauf kostete unter 50 Dollar, die ganze Suchkampagne unter 20.000. Ich gebe als Entwickler pro Tag mehr für KI aus, als Anthropic für Firefox gebraucht hat. Die Schwachstellensuche ist zur Massenware geworden. Für jeden. Auch für die Gegenseite." (2:00)
+          „Ich mache es kurz: Wir müssen KI angreifend einsetzen, in der Entwicklung, im Betrieb, in der Abwehr. Und der Grund ist erst einmal ein ökonomischer. Früher war die Suche nach einer unbekannten Lücke teuer: Spezialisten, Wochen, sechsstellige Budgets. Heute findet eine KI in OpenBSD, einem Betriebssystem von sicherheitsbesessenen Leuten, eine Lücke, die 27 Jahre niemand gesehen hat. Der entscheidende Durchlauf: unter 50 Dollar. Wenn ein Versuch fast nichts kostet, wird er tausendfach gemacht. Genau das sehen wir: Bei einer staatlich gesteuerten Kampagne hat die KI 80 bis 90 Prozent der Arbeit erledigt. Und in Deutschland hat laut BSI und TÜV bereits jedes sechste Unternehmen KI-gestützte Angriffe registriert. Zur Ehrlichkeit gehört: Vollautonome Angriffe sieht Google bisher noch nicht. Noch nicht." (2:00)
         </aside>
       </section>
 
-      <!-- ═══════ 05 · Zeitfenster ═══════ -->
-      <section data-marker="05 / 10">
-        <h2 class="ti" style="font-size:50px;">Das Zeitfenster ist zu: <span class="ac">Angriffe kommen vor dem Patch</span></h2>
+      <!-- ═══════ 03 ═══════ -->
+      <section data-marker="03 / 12">
+        <h2 class="ti" style="font-size:44px;">Das Zeitfenster ist zu: <span class="ac">Angriffe kommen vor dem Patch</span></h2>
         <div class="body">
           <div class="tl-grid">
             <div>
@@ -233,7 +201,7 @@
               </svg>
               <div class="fragment" data-fragment-index="1" style="margin-top:12px;">
                 <p class="tl-lab">Heute</p>
-                <svg viewBox="0 0 720 220" width="720" height="220" style="display:block">
+                <svg viewBox="0 0 720 170" width="720" height="170" style="display:block">
                   <line x1="40" y1="34" x2="650" y2="34" stroke="#8B949E" stroke-width="2"/>
                   <circle cx="60" cy="34" r="9" fill="#0F1115" stroke="#fff" stroke-width="2.5"/>
                   <circle cx="250" cy="34" r="12" fill="#00A0E3" stroke="#00A0E3"/>
@@ -241,8 +209,8 @@
                   <g font-size="15" fill="#C9D1D9" text-anchor="middle"><text x="60" y="72">Lücke entdeckt</text><text x="440" y="72">Patch</text></g>
                   <text x="250" y="72" text-anchor="middle" font-size="15" fill="#00A0E3" font-weight="700">Angriff</text>
                   <path d="M250 90 v12 h190 v-12" fill="none" stroke="#00A0E3" stroke-width="2.5"/>
-                  <text x="345" y="168" text-anchor="middle" font-size="62" font-weight="800" fill="#00A0E3" font-family="Outfit, sans-serif" letter-spacing="-2">–7 Tage</text>
-                  <line x1="345" y1="102" x2="345" y2="124" stroke="#00A0E3" stroke-width="2.5"/>
+                  <line x1="345" y1="102" x2="345" y2="110" stroke="#00A0E3" stroke-width="2.5"/>
+                  <text x="345" y="158" text-anchor="middle" font-size="54" font-weight="800" fill="#00A0E3" font-family="Outfit, sans-serif" letter-spacing="-2">–7 Tage</text>
                 </svg>
               </div>
             </div>
@@ -252,35 +220,175 @@
               <p class="t">Nur 11 % der Unternehmen haben Notfallprozesse für KI-Vorfälle.</p>
             </div>
           </div>
-          <p class="kern fragment" data-fragment-index="2" style="font-size:30px; margin-bottom:44px;">Auf den Patch des Herstellers zu warten, ist keine Strategie mehr.</p>
+          <div class="fragment" data-fragment-index="2" style="display:flex; align-items:center; gap:14px; border-top:1px solid var(--line); padding-top:14px; font-size:22px; color:#C9D1D9; margin-bottom:8px;">
+            <span style="color:var(--mute);">Der Patch im Menschentempo:</span> Budgetrunde <span class="ac">→</span> Ausschreibung <span class="ac">→</span> Datenschutzprüfung <span class="ac">→</span> Change-Termin
+          </div>
+          <p class="kern fragment" data-fragment-index="2" style="font-size:30px; margin-bottom:40px;">Auf den Patch des Herstellers zu warten, ist keine Strategie mehr.</p>
         </div>
         <div class="src">Quelle: Google Mandiant, M-Trends 2026 · BSI (2026) · BSI und TÜV-Verband, KI-Sicherheitsstudie 2026</div>
+
         <aside class="notes">
-          „Früher galt: Eine Lücke wird bekannt, der Hersteller liefert ein Update, und Sie haben ein paar Wochen Zeit. Diese Zeit gibt es nicht mehr. Nach Google wird eine Lücke heute im Schnitt eine Woche ausgenutzt, bevor es überhaupt ein Update gibt. Die BSI-Präsidentin sagt dasselbe. Und nur jedes zehnte Unternehmen hat einen Notfallplan für KI-Vorfälle. Wer auf den Hersteller wartet, wartet auf den Einbruch." (1:50)
+          „Früher galt: Eine Lücke wird bekannt, der Hersteller liefert ein Update, und Sie haben ein paar Wochen Zeit. Diese Zeit gibt es nicht mehr. Nach Google wird eine Lücke heute im Schnitt eine Woche ausgenutzt, bevor es überhaupt ein Update gibt. Die BSI-Präsidentin sagt dasselbe. Und nur jedes zehnte Unternehmen hat einen Notfallplan für KI-Vorfälle. Schauen Sie auf unseren eigenen Prozess: Budget, Ausschreibung, Datenschutz, Change-Termin. Alles richtig, alles wichtig. Aber der Angreifer fragt niemanden. Wer auf den Hersteller wartet, wartet auf den Einbruch." (1:40)
         </aside>
       </section>
 
-      <!-- ═══════ 06 · Wer nicht selbst sucht ═══════ -->
-      <section data-marker="06 / 10">
-        <h2 class="ti" style="font-size:64px;"><span class="ac">Wer nicht selbst sucht</span>, wird gefunden</h2>
+      <!-- ═══════ 04 ═══════ -->
+      <section data-marker="04 / 12">
+        <h2 class="ti" style="font-size:46px;">Die Fundmenge steigt – <span class="ac">nur eine KI-Pipeline patcht schnell genug</span></h2>
         <div class="body">
-          <div class="pairgrid">
-            <div class="hero">423</div>
+          <div style="display:grid; grid-template-columns:560px 1fr; column-gap:48px; flex:1; min-height:0; align-items:center;">
+            <div>
+              <svg viewBox="0 0 600 310" width="560" height="290" style="display:block" font-family="Outfit, sans-serif">
+                <line x1="40" y1="20" x2="40" y2="270" stroke="#8B949E" stroke-width="2"/><line x1="40" y1="270" x2="580" y2="270" stroke="#8B949E" stroke-width="2"/>
+                <text x="46" y="16" font-size="15" fill="#8B949E">Lücken pro Monat</text><text x="580" y="292" text-anchor="end" font-size="15" fill="#8B949E">Zeit →</text>
+                <polygon points="232,230 240,225 300,205 380,165 460,110 560,40 560,230" fill="rgba(0,160,227,0.16)"/>
+                <line x1="40" y1="230" x2="560" y2="230" stroke="#C9D1D9" stroke-width="3"/>
+                <text x="560" y="252" text-anchor="end" font-size="17" fill="#C9D1D9">Patchen im Menschentempo</text>
+                <polyline points="40,250 140,244 240,225 300,205 380,165 460,110 560,40" fill="none" stroke="#00A0E3" stroke-width="4" stroke-linejoin="round"/>
+                <text x="330" y="70" font-size="17" fill="#00A0E3" font-weight="700">Funde mit KI</text>
+                <text x="480" y="200" text-anchor="middle" font-size="19" fill="#fff" font-weight="700">Lücke</text>
+                <text x="580" y="310" text-anchor="end" font-size="13" fill="#8B949E" style="font-style:italic">schematisch</text>
+              </svg>
+            </div>
             <div class="txt">
-              <p class="t26">geschlossene Sicherheitslücken in einem Monat bei Mozilla – rund 20-mal so viele wie im Schnitt 2025.</p>
-              <p class="t26">Künftig prüft die KI jede Änderung, bevor sie ins Produkt geht.</p>
+              <div class="hero" style="font-size:110px;">423</div>
+              <p class="t26" style="margin-top:4px; font-size:24px;">geschlossene Sicherheitslücken in einem Monat bei Mozilla – rund 20-mal so viele wie im Schnitt 2025.</p>
+              <p class="t26" style="margin-top:12px; font-size:24px;">Künftig prüft die KI dort jede Änderung, bevor sie ins Produkt geht.</p>
             </div>
           </div>
-          <p style="font-size:26px; color:var(--mute); border-top:1px solid var(--line); padding-top:20px; margin-bottom:44px;">Und in Deutschland? Nur 31 % der KI-Anwender setzen KI für die eigene Sicherheit ein.</p>
+          <p style="font-size:22px; color:var(--mute); border-top:1px solid var(--line); padding-top:10px; margin-bottom:10px;">Und in Deutschland? Nur 31 % der KI-Anwender setzen KI für die eigene Sicherheit ein.</p>
+          <p class="kern" style="font-size:30px; margin-bottom:44px;">Wer Funde nicht automatisch behebt, ertrinkt in ihnen.</p>
         </div>
         <div class="src">Quelle: Mozilla (April / Mai 2026) · BSI und TÜV-Verband, KI-Sicherheitsstudie 2026</div>
+
         <aside class="notes">
-          „Jetzt die gute Nachricht. Dasselbe Werkzeug steht auch uns zur Verfügung. Mozilla, der Hersteller von Firefox, hat genau das gemacht: die eigene Software mit KI angegriffen, bevor es andere tun. Ergebnis: 423 geschlossene Lücken in einem Monat. Normal waren gut 20. Und Mozilla geht weiter: Künftig prüft die KI jede einzelne Änderung, bevor sie ausgeliefert wird. In Deutschland nutzen dagegen nur 31 Prozent der KI-Anwender KI für die eigene Sicherheit. Merken Sie sich einen Satz: Wer nicht selbst sucht, wird gefunden." (1:50)
+          „Das ist der Kern meines Vortrags: Mehr und billigere Angriffe heißt auch: mehr Funde. Dasselbe Werkzeug haben wir auch. Mozilla hat die eigene Software mit KI angegriffen, bevor es andere tun: 423 geschlossene Lücken in einem Monat, normal waren gut 20. Und Mozilla geht weiter: Künftig prüft die KI jede einzelne Änderung. Aber schauen Sie auf die Kurve: Die Fundmenge steigt, die Patch-Kapazität in Menschentempo nicht. Diese Lücke schließt kein zusätzliches Team, die schließt nur eine Pipeline, in der KI mitarbeitet. In Deutschland nutzen dagegen nur 31 Prozent der KI-Anwender KI für die eigene Sicherheit. Merken Sie sich einen Satz: Wer nicht selbst sucht, wird gefunden." (2:00) Hinweis: Kurve ist schematisch, keine Messung.
         </aside>
       </section>
 
-      <!-- ═══════ 07 · Lageplan ═══════ -->
-      <section data-marker="07 / 10">
+      <!-- ═══════ 05 · Pipeline ═══════ -->
+      <section data-marker="05 / 12">
+        <h2 class="ti">KI baut und repariert – <span class="ac">der Mensch gibt frei</span></h2>
+        <div class="body">
+          <svg viewBox="0 0 1136 250" width="1136" height="250" style="display:block" font-family="Outfit, sans-serif">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8B949E"/></marker></defs>
+            <!-- stations x = 100, 334, 568, 802, 1036 -->
+            <g stroke="#8B949E" stroke-width="2.2" fill="none" marker-end="url(#ah)">
+              <line x1="150" y1="90" x2="278" y2="90"/><line x1="384" y1="90" x2="512" y2="90"/>
+              <line x1="618" y1="90" x2="746" y2="90"/><line x1="852" y1="90" x2="980" y2="90"/>
+              <path d="M1036 36 C1036 -6 100 -6 100 36"/>
+            </g>
+            <g fill="#0F1115" stroke="#fff" stroke-width="2.5">
+              <circle cx="100" cy="90" r="50"/><circle cx="334" cy="90" r="50"/><circle cx="568" cy="90" r="50"/><circle cx="802" cy="90" r="50"/><circle cx="1036" cy="90" r="50" stroke="#2EC27E"/>
+            </g>
+            <!-- icons -->
+            <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="95" cy="85" r="14"/><line x1="105" y1="95" x2="118" y2="108"/>
+              <g stroke="#00A0E3"><rect x="310" y="68" width="22" height="18"/><rect x="336" y="68" width="22" height="18"/><rect x="310" y="90" width="22" height="18"/><rect x="336" y="90" width="22" height="18" stroke-width="4"/></g>
+              <path d="M548 112 L572 88 a12 12 0 1 0 -12 -12 l8 8 -6 6 -8 -8 a12 12 0 0 0 12 12"/>
+              <rect x="788" y="68" width="28" height="40" rx="3"/><path d="M794 80 l3 3 6 -6 M794 96 l3 3 6 -6 M808 82 h4 M808 98 h4" stroke-width="2.4"/>
+              <path d="M1020 90 l12 12 l22 -24" stroke="#2EC27E" stroke-width="5"/>
+            </g>
+            <g fill="#fff" font-size="23" font-weight="600" text-anchor="middle">
+              <text x="100" y="170">Finden</text><text x="334" y="170">Einordnen</text><text x="568" y="170">Beheben</text><text x="802" y="170">Prüfen</text><text x="1036" y="170">Bestätigen</text>
+            </g>
+            <!-- branch from Beheben -->
+            <g stroke="#8B949E" stroke-width="2" fill="none"><path d="M568 182 V204 M568 204 H290 V240 M568 204 H846 V240"/></g>
+          </svg>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:-2px;">
+            <div style="border:1.5px solid var(--line); border-radius:12px; padding:14px 20px; display:flex; gap:18px; align-items:center; height:108px; box-sizing:border-box;">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#8B949E" stroke-width="2.4" stroke-linejoin="round" style="flex:0 0 auto"><circle cx="22" cy="22" r="7"/><path d="M22 6v5M22 33v5M6 22h5M33 22h5M11 11l3.5 3.5M29.5 29.5L33 33M33 11l-3.5 3.5M14.5 29.5L11 33"/></svg>
+              <div><div style="font-family:var(--r-heading-font);font-weight:700;font-size:24px;color:#fff;">Routine</div><div style="font-size:21px;color:#C9D1D9;line-height:1.25;">Werbebanner, interne Werkzeuge: Die KI behebt selbst.</div></div>
+            </div>
+            <div style="border:1.5px solid var(--ac); border-radius:12px; padding:14px 20px; display:flex; gap:18px; align-items:center; height:108px; box-sizing:border-box;">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#00A0E3" stroke-width="2.4" stroke-linecap="round" style="flex:0 0 auto"><circle cx="15" cy="13" r="6"/><path d="M4 36c0-7 5-11 11-11 3 0 5 1 7 2"/><circle cx="31" cy="30" r="4"/><path d="M34 33l7 7M38 37l-3 3"/></svg>
+              <div><div style="font-family:var(--r-heading-font);font-weight:700;font-size:24px;color:var(--ac);">Kronjuwelen</div><div style="font-size:21px;color:#C9D1D9;line-height:1.25;">Zahlung, Kundendaten: gründliche Prüfung, ein Mensch gibt frei.</div></div>
+            </div>
+          </div>
+          <p class="kern" style="font-size:30px; margin-top:auto; margin-bottom:36px;">Behoben ist erst, was im Betrieb nachweislich wirkt.</p>
+        </div>
+        <div class="tag red" style="position:absolute;left:72px;bottom:34px;">[CONFIRM: Automatische Reparatur bei Routine-Systemen als eigene These vertreten? Der Zalando-PoC zeigt bewusst nur menschliche Fixes.]</div>
+        <aside class="notes">
+          „Wie sieht das in der Praxis aus? Ein Kreislauf: Die KI sucht rund um die Uhr, ordnet jeden Fund auf dem Lageplan ein und schlägt die Reparatur vor. Bei Routine, also beim Werbebanner, darf sie selbst reparieren. Bei den Kronjuwelen wird gründlicher geprüft, und ein Mensch gibt frei. Das ist für mich Human-in-the-Loop: nicht überall, sondern genau da, wo es zählt. Und am Ende gilt eine Regel: Behoben ist erst, was im laufenden Betrieb nachweislich wirkt. Nicht, was jemand im Ticket abgehakt hat." (1:50)
+        </aside>
+      </section>
+
+      <!-- ═══════ 06 ═══════ -->
+      <section data-marker="06 / 12">
+        <h2 class="ti" style="font-size:44px;">Schwungrad: <span class="ac">mehr Wissen, mehr Selbstständigkeit</span></h2>
+        <div class="body">
+          <div style="display:grid; grid-template-columns:1fr 360px; column-gap:40px; flex:1; min-height:0; align-items:end;">
+            <div>
+              <p class="sup" style="margin-bottom:10px; letter-spacing:0.08em; text-transform:uppercase; font-size:15px;">Reifegrad: wie selbstständig arbeitet die KI-Pipeline? →</p>
+              <div class="ladder">
+                <div class="step" style="height:170px;"><div class="n">1</div><div class="nm">IDE-Assist</div><div class="ai">KI schlägt vor.</div><div class="hu">Mensch schreibt und entscheidet alles.</div></div>
+                <div class="step" style="height:210px;"><div class="n">2</div><div class="nm">Human-in-the-Loop</div><div class="ai">KI erzeugt.</div><div class="hu">Mensch gibt jeden Schritt frei.</div></div>
+                <div class="step" style="height:250px;"><div class="n">3</div><div class="nm">Human-on-the-Loop</div><div class="ai">KI arbeitet selbst.</div><div class="hu">Mensch überwacht und greift ein, Kronjuwelen bleiben besetzt.</div></div>
+                <div class="step dir" style="height:290px;"><div class="n">4</div><div class="nm">Dark Factory</div><div class="ai">Kein Mensch im Ablauf.</div><div class="hu">Mensch legt Regeln und Kronjuwelen fest. <span class="ac">Richtung.</span></div></div>
+              </div>
+            </div>
+            <div>
+              <svg viewBox="0 0 360 330" width="360" height="330" style="display:block" font-family="Outfit, sans-serif">
+                <defs><marker id="fw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#00A0E3"/></marker></defs>
+                <g fill="#0F1115" stroke="#00A0E3" stroke-width="2"><rect x="20" y="6" width="320" height="74" rx="12"/><rect x="190" y="236" width="170" height="74" rx="12"/><rect x="0" y="236" width="170" height="74" rx="12"/></g>
+                <g fill="#fff" font-size="18" font-weight="600" text-anchor="middle">
+                  <text x="180" y="32">Mehr Wissen über</text><text x="180" y="54">Organisation, Menschen, Code</text>
+                  <text x="275" y="266">Mehr</text><text x="275" y="288">Selbstständigkeit</text>
+                  <text x="85" y="266">Mehr Tempo,</text><text x="85" y="288">mehr Korrekturen</text>
+                </g>
+                <g fill="none" stroke="#00A0E3" stroke-width="2.5" marker-end="url(#fw)"><path d="M280 84 C 330 130, 320 190, 292 232"/><path d="M188 273 H 176"/><path d="M60 232 C 20 190, 30 130, 82 84"/></g>
+                <text x="180" y="170" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Schwungrad</text>
+              </svg>
+            </div>
+          </div>
+          <p class="kern" style="font-size:28px; margin-top:16px; margin-bottom:44px;">Jede Korrektur fließt zurück: Jede Änderung verbessert die nächste.</p>
+        </div>
+        <div class="src">Reifegradmodell und Schwungrad: eigene Darstellung, EPAM</div>
+        <div class="tag red" style="position:absolute;left:72px;bottom:62px;">[CONFIRM: Stufe 4 als Richtung zeigen, nicht als Ist-Zustand? Reifegradmodell als „eigenes Modell" kennzeichnen?]</div>
+
+        <aside class="notes">
+          „Wie kommt man dahin? Über ein Schwungrad. Jedes Mal, wenn ein Mensch eine Änderung korrigiert, lernt die Pipeline das Muster. Sie weiß mehr über Ihre Organisation, Ihre Menschen und Ihren Code. Dadurch darf sie mehr selbst tun. Die Stufen kennen Sie von Autonomie-Stufen aus anderen Bereichen: Erst schlägt die KI im Editor etwas vor, das ist IDE-Assist. Dann erzeugt sie, und der Mensch gibt jeden Schritt frei: Human-in-the-Loop. Dann arbeitet sie selbst, der Mensch überwacht und greift ein: Human-on-the-Loop. Und am Ende steht die Dark Factory, in der kein Mensch mehr im Ablauf steht, sondern nur noch Regeln und Kronjuwelen festlegt. Die vierte Stufe ist eine Richtung, kein Ist-Zustand. Der Mensch verschwindet nicht, er rückt vom Tun zum Festlegen." (2:00)
+        </aside>
+      </section>
+
+      <!-- ═══════ 07 ═══════ -->
+      <section data-marker="07 / 12">
+        <h2 class="ti">Früher breit <span class="ac">oder</span> tief. Heute <span class="ac">beides</span></h2>
+        <div class="body">
+          <svg viewBox="0 0 1136 270" width="1136" height="270" style="display:block" font-family="Outfit, sans-serif">
+            <text x="0" y="18" font-size="18" fill="#8B949E" letter-spacing="1.5">FRÜHER</text>
+            <g stroke="#8B949E" stroke-width="2"><line x1="20" y1="30" x2="20" y2="250"/><line x1="20" y1="250" x2="520" y2="250"/></g>
+            <rect x="28" y="222" width="490" height="26" rx="4" fill="none" stroke="#C9D1D9" stroke-width="1.8"/>
+            <text x="46" y="241" font-size="16" fill="#C9D1D9">Architekturkarte (breit)</text>
+            <rect x="28" y="34" width="70" height="182" rx="4" fill="none" stroke="#C9D1D9" stroke-width="1.8"/>
+            <text transform="translate(68 205) rotate(-90)" font-size="16" fill="#C9D1D9">Code-Review (tief)</text>
+            <text x="270" y="130" text-anchor="middle" font-size="20" fill="#8B949E" style="font-style:italic">entweder – oder</text>
+            <text x="20" y="268" font-size="14" fill="#8B949E">Breite: wie viele Systeme    ·    Tiefe: bis zur Codezeile ↑</text>
+
+            <text x="616" y="18" font-size="18" fill="#00A0E3" letter-spacing="1.5">HEUTE</text>
+            <g stroke="#8B949E" stroke-width="2"><line x1="636" y1="30" x2="636" y2="250"/><line x1="636" y1="250" x2="1136" y2="250"/></g>
+            <rect x="644" y="34" width="486" height="212" rx="6" fill="rgba(0,160,227,0.14)" stroke="#00A0E3" stroke-width="2.5"/>
+            <g stroke="rgba(0,160,227,0.35)" stroke-width="1"><line x1="644" y1="87" x2="1130" y2="87"/><line x1="644" y1="140" x2="1130" y2="140"/><line x1="644" y1="193" x2="1130" y2="193"/><line x1="765" y1="34" x2="765" y2="246"/><line x1="887" y1="34" x2="887" y2="246"/><line x1="1008" y1="34" x2="1008" y2="246"/></g>
+            <text x="887" y="128" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">Ganze Landschaft</text>
+            <text x="887" y="162" text-anchor="middle" font-size="24" fill="#00A0E3" font-weight="600">bis zur Codezeile</text>
+          </svg>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:20px;">
+            <p class="t" style="font-size:22px;">Ein Graph: Altsysteme, neue Plattform, Code und laufender Betrieb.</p>
+            <p class="t" style="font-size:22px;">Nur lesend: Das Werkzeug schreibt in keines Ihrer Systeme.</p>
+            <p class="t" style="font-size:22px;">Ein CTO sieht seine Landschaft bis zur Codezeile – nicht mehr nur Kästchen.</p>
+          </div>
+          <p class="kern" style="font-size:28px; margin-top:auto; margin-bottom:40px;">Erst dieser Kontext sagt, wie gefährlich eine neue Lücke wirklich ist.</p>
+        </div>
+        <div class="src">Beispiel: EPAM Estate Scanner</div>
+        <div class="tag red" style="position:absolute;left:72px;bottom:62px;">[CONFIRM: „Gesamte Landschaft bis zur Codezeile" für den Estate Scanner so belegbar?]</div>
+
+        <aside class="notes">
+          „Lange galt: Wer eine IT-Landschaft verstehen will, muss wählen. Entweder die Breite, also die Architekturkarte, die alles zeigt und nichts erklärt. Oder die Tiefe, ein Code-Review, das einen kleinen Teil sehr genau kennt. Sie kennen das aus dem Gebäudeschutz: Entweder der Lageplan oder die Begehung vor Ort. Heute geht beides. Ein Werkzeug wie unser Estate Scanner liest Altsysteme, neue Plattform, Code und Betrieb in einen einzigen Graphen, nur lesend, ohne in Ihre Systeme zu schreiben. Ein CTO kann seine Landschaft bis zur Codezeile verstehen. Und nur dieser Kontext sagt Ihnen, wie gefährlich eine neue Lücke wirklich ist." (1:45)
+        </aside>
+      </section>
+
+      <!-- ═══════ 08 · Lageplan ═══════ -->
+      <section data-marker="08 / 12">
         <h2 class="ti" style="font-size:48px;">Tausend Funde – <span class="ac">nur der Lageplan sagt, welcher zählt</span></h2>
         <div class="body">
           <div class="plan-grid">
@@ -358,84 +466,57 @@
         </aside>
       </section>
 
-      <!-- ═══════ 08 · Mensch gibt frei ═══════ -->
-      <section data-marker="08 / 10">
-        <h2 class="ti">KI baut und repariert – <span class="ac">der Mensch gibt frei</span></h2>
+      <!-- ═══════ 09 ═══════ -->
+      <section data-marker="09 / 12">
+        <h2 class="ti">Die ersten Einwände – <span class="ac">und was dagegen spricht</span></h2>
         <div class="body">
-          <svg viewBox="0 0 1136 250" width="1136" height="250" style="display:block" font-family="Outfit, sans-serif">
-            <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8B949E"/></marker></defs>
-            <!-- stations x = 100, 334, 568, 802, 1036 -->
-            <g stroke="#8B949E" stroke-width="2.2" fill="none" marker-end="url(#ah)">
-              <line x1="150" y1="90" x2="278" y2="90"/><line x1="384" y1="90" x2="512" y2="90"/>
-              <line x1="618" y1="90" x2="746" y2="90"/><line x1="852" y1="90" x2="980" y2="90"/>
-              <path d="M1036 36 C1036 -6 100 -6 100 36"/>
-            </g>
-            <g fill="#0F1115" stroke="#fff" stroke-width="2.5">
-              <circle cx="100" cy="90" r="50"/><circle cx="334" cy="90" r="50"/><circle cx="568" cy="90" r="50"/><circle cx="802" cy="90" r="50"/><circle cx="1036" cy="90" r="50" stroke="#2EC27E"/>
-            </g>
-            <!-- icons -->
-            <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="95" cy="85" r="14"/><line x1="105" y1="95" x2="118" y2="108"/>
-              <g stroke="#00A0E3"><rect x="310" y="68" width="22" height="18"/><rect x="336" y="68" width="22" height="18"/><rect x="310" y="90" width="22" height="18"/><rect x="336" y="90" width="22" height="18" stroke-width="4"/></g>
-              <path d="M548 112 L572 88 a12 12 0 1 0 -12 -12 l8 8 -6 6 -8 -8 a12 12 0 0 0 12 12"/>
-              <rect x="788" y="68" width="28" height="40" rx="3"/><path d="M794 80 l3 3 6 -6 M794 96 l3 3 6 -6 M808 82 h4 M808 98 h4" stroke-width="2.4"/>
-              <path d="M1020 90 l12 12 l22 -24" stroke="#2EC27E" stroke-width="5"/>
-            </g>
-            <g fill="#fff" font-size="23" font-weight="600" text-anchor="middle">
-              <text x="100" y="170">Finden</text><text x="334" y="170">Einordnen</text><text x="568" y="170">Beheben</text><text x="802" y="170">Prüfen</text><text x="1036" y="170">Bestätigen</text>
-            </g>
-            <!-- branch from Beheben -->
-            <g stroke="#8B949E" stroke-width="2" fill="none"><path d="M568 182 V204 M568 204 H290 V240 M568 204 H846 V240"/></g>
-          </svg>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:-2px;">
-            <div style="border:1.5px solid var(--line); border-radius:12px; padding:14px 20px; display:flex; gap:18px; align-items:center; height:108px; box-sizing:border-box;">
-              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#8B949E" stroke-width="2.4" stroke-linejoin="round" style="flex:0 0 auto"><circle cx="22" cy="22" r="7"/><path d="M22 6v5M22 33v5M6 22h5M33 22h5M11 11l3.5 3.5M29.5 29.5L33 33M33 11l-3.5 3.5M14.5 29.5L11 33"/></svg>
-              <div><div style="font-family:var(--r-heading-font);font-weight:700;font-size:24px;color:#fff;">Routine</div><div style="font-size:21px;color:#C9D1D9;line-height:1.25;">Werbebanner, interne Werkzeuge: Die KI behebt selbst.</div></div>
+          <div class="obj">
+            <div class="oc">
+              <div class="ein">„Zu teuer."</div>
+              <div class="ant">Eine Lücke zu finden kostet heute Dollar statt Monate. Teuer ist, sie nicht zu finden, bevor es ein anderer tut.</div>
+              <div class="bel">Firefox: 22 Lücken in 14 Tagen für rund 4.000 $ · OpenBSD: entscheidender Durchlauf unter 50 $.<br><span class="tag red">[CONFIRM: Vergleichszahl „Kosten einer Datenpanne" mit Quelle ergänzen?]</span></div>
             </div>
-            <div style="border:1.5px solid var(--ac); border-radius:12px; padding:14px 20px; display:flex; gap:18px; align-items:center; height:108px; box-sizing:border-box;">
-              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#00A0E3" stroke-width="2.4" stroke-linecap="round" style="flex:0 0 auto"><circle cx="15" cy="13" r="6"/><path d="M4 36c0-7 5-11 11-11 3 0 5 1 7 2"/><circle cx="31" cy="30" r="4"/><path d="M34 33l7 7M38 37l-3 3"/></svg>
-              <div><div style="font-family:var(--r-heading-font);font-weight:700;font-size:24px;color:var(--ac);">Kronjuwelen</div><div style="font-size:21px;color:#C9D1D9;line-height:1.25;">Zahlung, Kundendaten: gründliche Prüfung, ein Mensch gibt frei.</div></div>
+            <div class="oc">
+              <div class="ein">„Nicht gut genug."</div>
+              <div class="ant">Gut genug für Lücken, die 27 Jahre unentdeckt blieben. Und für produktive Software: 423 geschlossene Lücken in einem Monat bei Mozilla.</div>
+              <div class="bel">KI-Code ist nicht automatisch sicher. Menschlicher auch nicht. Deshalb gibt es in der Pipeline immer eine Prüfung.<br>Quelle: Anthropic Frontier Red Team (04/2026) · Mozilla (04/05/2026)</div>
             </div>
           </div>
-          <p class="kern" style="font-size:30px; margin-top:auto; margin-bottom:36px;">Behoben ist erst, was im Betrieb nachweislich wirkt.</p>
+          <p class="kern" style="font-size:28px; margin-top:22px; margin-bottom:44px;">Beide Einwände rechnen gegen den falschen Vergleich: nicht KI gegen nichts, sondern KI gegen den Angreifer.</p>
         </div>
-        <div class="tag red" style="position:absolute;left:72px;bottom:34px;">[CONFIRM: Automatische Reparatur bei Routine-Systemen als eigene These vertreten? Der Zalando-PoC zeigt bewusst nur menschliche Fixes.]</div>
+
         <aside class="notes">
-          „Wie sieht das in der Praxis aus? Ein Kreislauf: Die KI sucht rund um die Uhr, ordnet jeden Fund auf dem Lageplan ein und schlägt die Reparatur vor. Bei Routine, also beim Werbebanner, darf sie selbst reparieren. Bei den Kronjuwelen wird gründlicher geprüft, und ein Mensch gibt frei. Das ist für mich Human-in-the-Loop: nicht überall, sondern genau da, wo es zählt. Und am Ende gilt eine Regel: Behoben ist erst, was im laufenden Betrieb nachweislich wirkt. Nicht, was jemand im Ticket abgehakt hat." (1:50)
+          „Jetzt gehen wir die Einwände durch, die Sie vermutlich haben. Erstens: zu teuer. Die Suche nach einer Lücke kostet heute Dollar, bei Firefox rund 4.000 Dollar für 22 Lücken. Teuer ist nicht die Suche, sondern der Fund durch die Gegenseite. Zweitens: nicht gut genug. Eine KI hat in OpenBSD eine Lücke gefunden, die 27 Jahre niemand gesehen hat, und Mozilla hat 423 Lücken in einem Monat geschlossen. Und ja: KI-Code ist nicht automatisch sicher. Menschlicher aber auch nicht. Deshalb gibt es Prüfung." (1:30)
         </aside>
       </section>
 
-      <!-- ═══════ 09 · Selbst geschrieben ═══════ -->
-      <section data-marker="09 / 10">
-        <h2 class="ti">Selbst geschrieben heißt <span class="ac">noch lange nicht sicher</span></h2>
+      <!-- ═══════ 10 ═══════ -->
+      <section data-marker="10 / 12">
+        <h2 class="ti">Mehr Einwände – <span class="ac">Eigencode und Governance</span></h2>
         <div class="body">
-          <div class="tg">
-            <div>
-              <div class="hero">48 %</div>
-              <p class="t">aller Datenpannen laufen über Dritte.</p>
+          <div class="obj">
+            <div class="oc">
+              <div class="ein">„Vertrauen kann ich nur Eigencode."</div>
+              <div class="ant">48 % aller Datenpannen laufen über Dritte. Niemand schreibt heute alles selbst. Vertrauen entsteht durch Prüfung, nicht durch Urheberschaft.</div>
+              <div class="bel" style="color:#C9D1D9;"><b style="color:#fff;">Ein Vorteil, den kaum jemand sieht:</b> Kein Einzelner muss das ganze System kennen. Need-to-know, wie im Geheimschutz.<br><span class="tag red">[CONFIRM: Kompartimentierungsthese als eigene These ohne Beleg vertreten?]</span></div>
             </div>
-            <div class="txt">
-              <p class="t">Niemand schreibt heute alles selbst: Open Source, Zulieferer, Cloud.</p>
-              <p class="t">KI-Code ist nicht automatisch sicher. Menschlicher Code auch nicht.</p>
-              <p class="t">Vertrauen entsteht durch Prüfung, nicht durch Urheberschaft.</p>
-              <div class="vbox">
-                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#00A0E3" stroke-width="2.4" style="flex:0 0 auto"><path d="M20 28v-7a12 12 0 0 1 24 0v7"/><rect x="12" y="28" width="40" height="28" rx="4"/><path d="M26 28v28M38 28v28" stroke-width="1.8"/><circle cx="19" cy="42" r="1.8" fill="#00A0E3"/><circle cx="32" cy="42" r="1.8" fill="#00A0E3"/><circle cx="45" cy="42" r="1.8" fill="#00A0E3"/></svg>
-                <div><div class="vh">Und ein Vorteil, den kaum jemand sieht:</div><div class="vb">Kein Einzelner muss das ganze System kennen. Need-to-know, wie im Geheimschutz.</div></div>
-              </div>
+            <div class="oc">
+              <div class="ein">„Das sprengt unsere Governance."</div>
+              <div class="ant">Governance bleibt, sie wandert an die Gateways: Der Mensch gibt dort frei, wo es zählt, bei den Kronjuwelen. Routine läuft schneller als die Unterschriftenkette.</div>
+              <div class="bel">Die Frage bleibt dieselbe: Wie viele Unterschriften brauchen Sie, um eine Lücke zu schließen?<br>Quelle: Verizon Data Breach Investigations Report 2026</div>
             </div>
           </div>
-          <p class="kern" style="font-size:30px; margin-bottom:44px;">Nur dem Eigencode zu vertrauen, wäre strategischer Selbstmord.</p>
+          <p class="kern" style="font-size:28px; margin-top:22px; margin-bottom:44px;">Nur dem Eigencode zu vertrauen, wäre strategischer Selbstmord.</p>
         </div>
-        <div class="src" style="bottom:68px;"><span class="tag red">[CONFIRM: Kompartimentierungsthese als eigene These ohne Beleg vertreten?]</span></div>
-        <div class="src">Quelle: Verizon Data Breach Investigations Report 2026</div>
+
         <aside class="notes">
-          „Ein Satz, den ich oft höre: Vertrauen kann ich nur Software, die wir selbst geschrieben haben. Das stimmt schon heute nicht. Fast jede zweite Datenpanne läuft über Dritte, über Zulieferer, Open Source, Dienstleister. Und KI-Code ist nicht automatisch sicher. Menschlicher aber auch nicht. Vertrauen entsteht durch Prüfung, nicht dadurch, wer etwas geschrieben hat. Es gibt sogar einen Vorteil: Wenn KI-Agenten die Teile zusammensetzen, muss kein einzelner Entwickler mehr das ganze System kennen. Need-to-know, wie Sie es aus dem Geheimschutz kennen. Victor hat es mir so geschrieben, und ich unterschreibe es: Nur dem Eigencode zu vertrauen, wäre strategischer Selbstmord." (1:50)
+          „Drittens: Vertrauen kann ich nur Software, die wir selbst geschrieben haben. Das stimmt schon heute nicht. Fast jede zweite Datenpanne läuft über Dritte, über Zulieferer, Open Source, Dienstleister. Es gibt sogar einen Vorteil: Wenn KI-Agenten die Teile zusammensetzen, muss kein einzelner Entwickler mehr das ganze System kennen. Need-to-know, wie Sie es aus dem Geheimschutz kennen. Viertens: das sprengt die Governance. Nein, sie wandert an die Gateways. Der Mensch gibt dort frei, wo es zählt. Meine Frage an Sie: Wie viele Unterschriften brauchen Sie, um eine Lücke zu schließen? Pause, Handzeichen abwarten. Victor hat es mir so geschrieben, und ich unterschreibe es: Nur dem Eigencode zu vertrauen, wäre strategischer Selbstmord." (1:45)
         </aside>
       </section>
 
-      <!-- ═══════ 10 · eigene KI ═══════ -->
-      <section data-marker="10 / 10">
-        <h2 class="ti">Wer verteidigt, <span class="ac">braucht eigene KI</span></h2>
+      <!-- ═══════ 11 · Anbieter ═══════ -->
+      <section data-marker="11 / 12">
+        <h2 class="ti">Der letzte Einwand: <span class="ac">„Dann hängen wir am Anbieter."</span></h2>
         <div class="body">
           <div class="cards3">
             <div class="c3">
@@ -451,7 +532,7 @@
               <div class="cb">BSI: Es geht um nationale und europäische Sicherheit und Souveränität.</div>
             </div>
           </div>
-          <p class="t" style="color:var(--ac); font-size:28px; font-weight:600; margin-top:28px; margin-bottom:44px;">Lokale Modelle sind heute einsatzfähig. Halten Sie eines bereit – vor dem Ernstfall, nicht währenddessen.</p>
+          <p class="t" style="color:var(--ac); font-size:28px; font-weight:600; margin-top:28px; margin-bottom:44px;">Wer seine Pipeline an einen fremden Anbieter hängt, hängt auch seine Verteidigung daran.</p>
         </div>
         <div class="src" style="bottom:70px;"><span class="tag org">[VICTOR-SESSION: Abgrenzung zu Victors Prinzipien 2 und 3 (Data Control, Operational Sovereignty). Stefan benennt nur das Problem, Victor liefert die Antwort. Hugging-Face-Fall nur einmal erzählen, abstimmen bis 16.11.]</span></div>
         <div class="src">Quelle: Cisco Talos (2026) · Axios (Oktober 2026) · BSI (April 2026)</div>
@@ -460,17 +541,43 @@
         </aside>
       </section>
 
+      <!-- ═══════ 12 ═══════ -->
+      <section data-marker="12 / 12">
+        <h2 class="ti">Offene Modelle <span class="ac">werden die Wahl</span></h2>
+        <div class="body">
+          <div class="vs">
+            <div class="oc">
+              <div class="ein" style="font-style:normal;">Cloud-KI eines Anbieters</div>
+              <ul><li>Der Anbieter entscheidet, wer als Verteidiger gilt.</li><li>Der Anbieter sieht jede Anfrage.</li><li>Ihr Wissen läuft durch fremde Infrastruktur.</li></ul>
+            </div>
+            <div class="oc" style="border-color:var(--ac);">
+              <div class="ein" style="font-style:normal; color:var(--ac);">Offenes Modell, bei Ihnen betrieben</div>
+              <ul><li>Sie entscheiden, wofür es arbeitet.</li><li>Anfragen und Wissen bleiben im Haus.</li><li>Heute einsatzfähig: KI wird Massenware.</li></ul>
+            </div>
+          </div>
+          <p class="t" style="font-size:24px; color:#C9D1D9; margin-top:20px;">Das Schwungrad macht Ihr Wissen zum Vorsprung. Es gehört in Ihre Infrastruktur, nicht in die eines anderen.</p>
+          <p class="kern" style="font-size:30px; margin-top:auto; margin-bottom:116px;">Halten Sie eines bereit – vor dem Ernstfall, nicht währenddessen.</p>
+        </div>
+        <div class="src" style="bottom:100px;"><span class="tag red">[CONFIRM: Beleg für „offene Modelle sind für Sicherheitsaufgaben heute einsatzfähig" (Leistungsvergleich)?]</span></div>
+        <div class="src" style="bottom:62px;"><span class="tag org">[VICTOR-SESSION: Übergabe: Stefan benennt Problem und Richtung, Victor liefert Data Control und Operational Sovereignty. Hugging-Face-Fall nur einmal erzählen, abstimmen bis 16.11.]</span></div>
+        <div class="src">Quelle: BSI (April 2026)</div>
+
+        <aside class="notes">
+          „Hier schließt sich der Kreis. Wenn eine KI-Pipeline Pflicht wird, wird die Frage, mit welchem Modell Sie arbeiten, zur Sicherheitsfrage. Beim Cloud-Anbieter entscheidet der Anbieter, wer als Verteidiger gilt, und er liest mit. Das Schwungrad macht Ihr Wissen zu Ihrem Vorsprung, und das wollen Sie nicht durch fremde Infrastruktur schicken. Die gute Nachricht: Weil KI Massenware wird, sind offene Modelle, die Sie selbst betreiben, heute einsatzfähig. Halten Sie eines bereit, bevor es brennt. Und wie man das souverän betreibt, das erklärt Ihnen jetzt Victor." (1:40)
+        </aside>
+      </section>
+
       <!-- ═══════ 11 · CLOSING ═══════ -->
       <section class="closing" data-background-color="#000000">
         <p class="ln l1 fragment" data-fragment-index="1">KI wird Massenware.</p>
         <p class="ln l2 fragment" data-fragment-index="2">Für Angreifer ist sie es schon.</p>
-        <p class="ln l3 fragment" data-fragment-index="3">Wer nicht selbst sucht, wird gefunden.</p>
-        <p class="hand fragment" data-fragment-index="4">Bleibt die Frage: mit wessen KI? → Victor Sauermann</p>
+        <p class="ln l3 fragment" data-fragment-index="3">Nur mit KI patchen Sie schnell genug.</p>
+        <p class="hand fragment" data-fragment-index="4">Bleibt die Frage: auf welchen Modellen? → Victor Sauermann</p>
         <aside class="notes">
           Click 1: „KI wird Massenware." Pause.<br>
           Click 2: „Für Angreifer ist sie es schon." Pause.<br>
-          Click 3: „Wer nicht selbst sucht, wird gefunden." Lange Pause.<br>
-          Click 4: „Bleibt eine Frage: Mit wessen KI? Und dafür übergebe ich an Victor." (0:40)
+          Click 3: „Nur mit KI patchen Sie schnell genug." Lange Pause.<br>
+          Click 4: „Bleibt eine Frage: Mit welchen Modellen, und wie souverän? Und dafür übergebe ich an Victor." (0:40)
         </aside>
       </section>
 
@@ -489,6 +596,7 @@
             <li><b>BSI-Präsidentin Plattner zu Zeitfenster und Souveränität:</b> BSI-Stellungnahmen April 2026 (u. a. CIO.de, t3n)</li>
             <li><b>48 % Datenpannen über Dritte:</b> Verizon Data Breach Investigations Report 2026</li>
             <li><b>Hugging Face, Juli 2026:</b> Cisco Talos „The safety penalty" · Axios „When AI models refuse to fight hackers", 21.10.2026</li>
+                      <li><b>Reifegradmodell, Schwungrad:</b> eigene Darstellung, EPAM</li>
           </ul>
         </div>
         <aside class="notes">Anhang: zeigen, wenn jemand fragt „Woher stammt die Zahl?", oder als PDF nachreichen.</aside>
