@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Angriff ist die beste Verteidigung</title>
+  <title>Die Mauer hielt tausend Jahre. Dann kam die Kanone.</title>
   <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
   <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
   <link rel="stylesheet" href="../../templates/themes/epam.css">
@@ -53,9 +53,9 @@
 
     /* ── Cover ── */
     .reveal section.cover { padding: 0 72px; }
-    .reveal .cover h1 { position: absolute; left: 72px; top: 215px; width: 1100px; font-size: 100px; line-height: 1.02; letter-spacing: -0.035em; margin: 0; font-weight: 800; color: #fff; }
-    .reveal .cover .rule { position: absolute; left: 72px; top: 440px; width: 120px; height: 3px; background: var(--ac); }
-    .reveal .cover h2.sub { position: absolute; left: 72px; top: 468px; font-size: 40px; font-weight: 500; color: #fff; margin: 0; letter-spacing: -0.015em; }
+    .reveal .cover h1 { position: absolute; left: 72px; top: 215px; width: 1100px; font-size: 80px; line-height: 1.02; letter-spacing: -0.035em; margin: 0; font-weight: 800; color: #fff; }
+    .reveal .cover .rule { position: absolute; left: 72px; top: 420px; width: 120px; height: 3px; background: var(--ac); }
+    .reveal .cover h2.sub { position: absolute; left: 72px; top: 450px; font-size: 40px; font-weight: 500; color: #fff; margin: 0; letter-spacing: -0.015em; }
     .reveal .cover .meta { position: absolute; left: 72px; top: 560px; font-size: 19px; color: var(--mute); letter-spacing: 0.02em; }
     .reveal .cover .logo { position: absolute; left: 72px; bottom: 44px; height: 38px; }
     .reveal .cover .foot { position: absolute; right: 72px; bottom: 50px; font-size: 14px; color: rgba(139,148,158,0.75); font-family: var(--r-heading-font); }
@@ -148,18 +148,53 @@
 
       <!-- ═══════ 01 · COVER ═══════ -->
       <section class="cover" data-background-color="#0F1115">
-        <h1>Angriff ist die beste Verteidigung</h1>
+        <h1>Die Mauer hielt tausend Jahre.<br><span style="color:var(--ac)">Dann kam die Kanone.</span></h1>
         <div class="rule"></div>
         <h2 class="sub">KI wird Massenware – <span class="ac">für Angreifer zuerst</span></h2>
         <div class="meta">Stefan Siprell · EPAM Systems · SiBe-Arbeitskreis · 17. November 2026</div>
         <img class="logo" src="../../templates/themes/epam-logo.png" alt="EPAM">
         <aside class="notes">
-          „Ich mache es kurz: Wir müssen KI angreifend einsetzen. In der Entwicklung, im Betrieb, in der Abwehr. Und zwar bevor andere das gegen uns tun. In den nächsten 20 Minuten zeige ich Ihnen, warum das keine Option mehr ist, sondern Pflicht." (0:30)
+          „Ich mache es kurz: Wir müssen KI angreifend einsetzen, gegen die eigenen Systeme: in der Entwicklung, im Betrieb, in der Abwehr. Und zwar bevor andere das gegen uns tun. In den nächsten 20 Minuten zeige ich Ihnen, warum das keine Option mehr ist, sondern Pflicht. Ich beginne mit einer Mauer." (0:30)
         </aside>
       </section>
 
-      <!-- ═══════ 02 ═══════ -->
-      <section data-marker="02 / 12">
+      <!-- ═══════ 02 · Konstantinopel ═══════ -->
+      <section data-marker="02 / 13">
+        <h2 class="ti">Konstantinopel, 1453: <span class="ac">das Konzept „Mauer“ wird überholt</span></h2>
+        <div class="body">
+          <div style="display:grid; grid-template-columns:1fr 520px; column-gap:48px; flex:1; min-height:0; align-items:center;">
+            <div class="txt">
+              <p class="t26">Die Mauern der Stadt galten rund tausend Jahre als uneinnehmbar.</p>
+              <p class="t26" style="margin-top:22px;">Dann kamen die Kanonen der Osmanen. Die Mauer war nicht schlechter geworden. Das Paradigma hatte sich verschoben.</p>
+              <p class="t26" style="margin-top:22px;">Wer darauf nicht reagiert, verliert die Handlungsfähigkeit.</p>
+            </div>
+            <svg viewBox="0 0 520 300" width="520" height="300" style="display:block" font-family="Outfit, sans-serif">
+              <g fill="#0F1115" stroke="#C9D1D9" stroke-width="2">
+                <rect x="300" y="60" width="200" height="200"/>
+                <path d="M300 60 v-22 h24 v22 M338 60 v-22 h24 v22 M376 60 v-22 h24 v22 M414 60 v-22 h24 v22 M452 60 v-22 h24 v22" fill="none"/>
+              </g>
+              <g stroke="rgba(139,148,158,0.5)" stroke-width="1"><line x1="300" y1="110" x2="500" y2="110"/><line x1="300" y1="160" x2="500" y2="160"/><line x1="300" y1="210" x2="500" y2="210"/></g>
+              <text x="400" y="168" text-anchor="middle" font-size="20" fill="#8B949E">Mauer</text>
+              <text x="400" y="284" text-anchor="middle" font-size="15" fill="#8B949E">um 413 bis 1453</text>
+              <g fill="none" stroke="#00A0E3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M30 220 L110 190 L125 214 L45 244 Z"/>
+                <circle cx="64" cy="250" r="16"/>
+              </g>
+              <circle cx="64" cy="250" r="3" fill="#00A0E3"/><circle cx="165" cy="188" r="9" fill="#00A0E3"/>
+              <path d="M180 184 C 220 150, 260 130, 296 126" fill="none" stroke="#00A0E3" stroke-width="3" stroke-dasharray="6 7"/>
+              <text x="30" y="284" font-size="15" fill="#00A0E3">Kanone</text>
+            </svg>
+          </div>
+          <p class="kern" style="font-size:30px; margin-bottom:44px;">Heute heißt die Kanone KI.</p>
+        </div>
+        <div class="src">Historischer Überblick: Theodosianische Mauern (um 413 n. Chr.), Belagerung und Fall Konstantinopels 1453</div>
+        <aside class="notes">
+          „Konstantinopel, 1453. Die Stadt hatte Mauern, die rund tausend Jahre lang jede Belagerung überstanden haben. Dann kamen die Osmanen mit Kanonen. Die Mauer war nicht schlechter geworden. Aber das Paradigma hatte sich verschoben: Gegen Kanonen taugte das Konzept ‚Mauer‘ nicht mehr. Und wer darauf nicht reagiert, verliert die Handlungsfähigkeit. Sie kennen das aus Ihrem Alltag: Perimeter, Zutrittskontrolle, Zäune. Alles richtig, alles wichtig. Meine These heute: Die Kanone von heute heißt KI." (1:00)
+        </aside>
+      </section>
+
+      <!-- ═══════ 03 ═══════ -->
+      <section data-marker="03 / 13">
         <h2 class="ti">Angriffe werden <span class="ac">billiger – und damit mehr</span></h2>
         <div class="body">
           <div class="pairgrid" style="grid-template-columns:0.85fr 1.8fr;">
@@ -177,12 +212,12 @@
         </div>
         <div class="src">Quelle: Anthropic (04/2026, 11/2025) · Anthropic und Mozilla (03/2026) · BSI und TÜV-Verband, KI-Sicherheitsstudie 2026</div>
         <aside class="notes">
-          „Ich mache es kurz: Wir müssen KI angreifend einsetzen, in der Entwicklung, im Betrieb, in der Abwehr. Und der Grund ist erst einmal ein ökonomischer. Früher war die Suche nach einer unbekannten Lücke teuer: Spezialisten, Wochen, sechsstellige Budgets. Heute findet eine KI in OpenBSD, einem Betriebssystem von sicherheitsbesessenen Leuten, eine Lücke, die 27 Jahre niemand gesehen hat. Der entscheidende Durchlauf: unter 50 Dollar. Wenn ein Versuch fast nichts kostet, wird er tausendfach gemacht. Genau das sehen wir: Bei einer staatlich gesteuerten Kampagne hat die KI 80 bis 90 Prozent der Arbeit erledigt. Und in Deutschland hat laut BSI und TÜV bereits jedes sechste Unternehmen KI-gestützte Angriffe registriert. Zur Ehrlichkeit gehört: Vollautonome Angriffe sieht Google bisher noch nicht. Noch nicht." (2:00)
+          „Die Kanone von heute heißt KI. Und der Grund, warum sie so gefährlich ist, ist erst einmal ein ökonomischer. Früher war die Suche nach einer unbekannten Lücke teuer: Spezialisten, Wochen, sechsstellige Budgets. Heute findet eine KI in OpenBSD, einem Betriebssystem von sicherheitsbesessenen Leuten, eine Lücke, die 27 Jahre niemand gesehen hat. Der entscheidende Durchlauf: unter 50 Dollar. Wenn ein Versuch fast nichts kostet, wird er tausendfach gemacht. Genau das sehen wir: Bei einer staatlich gesteuerten Kampagne hat die KI 80 bis 90 Prozent der Arbeit erledigt. Und in Deutschland hat laut BSI und TÜV bereits jedes sechste Unternehmen KI-gestützte Angriffe registriert. Zur Ehrlichkeit gehört: Vollautonome Angriffe sieht Google bisher noch nicht. Noch nicht." (2:00)
         </aside>
       </section>
 
       <!-- ═══════ 03 ═══════ -->
-      <section data-marker="03 / 12">
+      <section data-marker="04 / 13">
         <h2 class="ti" style="font-size:44px;">Das Zeitfenster ist zu: <span class="ac">Angriffe kommen vor dem Patch</span></h2>
         <div class="body">
           <div class="tl-grid">
@@ -231,7 +266,7 @@
       </section>
 
       <!-- ═══════ 04 ═══════ -->
-      <section data-marker="04 / 12">
+      <section data-marker="05 / 13">
         <h2 class="ti" style="font-size:46px;">Die Fundmenge steigt – <span class="ac">nur eine KI-Pipeline patcht schnell genug</span></h2>
         <div class="body">
           <div style="display:grid; grid-template-columns:560px 1fr; column-gap:48px; flex:1; min-height:0; align-items:center;">
@@ -265,7 +300,7 @@
       </section>
 
       <!-- ═══════ 05 · Pipeline ═══════ -->
-      <section data-marker="05 / 12">
+      <section data-marker="06 / 13">
         <h2 class="ti">KI baut und repariert – <span class="ac">der Mensch gibt frei</span></h2>
         <div class="body">
           <svg viewBox="0 0 1136 250" width="1136" height="250" style="display:block" font-family="Outfit, sans-serif">
@@ -311,12 +346,13 @@
       </section>
 
       <!-- ═══════ 06 ═══════ -->
-      <section data-marker="06 / 12">
+      <section data-marker="07 / 13">
         <h2 class="ti" style="font-size:44px;">Schwungrad: <span class="ac">mehr Wissen, mehr Selbstständigkeit</span></h2>
         <div class="body">
           <div style="display:grid; grid-template-columns:1fr 360px; column-gap:40px; flex:1; min-height:0; align-items:end;">
             <div>
               <p class="sup" style="margin-bottom:10px; letter-spacing:0.08em; text-transform:uppercase; font-size:15px;">Reifegrad: wie selbstständig arbeitet die KI-Pipeline? →</p>
+              <p class="t" style="font-size:21px; color:#C9D1D9; margin-bottom:12px;">Wie in Boyds Schleife (beobachten, orientieren, entscheiden, handeln): Wer sie schneller durchläuft, setzt das Tempo.</p>
               <div class="ladder">
                 <div class="step" style="height:170px;"><div class="n">1</div><div class="nm">IDE-Assist</div><div class="ai">KI schlägt vor.</div><div class="hu">Mensch schreibt und entscheidet alles.</div></div>
                 <div class="step" style="height:210px;"><div class="n">2</div><div class="nm">Human-in-the-Loop</div><div class="ai">KI erzeugt.</div><div class="hu">Mensch gibt jeden Schritt frei.</div></div>
@@ -343,12 +379,12 @@
         </div>
         <div class="src">Reifegradmodell und Schwungrad: eigene Darstellung, EPAM</div>
         <aside class="notes">
-          „Wie kommt man dahin? Über ein Schwungrad. Jedes Mal, wenn ein Mensch eine Änderung korrigiert, lernt die Pipeline das Muster. Sie weiß mehr über Ihre Organisation, Ihre Menschen und Ihren Code. Dadurch darf sie mehr selbst tun. Die Stufen kennen Sie von Autonomie-Stufen aus anderen Bereichen: Erst schlägt die KI im Editor etwas vor, das ist IDE-Assist. Dann erzeugt sie, und der Mensch gibt jeden Schritt frei: Human-in-the-Loop. Dann arbeitet sie selbst, der Mensch überwacht und greift ein: Human-on-the-Loop. Und am Ende steht die Dark Factory, in der kein Mensch mehr im Ablauf steht, sondern nur noch Regeln und Kronjuwelen festlegt. Die vierte Stufe ist das Ziel. Die meisten Kunden stehen heute zwischen Stufe 1 und 2. Der Mensch verschwindet nicht, er rückt vom Tun zum Festlegen." (2:00)
+          „Wie kommt man dahin? Über ein Schwungrad. Jedes Mal, wenn ein Mensch eine Änderung korrigiert, lernt die Pipeline das Muster. Sie weiß mehr über Ihre Organisation, Ihre Menschen und Ihren Code. Dadurch darf sie mehr selbst tun. Die Stufen kennen Sie von Autonomie-Stufen aus anderen Bereichen: Erst schlägt die KI im Editor etwas vor, das ist IDE-Assist. Dann erzeugt sie, und der Mensch gibt jeden Schritt frei: Human-in-the-Loop. Dann arbeitet sie selbst, der Mensch überwacht und greift ein: Human-on-the-Loop. Stufe 3 entspricht der Auftragstaktik: Man gibt das Ziel vor und lässt innerhalb davon selbstständig handeln. Und am Ende steht die Dark Factory, in der kein Mensch mehr im Ablauf steht, sondern nur noch Regeln und Kronjuwelen festlegt. Die vierte Stufe ist das Ziel. Die meisten Kunden stehen heute zwischen Stufe 1 und 2. Der Mensch verschwindet nicht, er rückt vom Tun zum Festlegen." (2:00)
         </aside>
       </section>
 
       <!-- ═══════ 07 ═══════ -->
-      <section data-marker="07 / 12">
+      <section data-marker="08 / 13">
         <h2 class="ti">Früher breit <span class="ac">oder</span> tief. Heute <span class="ac">beides</span></h2>
         <div class="body">
           <svg viewBox="0 0 1136 270" width="1136" height="270" style="display:block" font-family="Outfit, sans-serif">
@@ -382,7 +418,7 @@
       </section>
 
       <!-- ═══════ 08 · Lageplan ═══════ -->
-      <section data-marker="08 / 12">
+      <section data-marker="09 / 13">
         <h2 class="ti" style="font-size:48px;">Tausend Funde – <span class="ac">nur der Lageplan sagt, welcher zählt</span></h2>
         <div class="body">
           <div class="plan-grid">
@@ -454,12 +490,12 @@
           <p class="kern fragment" data-fragment-index="2" style="font-size:28px; margin-bottom:36px;">Ein Brandmelder in der Abstellkammer ist nicht dasselbe wie einer im Serverraum.</p>
         </div>
         <aside class="notes">
-          „Wenn KI Lücken im Akkord findet, haben Sie ein neues Problem: Sie ertrinken in Funden. Die Frage ist nicht mehr: Gibt es eine Lücke? Sondern: Welche ist gefährlich? Schauen Sie auf den Plan. Zweimal dieselbe Schwachstelle, zweimal derselbe Alarm. Links im Werbebanner: ärgerlich, aber weit weg von allem Wertvollen. Rechts in der Betrugserkennung: zwei Schritte bis zu den Zahlungsdaten. Sie würden im Gebäude auch nicht jeden Brandmelder gleich behandeln. Dafür brauchen Sie einen Lageplan Ihrer IT, der sich selbst aktuell hält: aus dem Code, aus der Infrastruktur, aus dem laufenden Betrieb. Bei EPAM bauen wir das mit dem Estate Scanner. Jeder neue Fund landet sofort auf dem Plan: Was hängt dran, wie groß ist der Schaden, was kommt zuerst?" (2:00)
+          „Wenn KI Lücken im Akkord findet, haben Sie ein neues Problem: Sie ertrinken in Funden. Die Frage ist nicht mehr: Gibt es eine Lücke? Sondern: Welche ist gefährlich? Schauen Sie auf den Plan. Zweimal dieselbe Schwachstelle, zweimal derselbe Alarm. Links im Werbebanner: ärgerlich, aber weit weg von allem Wertvollen. Rechts in der Betrugserkennung: zwei Schritte bis zu den Zahlungsdaten. Sie würden im Gebäude auch nicht jeden Brandmelder gleich behandeln. Dafür brauchen Sie einen Lageplan Ihrer IT, der sich selbst aktuell hält: aus dem Code, aus der Infrastruktur, aus dem laufenden Betrieb. Bei EPAM bauen wir das mit dem Estate Scanner. Jeder neue Fund landet sofort auf dem Plan: Was hängt dran, wie groß ist der Schaden, was kommt zuerst? In Boyds Schleife ist das das Orientieren, der Schritt, der alle anderen erst sinnvoll macht." (2:00)
         </aside>
       </section>
 
       <!-- ═══════ 09 ═══════ -->
-      <section data-marker="09 / 12">
+      <section data-marker="10 / 13">
         <h2 class="ti">Die ersten Einwände – <span class="ac">und was dagegen spricht</span></h2>
         <div class="body">
           <div class="obj">
@@ -483,7 +519,7 @@
       </section>
 
       <!-- ═══════ 10 ═══════ -->
-      <section data-marker="10 / 12">
+      <section data-marker="11 / 13">
         <h2 class="ti">Mehr Einwände – <span class="ac">Eigencode und Governance</span></h2>
         <div class="body">
           <div class="obj">
@@ -507,7 +543,7 @@
       </section>
 
       <!-- ═══════ 11 · Anbieter ═══════ -->
-      <section data-marker="11 / 12">
+      <section data-marker="12 / 13">
         <h2 class="ti">Der letzte Einwand: <span class="ac">„Dann hängen wir am Anbieter."</span></h2>
         <div class="body">
           <div class="cards3">
@@ -524,7 +560,7 @@
               <div class="cb">BSI: Es geht um nationale und europäische Sicherheit und Souveränität.</div>
             </div>
           </div>
-          <p class="t" style="color:var(--ac); font-size:28px; font-weight:600; margin-top:28px; margin-bottom:44px;">Wer seine Pipeline an einen fremden Anbieter hängt, hängt auch seine Verteidigung daran.</p>
+          <p class="t" style="color:var(--ac); font-size:28px; font-weight:600; margin-top:28px; margin-bottom:44px;">Verweigert der Anbieter mitten im Einsatz die Mitarbeit, sitzt ein Fremder in Ihrer Schleife. Ihre Handlungsfähigkeit ist weg.</p>
         </div>
         <div class="src">Quelle: Cisco Talos (2026) · Axios (Oktober 2026) · BSI (April 2026)</div>
         <aside class="notes">
@@ -533,7 +569,7 @@
       </section>
 
       <!-- ═══════ 12 ═══════ -->
-      <section data-marker="12 / 12">
+      <section data-marker="13 / 13">
         <h2 class="ti">Offene Modelle <span class="ac">werden die Wahl</span></h2>
         <div class="body">
           <div class="vs">
@@ -566,7 +602,7 @@
           Click 1: „KI wird Massenware." Pause.<br>
           Click 2: „Für Angreifer ist sie es schon." Pause.<br>
           Click 3: „Nur mit KI patchen Sie schnell genug." Lange Pause.<br>
-          Click 4: „Bleibt eine Frage: Mit welchen Modellen, und wie souverän? Und dafür übergebe ich an Victor." (0:40)
+          Click 4: „Die Mauer hielt tausend Jahre. Dann kam die Kanone. Die Kanone heißt KI. Bleibt eine Frage: Mit welchen Modellen, und wie souverän? Und dafür übergebe ich an Victor." (0:40)
         </aside>
       </section>
 
@@ -585,7 +621,8 @@
             <li><b>BSI-Präsidentin Plattner zu Zeitfenster und Souveränität:</b> BSI-Stellungnahmen April 2026 (u. a. CIO.de, t3n)</li>
             <li><b>48 % Datenpannen über Dritte:</b> Verizon Data Breach Investigations Report 2026</li>
             <li><b>Hugging Face, Juli 2026:</b> Cisco Talos „The safety penalty" · Axios „When AI models refuse to fight hackers", 21.10.2026</li>
-                      <li><b>Reifegradmodell, Schwungrad:</b> eigene Darstellung, EPAM</li>
+                      <li><b>Konstantinopel 1453:</b> Theodosianische Mauern (um 413 n. Chr.), Belagerung und Fall 1453, historischer Überblick · OODA-Schleife: John Boyd</li>
+            <li><b>Reifegradmodell, Schwungrad:</b> eigene Darstellung, EPAM</li>
           </ul>
         </div>
         <aside class="notes">Anhang: zeigen, wenn jemand fragt „Woher stammt die Zahl?", oder als PDF nachreichen.</aside>
@@ -636,7 +673,7 @@
       marker.className = 'marker'; marker.textContent = m; s.appendChild(marker);
       var f = document.createElement('div');
       f.className = 'deck-footer';
-      f.innerHTML = '<span>EPAM · Öffentlich</span><span class="mid">Angriff ist die beste Verteidigung</span><span>' + m + '</span>';
+      f.innerHTML = '<span>EPAM · Öffentlich</span><span class="mid">Die Mauer hielt. Dann kam die Kanone.</span><span>' + m + '</span>';
       s.appendChild(f);
     });
 
