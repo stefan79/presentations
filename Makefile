@@ -12,7 +12,7 @@ else
   THEME_LINK := <link rel="stylesheet" href="../../node_modules/reveal.js/dist/theme/$(THEME).css">
 endif
 
-.PHONY: new serve serve-nc kill-serve build build-all pdf pdf-chrome shot list clean help
+.PHONY: new serve serve-nc kill-serve build build-all pdf pdf-chrome shot demo-shots list clean help
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
@@ -109,6 +109,12 @@ ifndef NAME
 	$(error NAME is required. Usage: make pdf-chrome NAME=my-talk)
 endif
 	@node scripts/pdf.mjs $(NAME)
+
+demo-shots: ## Screenshot all live-demo states: make demo-shots NAME=deck [IDS="orders"] (then pdf-chrome)
+ifndef NAME
+	$(error NAME is required. Usage: make demo-shots NAME=my-talk [IDS="id1 id2"])
+endif
+	@node scripts/demo-shots.mjs $(NAME) $(IDS)
 
 clean: ## Remove build output
 	rm -rf build/

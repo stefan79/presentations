@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Context-aware security from code to runtime</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../templates/themes/zalando.css">
+  <style>
+    .reveal .slides section { padding: 0 84px; box-sizing: border-box; }
+    /* text/visual slides: vertically centred; demo slides keep their top-aligned frame */
+    .reveal .slides > section:not([data-demo]) { min-height: 720px; display: flex !important; flex-direction: column; justify-content: center; }
+    .reveal .slides > section.present:not([data-demo]) { display: flex !important; }
+    .reveal .two { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; }
+    .reveal .num { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--z-accent); color: #fff; font-weight: 600; font-size: 0.55em; align-items: center; justify-content: center; margin-right: 12px; vertical-align: middle; }
+    .reveal li.step { display: flex; align-items: flex-start; gap: 16px; padding-left: 0; margin-bottom: 0.7em; }
+    .reveal li.step::before { display: none; }
+    .reveal li.step .num { flex: 0 0 34px; margin: 2px 0 0 0; }
+    /* demo slides share the typography of the text slides, but pack tighter so the frame stays large */
+    .reveal .slides section[data-demo] { padding-top: 0; }
+    .reveal .slides section[data-demo] .kicker { margin: 0 0 0.35em; }
+    .reveal .slides section[data-demo] h2 { font-size: 1.15em; margin: 0 0 0.25em; }
+    .reveal .icon { width: 44px; height: 44px; margin-bottom: 16px; }
+    .reveal .icon * { fill: none; stroke: var(--z-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .reveal img.logo { position: absolute; left: 84px; top: 56px; height: 40px; width: auto; border: 0; box-shadow: none; margin: 0; }
+    /* image slots: drop a file into assets/img/ and it replaces the placeholder (see IMAGES.md) */
+    .reveal .slot { position: relative; margin: 0; background: var(--z-surface); border: 1.5px dashed #d4cfc8; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .reveal .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; margin: 0; max-width: none; max-height: none; box-shadow: none; background: var(--z-surface); }
+    .reveal .slot figcaption { font-size: 0.38em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--z-mute); text-align: center; padding: 0 16px; line-height: 1.5; }
+    .reveal .slot.has-img { border: 0; }
+    .reveal .hero { position: absolute; right: 70px; top: 60px; width: 432px; height: 540px; }
+    .reveal .tile { width: 100%; height: 170px; margin-bottom: 18px; border-radius: 10px; }
+
+
+    /* architecture slides */
+    .reveal .pipe { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr; align-items: stretch; margin-top: 6px; }
+    .reveal .pstep { background: var(--z-surface); border: 1px solid var(--z-line); border-radius: 12px; padding: 16px 16px 14px; }
+    .reveal .pstep b { display: block; color: var(--z-ink); font-size: 0.62em; margin-bottom: 6px; }
+    .reveal .pstep span { display: block; font-size: 0.5em; line-height: 1.4; color: var(--z-ink2); }
+    .reveal .pstep .n { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--z-accent); color: #fff; font-size: 0.62em; font-weight: 600; align-items: center; justify-content: center; margin-bottom: 8px; }
+    .reveal .parrow { display: flex; align-items: center; justify-content: center; color: var(--z-accent); font-size: 0.9em; }
+    .reveal .surfaces { margin-top: 22px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .reveal .surfaces .lbl { font-size: 0.45em; letter-spacing: .1em; text-transform: uppercase; color: var(--z-mute); font-weight: 600; margin-right: 6px; }
+    .reveal .pill { border: 1px solid var(--z-line); background: #fff; border-radius: 999px; padding: 6px 16px; font-size: 0.5em; color: var(--z-ink2); }
+    .reveal .pill.acc { border-color: var(--z-accent); color: var(--z-ink); }
+    .reveal .layerbox { background: var(--z-surface); border: 1px solid var(--z-line); border-radius: 12px; padding: 14px 18px; }
+    .reveal .layerbox h3 { font-size: 0.6em; margin-bottom: 8px; }
+    .reveal .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .reveal .chip2 { font-size: 0.44em; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--z-line); background: #fff; color: var(--z-mute); }
+    .reveal .chip2.plan { border: 1px dashed var(--z-accent); color: var(--z-ink); background: #fff; }
+    .reveal .chip2.on { border-color: var(--z-accent); color: var(--z-ink); background: var(--z-accent-soft); }
+    .reveal .legend { display: flex; gap: 22px; margin-top: 14px; font-size: 0.45em; color: var(--z-mute); align-items: center; }
+    .reveal .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .reveal svg.shop { width: 100%; height: auto; display: block; }
+    .reveal svg.shop text { font-family: var(--r-main-font); }
+    .reveal svg.shop .nm { font-size: 15px; font-weight: 600; fill: #111; }
+    .reveal svg.shop .lg { font-size: 12.5px; fill: #8B8782; }
+    .reveal svg.shop .sm { font-size: 12.5px; fill: #4B4846; }
+    .reveal svg.shop .box { fill: #F6F5F3; stroke: #E7E4DF; stroke-width: 1.5; }
+    .reveal svg.shop .jewel { fill: #FFF0E5; stroke: #FF6900; stroke-width: 2; }
+    .reveal svg.shop .async { fill: #fff; stroke: #8B8782; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .reveal svg.shop path.e { fill: none; stroke: #A9A5A0; stroke-width: 1.6; }
+    .reveal svg.shop path.t { fill: none; stroke: #A9A5A0; stroke-width: 1.6; }
+
+    /* layers */
+    .reveal .layers { display: flex; flex-direction: column; gap: 10px; position: relative; }
+    .reveal .layer { background: var(--z-surface); border: 1px solid var(--z-line); border-radius: 12px; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.6em; }
+    .reveal .layer b { color: var(--z-ink); }
+    .reveal .layer span { color: var(--z-mute); font-size: 0.85em; }
+    .reveal .layer.next { border-style: dashed; background: transparent; }
+    .reveal .dia { font-style: normal; color: var(--z-accent); margin-left: 10px; font-size: 1.05em; }
+    .reveal .jewel { position: absolute; right: -14px; top: -16px; background: var(--z-accent); color: #fff; font-size: 0.4em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; }
+
+    /* integration */
+    .reveal .int { display: grid; grid-template-columns: 1fr 40px 1.1fr 40px 1fr; align-items: center; margin-top: 8px; }
+    .reveal .stack { display: flex; flex-direction: column; gap: 12px; }
+    .reveal .chip { border: 1.5px dashed var(--z-mute); border-radius: 12px; padding: 12px 18px; font-size: 0.58em; color: var(--z-ink2); background: #fff; }
+    .reveal .chip b { display: block; }
+    .reveal .chip.solid { border: 1px solid var(--z-line); background: var(--z-surface); }
+    .reveal .arrow { text-align: center; color: var(--z-accent); font-size: 1.1em; }
+    .reveal .core { background: var(--z-ink); border-radius: 16px; padding: 24px 26px; color: #fff; }
+    .reveal .core h3 { color: #fff; }
+    .reveal .core p { color: #d9d6d2; font-size: 0.56em; margin-bottom: 0; }
+    .reveal .core svg { width: 100%; height: 70px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- 0 · cover -->
+      <section>
+        <figure class="slot hero"><img src="assets/img/cover-hero.jpg" alt="" onerror="this.remove()"><figcaption>Image slot<br>cover-hero.jpg · 4:5</figcaption></figure>
+        <img class="logo" src="assets/img/zalando-logo.png" alt="Zalando">
+        <p class="kicker" style="margin-top:96px">2 December 2026</p>
+        <h1 style="font-size:1.9em; max-width:660px">Context-aware security<br>from code to runtime</h1>
+        <p class="lead" style="max-width:620px">One graph of code, pipeline and infrastructure, and what it changes for prioritising findings, triaging incidents and setting posture.</p>
+        <p class="small" style="margin-top:42px">Stefan Siprell · EPAM</p>
+        <aside class="notes">~18 min. Three scenarios, then how it plugs into Wiz / Dash0 / SIEM, then the ask. Never oversell: SAST only, static environment, staged items are labelled.</aside>
+      </section>
+
+      <!-- 1 · problem -->
+      <section>
+        <p class="kicker">The problem</p>
+        <h2>The same finding looks the same everywhere</h2>
+        <div class="grid c3">
+          <div class="card">
+            <svg class="icon" viewBox="0 0 44 44"><path d="M16 14 L8 22 L16 30"/><path d="M28 14 L36 22 L28 30"/><path d="M24 10 L20 34"/></svg>
+            <h3>Code scanner</h3><p>A severity per flaw, in isolation.</p>
+          </div>
+          <div class="card">
+            <svg class="icon" viewBox="0 0 44 44"><rect x="6" y="15" width="10" height="14" rx="3"/><rect x="28" y="15" width="10" height="14" rx="3"/><path d="M16 22 H28"/><path d="M24 18 L28 22 L24 26"/></svg>
+            <h3>CI/CD</h3><p>Pass or fail per pipeline, one threshold for everyone.</p>
+          </div>
+          <div class="card">
+            <svg class="icon" viewBox="0 0 44 44"><path d="M14 31 H31 A7 7 0 0 0 31 17 A10 10 0 0 0 12 20 A6 6 0 0 0 14 31 Z"/></svg>
+            <h3>Cloud and runtime</h3><p>Alerts per resource, without the code behind them.</p>
+          </div>
+        </div>
+        <div class="callout"><p>Nobody joins them. An ERROR in an ad service and an ERROR next to card data get the same treatment, and every triage starts with people stitching context together by hand.</p></div>
+      </section>
+
+      <!-- 2 · one graph -->
+      <section>
+        <p class="kicker">The idea</p>
+        <h2>One graph, built from what already exists</h2>
+        <div class="two">
+          <div>
+            <ul>
+              <li><b>Code:</b> modules, functions and calls</li>
+              <li><b>Contracts:</b> HTTP, gRPC, Kafka topics, SQL tables</li>
+              <li><b>CI/CD:</b> builds, deployments, revisions and scan results (SAST findings attach to the code)</li>
+              <li><b>Kubernetes:</b> workloads, pods, nodes</li>
+              <li><b>AWS underneath:</b> instances and network <span class="confirm">[CONFIRM: loaded by Wednesday?]</span></li>
+            </ul>
+            <p class="small" style="margin-top:22px">Demo estate: the OpenTelemetry Astronomy Shop on AWS. No Zalando code or data. Crown jewels can sit in any layer: code, data, workloads, infrastructure. In this demo we labelled two workloads: payment (card data) and the order database. At Zalando, Zalando decides.</p>
+          </div>
+          <div class="layers">
+            <div class="layer"><b>Code</b><span>modules · functions · calls<i class="dia">◇</i></span></div>
+            <div class="layer"><b>Contracts</b><span>HTTP · gRPC · Kafka · SQL<i class="dia">◇</i></span></div>
+            <div class="layer"><b>CI/CD</b><span>builds · deployments · revisions · scan results</span></div>
+            <div class="layer"><b>Kubernetes</b><span>workloads · pods · nodes<i class="dia">◆</i></span></div>
+            <div class="layer next"><b>AWS underneath</b><span>instances · network<i class="dia">◇</i></span></div>
+            <div class="legend" style="margin-top:6px"><span><i class="dia" style="margin:0 6px 0 0">◆</i>labelled in this demo</span><span><i class="dia" style="margin:0 6px 0 0">◇</i>a crown jewel can sit here too</span></div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 2a · architecture: how the scanner works -->
+      <section>
+        <p class="kicker">How it works</p>
+        <h2>From source to a graph you can query</h2>
+        <div class="pipe">
+          <div class="pstep"><span class="n">1</span><b>Scanners</b><span>One plugin per language, format or system. They run outside the server: deterministic, no network by default.</span></div>
+          <div class="parrow">→</div>
+          <div class="pstep"><span class="n">2</span><b>Assertion sets</b><span>Nodes, edges and properties, with the source revision.</span></div>
+          <div class="parrow">→</div>
+          <div class="pstep"><span class="n">3</span><b>Ingest API</b><span>The only way in, with a write token.</span></div>
+          <div class="parrow">→</div>
+          <div class="pstep"><span class="n">4</span><b>The graph</b><span>Graph store plus search. Persistent identity, with observations per revision.</span></div>
+          <div class="parrow">→</div>
+          <div class="pstep"><span class="n">5</span><b>Stitchers</b><span>Join what the plugins found: code to cluster, HTTP, messaging, data.</span></div>
+        </div>
+        <div class="surfaces"><span class="lbl">Read-only surfaces</span><span class="pill">Views and diagrams</span><span class="pill">GraphQL</span><span class="pill">REST</span><span class="pill">MCP tools</span></div>
+        <div class="surfaces"><span class="lbl">Clients</span><span class="pill">Chat: a separate service, a client of MCP</span></div>
+        <div class="surfaces"><span class="lbl">Added or extended for this demo</span><span class="pill acc">Derive step: tier, priority, blame</span><span class="pill acc">Demo views</span><span class="pill acc">Finding detail</span><span class="pill acc">Presentation mode</span><span class="pill acc">Side chat</span></div>
+        <aside class="notes">Scanners run next to the source, not in the server; the server and the embedder make no outbound calls, and the scanners use no network by default (the aws plugin has an opt-in live mode). The chat is a separate service that calls the read-only MCP; the server itself has no model. Everything enters through the ingest API as assertion sets. Stitchers create the cross-plugin links (a Go HTTP call to a Rust route, a topic to its consumers, a table in code to the table in the DDL, code to the workload it is deployed as). All consumers are read-only: the UI, GraphQL, MCP and the chat. The derive step computes tier, priority and blame from the graph and loads them back as properties.</aside>
+      </section>
+
+      <!-- 2a · architecture: plugins -->
+      <section>
+        <p class="kicker">What it can read</p>
+        <h2>Plugins by layer</h2>
+        <div class="grid c3">
+          <div class="layerbox"><h3>Code</h3><div class="chips"><span class="chip2 on">node</span><span class="chip2 on">java</span><span class="chip2 on">kotlin</span><span class="chip2 on">dotnet</span><span class="chip2 on">go</span><span class="chip2 on">rust</span><span class="chip2">python</span><span class="chip2">ruby</span><span class="chip2">php</span><span class="chip2">cpp</span><span class="chip2">elixir</span></div></div>
+          <div class="layerbox"><h3>Contracts and data</h3><div class="chips"><span class="chip2 on">proto-grpc</span><span class="chip2 on">sql-ddl</span><span class="chip2">envoy-config</span><span class="chip2">openapi</span></div></div>
+          <div class="layerbox"><h3>Findings</h3><div class="chips"><span class="chip2 on">sarif (Semgrep)</span></div></div>
+          <div class="layerbox"><h3>Runtime and infrastructure</h3><div class="chips"><span class="chip2 on">kubernetes (incl. nodes)</span><span class="chip2 plan">aws (live scan)</span></div></div>
+          <div class="layerbox"><h3>Delivery</h3><div class="chips"><span class="chip2 on">cicd</span><span class="chip2 on">git history</span></div></div>
+          <div class="layerbox"><h3>Stitchers</h3><div class="chips"><span class="chip2 on">code-to-cluster</span><span class="chip2 on">http-contract</span><span class="chip2 on">grpc-contract</span><span class="chip2 on">messaging</span><span class="chip2 on">messaging-polyglot</span><span class="chip2 on">data-model</span><span class="chip2 on">findings-on-code</span><span class="chip2 on">data-to-cluster</span><span class="chip2 plan">k8s-node-on-aws</span><span class="chip2">data-model-polyglot</span></div></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--z-accent)"></i>used in this demo</span><span><i style="background:#fff;border:1px dashed var(--z-accent)"></i>planned (needs AWS data)</span><span><i style="background:#fff;border:1px solid var(--z-line)"></i>available, not used here</span></div>
+        <aside class="notes">Eighteen scanner plugins and eleven stitchers exist. In the demo the code is scanned for six languages; the other five language plugins are installed because the stitchers that link across languages need them. [CONFIRM before the talk: aws and k8s-node-on-aws are marked planned until the AWS data is loaded; python, ruby, php, cpp and elixir are loaded from older runs but not part of the story.]</aside>
+      </section>
+
+      <!-- 2a · architecture: the shop -->
+      <section>
+        <p class="kicker">The demo estate</p>
+        <h2>The OpenTelemetry Astronomy Shop</h2>
+        <svg class="shop" viewBox="0 0 1112 420" aria-hidden="true">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A9A5A0"/></marker></defs>
+          <!-- edges -->
+          <path class="e" d="M170 186 H235" marker-end="url(#ah)"/>
+          <path class="e" d="M90 212 V290" marker-end="url(#ah)"/>
+          <path class="t" d="M395 186 H435 M435 46 V360"/>
+          <path class="e" d="M435 46 H470" marker-end="url(#ah)"/>
+          <path class="e" d="M435 121 H470" marker-end="url(#ah)"/>
+          <path class="e" d="M435 196 H470" marker-end="url(#ah)"/>
+          <path class="e" d="M435 271 H470" marker-end="url(#ah)"/>
+          <path class="e" d="M435 360 H470" marker-end="url(#ah)"/>
+          <path class="e" d="M315 212 V408 H785 V212" marker-end="url(#ah)"/>
+          <path class="t" d="M850 186 H885 M885 126 V246"/>
+          <path class="e" d="M885 126 H920" marker-end="url(#ah)"/>
+          <path class="e" d="M885 246 H920" marker-end="url(#ah)"/>
+          <path class="e" d="M1010 100 V62" marker-end="url(#ah)" stroke-dasharray="5 4"/><text class="lg" x="1020" y="86">writes</text>
+          <!-- nodes -->
+          <rect class="box" x="10" y="160" width="160" height="52" rx="10"/><text class="nm" x="24" y="183">frontend</text><text class="lg" x="24" y="202">node</text>
+          <rect class="box" x="10" y="290" width="160" height="52" rx="10"/><text class="nm" x="24" y="313">ad</text><text class="lg" x="24" y="332">java</text>
+          <rect class="box" x="235" y="160" width="160" height="52" rx="10"/><text class="nm" x="249" y="183">checkout</text><text class="lg" x="249" y="202">go</text>
+          <rect class="jewel" x="470" y="20" width="190" height="52" rx="10"/><text class="nm" x="500" y="43">payment</text><text class="lg" x="500" y="62">node · card data</text><path d="M484 46 l8 -8 l8 8 l-8 8 z" fill="#FF6900"/><circle cx="624" cy="34" r="7" fill="#C62828"/><circle cx="642" cy="34" r="7" fill="#C62828"/>
+          <rect class="box" x="470" y="95" width="190" height="52" rx="10"/><text class="nm" x="484" y="118">shipping</text><text class="lg" x="484" y="137">rust</text>
+          <rect class="box" x="470" y="170" width="190" height="52" rx="10"/><text class="nm" x="484" y="193">cart</text><text class="lg" x="484" y="212">dotnet · valkey cache</text>
+          <rect class="box" x="470" y="245" width="190" height="52" rx="10"/><text class="nm" x="484" y="268">product-catalog</text><text class="lg" x="484" y="287">go</text><circle cx="642" cy="259" r="7" fill="#E39A00"/>
+          <rect class="box" x="470" y="320" width="190" height="80" rx="10"/><text class="sm" x="484" y="355">currency (cpp)</text><text class="sm" x="484" y="375">email (ruby)</text>
+          <rect class="async" x="720" y="160" width="130" height="52" rx="26"/><text class="nm" x="740" y="180">Kafka</text><text class="lg" x="740" y="198">topic orders</text>
+          <rect class="jewel" x="920" y="10" width="180" height="52" rx="10"/><text class="nm" x="950" y="33">astronomy-db</text><text class="lg" x="950" y="52">postgres · orders</text><path d="M934 36 l8 -8 l8 8 l-8 8 z" fill="#FF6900"/>
+          <rect class="box" x="920" y="100" width="180" height="52" rx="10"/><text class="nm" x="934" y="123">accounting</text><text class="lg" x="934" y="142">dotnet</text>
+          <rect class="box" x="920" y="220" width="180" height="52" rx="10"/><text class="nm" x="934" y="243">fraud-detection</text><text class="lg" x="934" y="262">kotlin</text>
+        </svg>
+        <div class="legend"><span><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;margin-right:6px"><path d="M7 1 l6 6 l-6 6 l-6 -6 z" fill="#FF6900"/></svg>crown jewel</span><span><i style="background:#C62828"></i>finding, ERROR</span><span><i style="background:#E39A00"></i>finding, WARNING</span><span>Dashed: derived from code, not declared. Main paths only; language in grey.</span></div>
+        <p class="small" style="margin-top:4px">Not drawn: load-generator (test traffic; 3 warnings); frontend also calls cart, currency, product-catalog, recommendation and shipping; shipping calls quote (php); product-catalog reads astronomy-db; cart uses valkey-cart; flagd-ui (elixir).</p>
+        <aside class="notes">The estate is the public OpenTelemetry demo shop: services in many languages. We labelled two crown jewels: payment (card data) and the order database. The findings sit in payment (two lines) and product-catalog. The picture is simplified to the main call paths; the real graph holds the full set. The accounting to database edge comes from the code (accounting writes the order tables), not from a declared dependency. Findings: payment is one policy rule on two lines (73 and 74); product-catalog has one real TLS warning; load-generator (not drawn) three weak-UUID warnings.</aside>
+      </section>
+
+      <!-- 2b · out of the box: deployment map (live) -->
+      <section data-demo="{base}/?p=astronomy-shop&v=diagram:deployment" data-demo-id="s0-deployment">
+        <p class="kicker">Out of the box</p>
+        <h2>The deployment map</h2>
+        <div class="demo-steps"><span>Loaded from the code, the cluster and the pipeline. No configuration.</span>
+          <span class="fragment" data-fragment-index="1" data-demo-url="{base}/?p=astronomy-shop&v=diagram:deployment&open=payment">→ Findings sit on the functions</span>
+          <span class="fragment" data-fragment-index="2" data-demo-url="{base}/?p=astronomy-shop&v=diagram:deployment&open=accounting">→ Queries and calls sit on the modules</span></div>
+        <aside class="notes">This is the scanner's standard deployment map, before any of our demo views. Code modules sit under the workloads they are deployed as; findings show as badges; Kubernetes workloads and nodes come from the cluster scan; revisions come from the pipeline. Nothing here was drawn by hand. Second step: payment opened; each finding shows as a chip on the function it sits on (click opens the finding detail). Do not explain the module/container placement unless asked. If asked: a module inside a container means the image was built from that source by our pipeline; beside it means an upstream image. [CONFIRM: ECS only if an ECS service exists in the account; otherwise say Kubernetes today, other runtimes follow the same pattern.]</aside>
+      </section>
+
+      <!-- 3 · what you will see -->
+      <section>
+        <p class="kicker">What you will see</p>
+        <h2>Three questions, answered from the same graph</h2>
+        <div class="grid c3">
+          <div class="card"><figure class="slot tile"><img src="assets/img/scenario-1.jpg" alt="" onerror="this.remove()"><figcaption>Image slot · scenario-1.jpg · 16:9</figcaption></figure><h3>Is this finding relevant?</h3><p>Real scanner findings, ordered by where they sit, not only by severity.</p></div>
+          <div class="card"><figure class="slot tile"><img src="assets/img/scenario-2.jpg" alt="" onerror="this.remove()"><figcaption>Image slot · scenario-2.jpg · 16:9</figcaption></figure><h3>A pod is suspected compromised</h3><p>What it could reach, what changed, and a runbook as proposals.</p></div>
+          <div class="card"><figure class="slot tile"><img src="assets/img/scenario-3.jpg" alt="" onerror="this.remove()"><figcaption>Image slot · scenario-3.jpg · 16:9</figcaption></figure><h3>How much scrutiny per module?</h3><p>A suggested posture, derived from distance to critical data.</p></div>
+        </div>
+        <div class="callout"><p>Static environment, nothing changes live. SAST findings only: Semgrep's standard rules on the upstream OpenTelemetry shop, plus one organisation-style policy rule (no card data in telemetry). Nothing is planted in the findings. Docker and generated-code findings are left out. Everything staged or not integrated is labelled on screen.</p></div>
+      </section>
+
+      <!-- 4 · scenario 1 (live) -->
+      <section data-demo="{base}/?p=astronomy-shop&v={findings_view}&pp={severity_params}" data-demo-id="s1-findings">
+        <p class="kicker">Scenario 1</p>
+        <h2>Is this finding relevant?</h2>
+        <div class="demo-steps"><span>Flat by severity</span>
+          <span class="fragment" data-fragment-index="1" data-demo-url="{base}/?p=astronomy-shop&v={findings_view}&pp={priority_params}">→ By priority</span>
+          <span class="fragment" data-fragment-index="2" data-demo-url="{base}/?p=astronomy-shop&v=finding&sel={cast_sel}">→ The finding</span>
+          <span class="fragment" data-fragment-index="3" data-demo-url="{base}/?p=astronomy-shop&v=diagram:blast&sel={cast_sel}">→ What it reaches</span>
+          <span class="fragment" data-fragment-index="4" data-demo-url="{base}/?p=astronomy-shop&v=chat&qid=why-relevant&sel={cast_sel}">→ Why is it relevant?</span></div>
+        <aside class="notes">SAY FIRST (honesty): the findings come from Semgrep's registry rule sets (the standard sets incl. Semgrep's default set; Dockerfiles, generated code and a disabled Grafana config are excluded) plus ONE organisation-style policy rule on the telemetry attributes. The checkout finding exists because we STAGED a small code change in checkout (a legacy-partner currency shortcut; the commit message says so); the rule that flags it is a real registry rule (Trail of Bits, integer narrowing cast, WARNING). The repo's CI scan script still lists the earlier rule sets; the demo scan used the extended set. Flat list: a medium-looking warning among six others. By priority: the graph puts it first inside its tier because it sits in PlaceOrder, the function that charges the card and publishes the order. The finding page: the rule, the code line, why it ranks, and the path. The blast view (code path, not takeover): PlaceOrder calls payment (a crown jewel, one call), product-catalog, shipping and cart, and publishes to the orders topic, which accounting and fraud-detection consume; accounting writes the order tables in astronomy-db, the other crown jewel. The currency and email services are declared dependencies of checkout but the graph holds no workload-to-workload call for them, so they are not drawn: say so if asked. The graph shows reachability only, not data flow and not amounts. CODE READING (not from the graph): a numeric currency code that the shop does not support yields a total of zero, and the demo payment service accepts a zero charge (it only logs, no money moves). Do NOT claim real money is lost, an under-charge on a real payment, or that the scanner finds the logic: it finds the cast. The chat is a live model call over the graph; if it fails, a recorded run of the same question (labelled) is the fallback.</aside>
+      </section>
+
+      <!-- 5 · scenario 2 (live) -->
+      <section data-demo="{base}/?p=astronomy-shop&v={incidents_view}" data-demo-id="s2-incident">
+        <p class="kicker">Scenario 2</p>
+        <h2>A pod is marked suspected compromised</h2>
+        <div class="demo-steps"><span>The mark</span>
+          <span class="fragment" data-fragment-index="1" data-demo-url="{base}/?p=astronomy-shop&v=diagram:blast">→ What it could reach</span>
+          <span class="fragment" data-fragment-index="2" data-demo-url="{base}/?p=astronomy-shop&v={revisions_view}&pp={revisions_params}">→ What changed (staged)</span>
+          <span class="fragment" data-fragment-index="3" data-demo-url="{base}/?p=astronomy-shop&v=chat&qid=triage">→ The runbook</span></div>
+        <aside class="notes">The incident is declared, not detected: a label on the checkout pod, set before the talk. A Wiz, Dash0 or SIEM alert would set it. Blast radius = possible reach, closest and heaviest first, not what was reached. The change is a STAGED commit in checkout (forward order events to a partner webhook: a new function called from PlaceOrder and a new outbound POST /orders target; labelled staged, not a real incident; the graph cannot show permission or secret changes; an audit log would). Runbook = proposals a human approves: window, isolate, preserve evidence, credentials, replace, Kafka and downstream data, verify. No secrets listed (the graph holds none by design). Identity is outlook.</aside>
+      </section>
+
+      <!-- 6 · scenario 3 (live) -->
+      <section data-demo="{base}/?p=astronomy-shop&v={criticality_view}" data-demo-id="s3-criticality">
+        <p class="kicker">Scenario 3</p>
+        <h2>Which modules need how much scrutiny?</h2>
+        <div class="demo-steps"><span>Modules by tier</span>
+          <span class="fragment" data-fragment-index="1" data-demo-url="{base}/?p=astronomy-shop&v=chat&qid=scan-config">→ Generate accounting's scan config</span></div>
+        <aside class="notes">Chat step: the question is pre-filled (generate the scan configuration for accounting that matches its suggested security level); click Send. The agent fills a YAML template from the graph (tier 0, 3 points to astronomy-db) and the policy table; proposal only, nothing is applied. Tier = weighted distance to crown jewels (call 1, remote call 5 ...), not hops; cut-offs 5/15/30 are policy. Unknown means higher tier, never lower. The thresholds are a suggestion from a policy table the security team owns; nothing changes in any pipeline today.</aside>
+      </section>
+
+      <!-- 7 · policy -->
+      <section>
+        <p class="kicker">Posture</p>
+        <h2>Suggested scan and gate per tier</h2>
+        <table>
+          <tr><th>Tier</th><th>Where it sits</th><th>Suggested scan and gate</th></tr>
+          <tr><td>0</td><td>Touches or is adjacent to critical data</td><td>Deep scan · block medium and above · human approval</td></tr>
+          <tr><td>1</td><td>A few steps away, or internet-facing</td><td>Standard SAST, dependency and IaC checks · block high and above</td></tr>
+          <tr><td>2</td><td>Further away</td><td>Warn · auto-fix or AI-assisted lane</td></tr>
+          <tr><td>3</td><td>No path to critical data</td><td>Advisory · automated fix</td></tr>
+        </table>
+        <div class="callout"><p><span class="tag concept">suggestion</span> Policy-as-code, owned and changed by the security team. Nothing changes in any pipeline today.</p></div>
+      </section>
+
+      <!-- 8 · chat -->
+      <section data-demo="{base}/?p=astronomy-shop&v=chat" data-demo-id="chat">
+        <p class="kicker">The agent</p>
+        <h2>The same graph, asked in words</h2>
+        <div class="demo-steps"><span>Chat</span>
+          <span class="fragment" data-fragment-index="1" data-demo-url="{base}/?p=astronomy-shop&v=chat&qid=prioritize">→ Which finding first?</span></div>
+        <aside class="notes">Read-only agent on the same MCP tools. It proposes; a human decides. Every answer cites graph elements. If the network fails, the recorded answers replay.</aside>
+      </section>
+
+      <!-- 9 · integration (concept) -->
+      <section>
+        <p class="kicker">Integration</p>
+        <h2>How it plugs into what you already run</h2>
+        <p style="margin-top:-8px"><span class="tag concept">concept</span> Not integrated, nothing simulated.</p>
+        <div class="int">
+          <div class="stack">
+            <div class="chip"><b>Wiz</b>cloud posture · CVEs</div>
+            <div class="chip"><b>Dash0</b>runtime signals</div>
+            <div class="chip"><b>SIEM</b>incidents</div>
+            <div class="chip"><b>Dependency scan</b>CVEs</div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="core">
+            <svg viewBox="0 0 300 70" aria-hidden="true"><g stroke="#6b6764" stroke-width="2"><line x1="30" y1="35" x2="110" y2="15"/><line x1="110" y1="15" x2="190" y2="40"/><line x1="190" y1="40" x2="270" y2="18"/><line x1="110" y1="15" x2="150" y2="58"/><line x1="150" y1="58" x2="190" y2="40"/></g><g fill="#fff"><circle cx="30" cy="35" r="7"/><circle cx="110" cy="15" r="7"/><circle cx="150" cy="58" r="7"/><circle cx="270" cy="18" r="7"/></g><g fill="#FF6900"><circle cx="190" cy="40" r="10"/></g></svg>
+            <h3>The graph</h3>
+            <p>A finding is a node on a module. An incident is a label on a workload. Any detector that can write those plugs in.</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="stack">
+            <div class="chip solid"><b>PR gate</b>scan depth by tier</div>
+            <div class="chip solid"><b>Triage agent</b>read-only</div>
+            <div class="chip solid"><b>IDE support</b>findings in context</div>
+            <div class="chip solid"><b>Portfolio view</b>for architecture</div>
+          </div>
+        </div>
+        <div class="callout"><p>The graph does not replace detection. It answers the question that comes after it: how close is this to what matters?</p></div>
+      </section>
+
+      <!-- 10 · outlook -->
+      <section>
+        <p class="kicker">Outlook</p>
+        <h2>Where it goes next</h2>
+        <div class="grid c4">
+          <div class="card"><h3>CVEs</h3><p>Same principle, not built: a dependency scan or Wiz supplies the CVEs; the graph adds reachability and distance.</p><p class="small">Reachability and proximity, not exploitability.</p></div>
+          <div class="card"><h3>Runtime evidence</h3><p>Dash0 traces show the used paths next to the possible paths the graph shows.</p></div>
+          <div class="card"><h3>Identity</h3><p>What happens if an identity is compromised: roles and assumed roles as one more layer.</p></div>
+          <div class="card"><h3>Change records</h3><p>Audit logs as a source, so "what changed" is real, not staged.</p></div>
+        </div>
+      </section>
+
+      <!-- 11 · honest status -->
+      <section>
+        <p class="kicker">Status</p>
+        <h2>What is real today</h2>
+        <div class="grid c3">
+          <div class="card">
+            <p><span class="tag real">real</span></p>
+            <ul>
+              <li>Graph of code, contracts, CI/CD and Kubernetes</li>
+              <li>Findings from Semgrep: registry rule sets plus one policy rule</li>
+              <li>Derived tier and priority</li>
+              <li>Blast radius</li>
+              <li>A read-only agent: its answers are written live by a language model over the graph</li>
+            </ul>
+          </div>
+          <div class="card">
+            <p><span class="tag staged">staged</span></p>
+            <ul>
+              <li>The incident mark (a label)</li>
+              <li>Two small code changes in checkout (a partner webhook call, a legacy currency shortcut)</li>
+              <li>Crown-jewel labels, set by us</li>
+            </ul>
+          </div>
+          <div class="card">
+            <p><span class="tag concept">concept</span></p>
+            <ul>
+              <li>Wiz, Dash0, SIEM</li>
+              <li>CVEs and dependency scans</li>
+              <li>Identity, audit logs</li>
+              <li>Changing a pipeline from the tier</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 · ask -->
+      <section>
+        <figure class="slot hero" style="width:380px;height:475px;top:100px"><img src="assets/img/ask-journey.jpg" alt="" onerror="this.remove()"><figcaption>Image slot<br>ask-journey.jpg · 4:5</figcaption></figure>
+        <p class="kicker">Next step</p>
+        <h2>One real journey</h2>
+        <ul style="margin-top:6px; max-width:660px">
+          <li class="step"><span class="num">1</span><span>Zalando marks its crown jewels: the data stores and services where a failure hurts most.</span></li>
+          <li class="step"><span class="num">2</span><span>Together we pick one journey (checkout is the obvious candidate) and the repositories behind it.</span></li>
+          <li class="step"><span class="num">3</span><span>We load those repositories and their infrastructure on-site, so no data leaves the estate.</span></li>
+          <li class="step"><span class="num">4</span><span>We run the prioritisation and the triage on that journey and review the results together.</span></li>
+        </ul>
+        <div class="callout" style="max-width:660px"><p>Each side names an owner and a date for the first step before the meeting ends.</p></div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+  <script src="../../node_modules/reveal.js/plugin/notes/notes.js"></script>
+  <script src="../../templates/plugins/live-demo.js"></script>
+  <script>
+    // a slot whose image loaded loses its dashed placeholder look
+    document.querySelectorAll('.slot img').forEach((i) => { const m = () => i.parentElement.classList.add('has-img'); i.complete && i.naturalWidth ? m() : i.addEventListener('load', m); });
+    window.DEMO_THEME = 'light'; // scanner theme for every frame (light | dark); ?theme= on the deck URL overrides
+    window.DEMO_PRESENT = true; // append present=1 (scanner presentation mode: no chrome) to every frame URL
+    window.DEMO_ZOOM = 0.85; // app rendered at 1318×659 and scaled to the 1120×560 frame
+    const enc = (o) => encodeURIComponent(JSON.stringify(o));
+    // Ids and params that depend on the real estate data: fill from the dry run (PLAYBOOK §8).
+    // {base} comes from ?base= (kind http://localhost:8081, AWS https://atlas.blastparts.net).
+    // Finding ids from a7 (kind, 2026-11-29); they can change with the final replay: a7 sends the final ones.
+    const IDS = {
+      // Final data on kind (head 4869da9b0661), from a7's derive run. product-catalog (opamp.go:147) is attached and assessed on kind (tier-1, priority 235, distance 7); AWS carries the same derive.
+      payment: 'urn:estate:astronomy-shop:sarif:sarif:Finding:lrlazice4a3r3nbnptd25nk2o7',          // policy rule, charge.js:73 (line 74: ...totbrbugfrsbyp4qr2tcxcuz7u)
+      productCatalog: 'urn:estate:astronomy-shop:sarif:sarif:Finding:day3njfzax3gcvrs4iyrauav5l',   // opamp.go:147 TLS, registry
+      loadGenerator: 'urn:estate:astronomy-shop:sarif:sarif:Finding:l2v73no7glu5nwl2fibwpwn4i5',    // locustfile.py:186 weak UUID, registry (203, 213 are siblings)
+      cast: 'urn:estate:astronomy-shop:sarif:sarif:Finding:3ycpgxmvgi3fg73m55az7gbh7f',
+      paymentWorkload: 'urn:estate:astronomy-shop:kubernetes:k8s:Workload:2aqa53cdacen44gr7ptyas6222',
+      checkoutWorkload: 'urn:estate:astronomy-shop:kubernetes:k8s:Workload:hvjimh2vlvahxfkb4bnvhhaors'
+    };
+    window.DEMO_VARS = {
+      base: 'http://localhost:8081',
+      // Shapes (a7): finding detail v=finding&sel=<id>; blast v=diagram:blast&pp={"finding":"<finding id | labelled workload id>"}; compare v=diagram:deployment&pp={"left":rev,"right":rev}; chat v=chat&qid=...&run=1; tab pp={"tab":"severity"|"priority"}.
+      findings_view: 'derive-findings',
+      severity_params: enc({ tab: 'severity' }),
+      priority_params: enc({ tab: 'priority' }),
+      payment_sel: encodeURIComponent(IDS.payment),
+      cast_sel: encodeURIComponent(IDS.cast),
+      pcat_sel: encodeURIComponent(IDS.productCatalog),
+      loadgen_sel: encodeURIComponent(IDS.loadGenerator),
+      payment_blast_params: enc({ finding: IDS.payment }),
+      pcat_blast_params: enc({ finding: IDS.productCatalog }),
+      incidents_view: 'derive-incidents',
+      incident_blast_params: enc({ finding: IDS.checkoutWorkload }),
+      revisions_view: 'diagram:deployment',
+      revisions_params: enc({ left: '18bcb5307704', right: 'f78931d5bf62', changesOnly: true }), // final shop head 4869da9b0661: previous 18bcb5307704 (scan config, no payment change) -> staged 64e4232312e8
+      criticality_view: 'derive-criticality'
+    };
+    Reveal.initialize({
+      hash: true,
+      center: false,
+      width: 1280, height: 720,
+      plugins: [RevealNotes, RevealLiveDemo]
+    });
+  </script>
+</body>
+</html>

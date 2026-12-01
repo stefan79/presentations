@@ -1,0 +1,31 @@
+# TEMPLATE for the answer to "Generate the scan configuration for <module> that matches its suggested security level".
+# Fill EVERY value from the graph (tier-of) and the policy table; never invent. Output exactly one YAML block, then two lines of rationale and the sentence "Proposal only: nothing is applied to any pipeline."
+#
+# Facts from the graph (tier-of <module>): tier, weighted distance (points), nearest crown jewel, path, language (from the module's plugin), open findings count.
+# Gate per tier (policy table, owned by the security team):
+#   tier 0: depth deep,     block medium and above, human approval required, lane engineer-led
+#   tier 1: depth standard, block high and above,   human approval not required, lane AI-assisted
+#   tier 2: depth light,    warn only,              lane auto-fix
+#   tier 3: depth advisory, warn only,              lane automated fix
+# Scanner suggestions are proposals by language (Semgrep rulesets are the ones this demo actually runs):
+#   dotnet: p/csharp   java/kotlin: p/java, p/kotlin   go: p/golang   node: p/javascript, p/typescript   rust: p/rust   python: p/python
+#   plus for every module: p/security-audit, p/owasp-top-ten, p/cwe-top-25, p/secrets (tier 0 and 1), dependency scan, IaC scan of its manifests.
+
+# --- example output (module accounting) ---
+# Proposed by the estate agent from the graph. Suggestion only; nothing is applied.
+module: accounting
+tier: 0                      # graph: 3 points to the crown jewel astronomy-db
+path: ProcessMessage -> accounting.shipping (table) -> astronomy-db
+scan:
+  depth: deep
+  sast:
+    engine: semgrep
+    rulesets: [p/csharp, p/security-audit, p/owasp-top-ten, p/cwe-top-25]
+  secrets: true
+  dependencies: true
+  iac: true
+gate:
+  block_on: [medium, high, critical]
+  human_approval: required
+  review_lane: engineer-led
+owner_of_thresholds: security team   # policy-as-code; thresholds are a proposal
