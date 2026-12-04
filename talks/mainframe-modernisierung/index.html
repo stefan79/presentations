@@ -225,7 +225,7 @@
 
       <!-- ═══════════════════════ COVER ═══════════════════════ -->
       <section class="cover" style="padding:0; height:720px;"
-               data-background-image="assets/cover-mainframe.png"
+               data-background-image="assets/cover-mainframe.jpg"
                data-background-size="cover"
                data-background-position="center"><!--i18n:0--></section>
 
@@ -263,7 +263,7 @@
       <section data-marker="02 / 18" data-tk><!--i18n:7--></section>
 
       <!-- ═══════════════════════ BREAKER A ═══════════════════════ -->
-      <section class="breaker" data-background-image="assets/breaker-analysieren.png" data-background-size="cover" data-background-position="center"><!--i18n:8--></section>
+      <section class="breaker" data-background-image="assets/breaker-analysieren.jpg" data-background-size="cover" data-background-position="center"><!--i18n:8--></section>
 
       <!-- ═══════════════════════ 03 / 18 — Code ≠ Spezifikation (nach vorn gezogen) ═══════════════════════ -->
       <section data-marker="03 / 18" data-tk><!--i18n:9--></section>
@@ -281,7 +281,7 @@
       <section><!--i18n:13--></section>
 
       <!-- ═══════════════════════ BREAKER B ═══════════════════════ -->
-      <section class="breaker" data-background-image="assets/breaker-planen.png" data-background-size="cover" data-background-position="center"><!--i18n:14--></section>
+      <section class="breaker" data-background-image="assets/breaker-planen.jpg" data-background-size="cover" data-background-position="center"><!--i18n:14--></section>
 
       <!-- ═══════════════════════ 07 / 18 ═══════════════════════ -->
       <section data-marker="07 / 18" data-tk><!--i18n:15--></section>
@@ -296,7 +296,7 @@
       <section><!--i18n:18--></section>
 
       <!-- ═══════════════════════ BREAKER C ═══════════════════════ -->
-      <section class="breaker" data-background-image="assets/breaker-umsetzen.png" data-background-size="cover" data-background-position="center"><!--i18n:19--></section>
+      <section class="breaker" data-background-image="assets/breaker-umsetzen.jpg" data-background-size="cover" data-background-position="center"><!--i18n:19--></section>
 
       <!-- ═══════════════════════ 10 / 18 — End-to-End-Pipeline (öffnet Umsetzen) ═══════════════════════ -->
       <section data-marker="10 / 18" data-tk><!--i18n:20--></section>
@@ -317,7 +317,7 @@
       <section><!--i18n:25--></section>
 
       <!-- ═══════════════════════ BREAKER D ═══════════════════════ -->
-      <section class="breaker" data-background-image="assets/breaker-ueberfuehren.png" data-background-size="cover" data-background-position="center"><!--i18n:26--></section>
+      <section class="breaker" data-background-image="assets/breaker-ueberfuehren.jpg" data-background-size="cover" data-background-position="center"><!--i18n:26--></section>
 
       <!-- ═══════════════════════ 15 / 18 ═══════════════════════ -->
       <section data-marker="15 / 18" data-tk><!--i18n:27--></section>
@@ -336,7 +336,7 @@
 
       <!-- ═══════════════════════ CLOSING — Danke & Fragen ═══════════════════════ -->
       <section class="cover" style="padding:0; height:720px;"
-               data-background-image="assets/closing.png"
+               data-background-image="assets/closing.jpg"
                data-background-size="cover"
                data-background-position="center"><!--i18n:32--></section>
 
@@ -434,27 +434,27 @@
 
     // Slide 05 knowledge graph — draw each edge from box-border to box-border
     // (nearest edge, not centre) and label it. Redrawn on layout changes.
-    function drawGraph5() {
-      var c = document.getElementById('g5'), svg = document.getElementById('g5svg');
-      if (!c || !svg) return;
-      var W = c.clientWidth, H = c.clientHeight;
-      if (!W || !H) return;
+    // In ?print-pdf mode Reveal.js cloneNode()s the slide for each fragment step,
+    // so multiple #g5/#g5svg elements exist in the DOM; drawAllGraph5 handles all of them.
+    function drawGraph5(c) {
+      if (!c) c = document.getElementById('g5');
+      if (!c) return;
+      var svg = c.querySelector('svg');
+      if (!svg) return;
+      // Use getBoundingClientRect() for all node centres. This gives the ACTUAL
+      // rendered position after any CSS transforms — critical because the EPAM theme's
+      // `.fragment.visible { animation: epam-fade-up both }` applies translateY(0) which
+      // overrides the `.gnode { transform: translate(-50%,-50%) }` via animation cascade
+      // priority, shifting biz nodes ~61px right and ~19px down from their inline-style values.
+      var svgR = svg.getBoundingClientRect();
+      var W = svgR.width || 1280, H = svgR.height || 330;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       var NS = 'http://www.w3.org/2000/svg';
-      // Measure the ACTUAL rendered node box (robust to the translate(-50%,-50%)
-      // centring and to Reveal's slide scale), expressed in the SVG's logical px.
-      var cRect = c.getBoundingClientRect();
-      var sx = cRect.width / (c.clientWidth || 1) || 1, sy = cRect.height / (c.clientHeight || 1) || 1;
       function box(id) {
         var el = c.querySelector('[data-g="' + id + '"]');
         if (!el) return null;
         var r = el.getBoundingClientRect();
-        return {
-          cx: (r.left + r.width / 2 - cRect.left) / sx,
-          cy: (r.top + r.height / 2 - cRect.top) / sy,
-          hw: (r.width / 2) / sx,
-          hh: (r.height / 2) / sy
-        };
+        return { cx: r.left + r.width / 2 - svgR.left, cy: r.top + r.height / 2 - svgR.top, hw: r.width / 2 || 40, hh: r.height / 2 || 20 };
       }
       function border(r, px, py) { // point on r's border toward (px,py), +3px gap
         var dx = px - r.cx, dy = py - r.cy;
@@ -518,11 +518,12 @@
         }
       });
     }
-    Reveal.on('ready', drawGraph5);
-    Reveal.on('slidechanged', function () { setTimeout(drawGraph5, 50); });
-    Reveal.on('fragmentshown', function () { setTimeout(drawGraph5, 20); });
-    Reveal.on('fragmenthidden', function () { setTimeout(drawGraph5, 20); });
-    window.addEventListener('resize', function () { setTimeout(drawGraph5, 100); });
+    function drawAllGraph5() { document.querySelectorAll('[id="g5"]').forEach(drawGraph5); }
+    Reveal.on('ready', drawAllGraph5);
+    Reveal.on('slidechanged', function () { setTimeout(drawAllGraph5, 50); });
+    Reveal.on('fragmentshown', function () { setTimeout(drawAllGraph5, 20); setTimeout(drawAllGraph5, 450); });
+    Reveal.on('fragmenthidden', function () { setTimeout(drawAllGraph5, 20); setTimeout(drawAllGraph5, 450); });
+    window.addEventListener('resize', function () { setTimeout(drawAllGraph5, 100); });
   </script>
 </body>
 </html>
