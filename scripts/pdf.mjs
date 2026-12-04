@@ -18,8 +18,15 @@ const srv = await ensureServer(port);
 const browser = await puppeteer.launch({ executablePath: chromePath(), headless: 'new', args: ['--no-sandbox'] });
 const page = await browser.newPage();
 await page.setCacheEnabled(false);
+// Match the deck's design canvas so Reveal computes slide dimensions correctly.
+await page.setViewport({ width: 1280, height: 720 });
 await page.goto(`http://127.0.0.1:${port}/talks/${deck}/?print-pdf${lang ? `&lang=${lang}` : ''}&t=${Date.now()}`, { waitUntil: 'networkidle2', timeout: 60000 }).catch(() => {});
 await new Promise((r) => setTimeout(r, 3500));
+// Switch to print media so the layout matches what page.pdf() will render,
+// then redraw any JS-generated graphics that depend on element positions.
+await page.emulateMediaType('print');
+await new Promise((r) => setTimeout(r, 300));
+await page.evaluate(() => { if (typeof drawAllGraph5 === 'function') drawAllGraph5(); });
 
 const out = `build/${deck}${lang ? `-${lang}` : ''}.pdf`;
 await page.pdf({ path: out, width: '13.33in', height: '7.5in', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
