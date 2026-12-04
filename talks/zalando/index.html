@@ -133,7 +133,7 @@
               <li><b>Contracts:</b> HTTP, gRPC, Kafka topics, SQL tables</li>
               <li><b>CI/CD:</b> builds, deployments, revisions and scan results (SAST findings attach to the code)</li>
               <li><b>Kubernetes:</b> workloads, pods, nodes</li>
-              <li><b>AWS underneath:</b> instances and network <span class="confirm">[CONFIRM: loaded by Wednesday?]</span></li>
+              <li><b>AWS underneath:</b> instances and network (next: not loaded in this demo)</li>
             </ul>
             <p class="small" style="margin-top:22px">Demo estate: the OpenTelemetry Astronomy Shop on AWS. No Zalando code or data. Crown jewels can sit in any layer: code, data, workloads, infrastructure. In this demo we labelled two workloads: payment (card data) and the order database. At Zalando, Zalando decides.</p>
           </div>
@@ -175,7 +175,7 @@
         <p class="kicker">What it can read</p>
         <h2>Plugins by layer</h2>
         <div class="grid c3">
-          <div class="layerbox"><h3>Code</h3><div class="chips"><span class="chip2 on">node</span><span class="chip2 on">java</span><span class="chip2 on">kotlin</span><span class="chip2 on">dotnet</span><span class="chip2 on">go</span><span class="chip2 on">rust</span><span class="chip2">python</span><span class="chip2">ruby</span><span class="chip2">php</span><span class="chip2">cpp</span><span class="chip2">elixir</span></div></div>
+          <div class="layerbox"><h3>Code</h3><div class="chips"><span class="chip2 on">node</span><span class="chip2 on">java</span><span class="chip2 on">kotlin</span><span class="chip2 on">dotnet</span><span class="chip2 on">go</span><span class="chip2 on">rust</span><span class="chip2 on">python</span><span class="chip2">ruby</span><span class="chip2">php</span><span class="chip2">cpp</span><span class="chip2">elixir</span></div></div>
           <div class="layerbox"><h3>Contracts and data</h3><div class="chips"><span class="chip2 on">proto-grpc</span><span class="chip2 on">sql-ddl</span><span class="chip2">envoy-config</span><span class="chip2">openapi</span></div></div>
           <div class="layerbox"><h3>Findings</h3><div class="chips"><span class="chip2 on">sarif (Semgrep)</span></div></div>
           <div class="layerbox"><h3>Runtime and infrastructure</h3><div class="chips"><span class="chip2 on">kubernetes (incl. nodes)</span><span class="chip2 plan">aws (live scan)</span></div></div>
@@ -183,7 +183,7 @@
           <div class="layerbox"><h3>Stitchers</h3><div class="chips"><span class="chip2 on">code-to-cluster</span><span class="chip2 on">http-contract</span><span class="chip2 on">grpc-contract</span><span class="chip2 on">messaging</span><span class="chip2 on">messaging-polyglot</span><span class="chip2 on">data-model</span><span class="chip2 on">findings-on-code</span><span class="chip2 on">data-to-cluster</span><span class="chip2 plan">k8s-node-on-aws</span><span class="chip2">data-model-polyglot</span></div></div>
         </div>
         <div class="legend"><span><i style="background:var(--z-accent)"></i>used in this demo</span><span><i style="background:#fff;border:1px dashed var(--z-accent)"></i>planned (needs AWS data)</span><span><i style="background:#fff;border:1px solid var(--z-line)"></i>available, not used here</span></div>
-        <aside class="notes">Eighteen scanner plugins and eleven stitchers exist. In the demo the code is scanned for six languages; the other five language plugins are installed because the stitchers that link across languages need them. [CONFIRM before the talk: aws and k8s-node-on-aws are marked planned until the AWS data is loaded; python, ruby, php, cpp and elixir are loaded from older runs but not part of the story.]</aside>
+        <aside class="notes">Eighteen scanner plugins and eleven stitchers exist. In the demo the code is scanned for seven languages (node, java, kotlin, dotnet, go, rust, python); ruby, php, cpp and elixir are installed but not part of the story. The AWS layer (aws and k8s-node-on-aws) is planned: it is NOT loaded in this demo, although the demo shop runs on a Kubernetes cluster on AWS.</aside>
       </section>
 
       <!-- 2a · architecture: the shop -->
@@ -232,7 +232,7 @@
         <div class="demo-steps"><span>Loaded from the code, the cluster and the pipeline. No configuration.</span>
           <span class="fragment" data-fragment-index="1" data-demo-url="{base}/?p=astronomy-shop&v=diagram:deployment&open=payment">→ Findings sit on the functions</span>
           <span class="fragment" data-fragment-index="2" data-demo-url="{base}/?p=astronomy-shop&v=diagram:deployment&open=accounting">→ Queries and calls sit on the modules</span></div>
-        <aside class="notes">This is the scanner's standard deployment map, before any of our demo views. Code modules sit under the workloads they are deployed as; findings show as badges; Kubernetes workloads and nodes come from the cluster scan; revisions come from the pipeline. Nothing here was drawn by hand. Second step: payment opened; each finding shows as a chip on the function it sits on (click opens the finding detail). Do not explain the module/container placement unless asked. If asked: a module inside a container means the image was built from that source by our pipeline; beside it means an upstream image. [CONFIRM: ECS only if an ECS service exists in the account; otherwise say Kubernetes today, other runtimes follow the same pattern.]</aside>
+        <aside class="notes">This is the scanner's standard deployment map, before any of our demo views. Code modules sit under the workloads they are deployed as; findings show as badges; Kubernetes workloads and nodes come from the cluster scan; revisions come from the pipeline. Nothing here was drawn by hand. Second step: payment opened; each finding shows as a chip on the function it sits on (click opens the finding detail). Do not explain the module/container placement unless asked. If asked: a module inside a container means the image was built from that source by our pipeline; beside it means an upstream image. If asked about runtimes: Kubernetes today (there is no ECS in this estate); other runtimes follow the same pattern.</aside>
       </section>
 
       <!-- 3 · what you will see -->

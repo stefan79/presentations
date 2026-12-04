@@ -1,0 +1,20 @@
+[
+  {
+    "id": "prioritize",
+    "question": "Which finding should I fix first and why?",
+    "tools": ["findings-by-priority", "get_element"],
+    "answer": "[PLACEHOLDER: record the live agent's answer here once the scanner queries exist (D7). Expected shape: payment, shipping, ad in priority order, each with severity, tier, the path to the crown jewel as element names, and the suggested route.]"
+  },
+  {
+    "id": "triage",
+    "question": "payment is suspected compromised. Give me the runbook.",
+    "tools": ["incidents", "blast-radius", "neighbours"],
+    "answer": "[PLACEHOLDER: record the live agent's runbook here (D7). Expected shape: window, isolate, preserve evidence, credentials, replace, Kafka and downstream data, verify; each step with its graph citation; limits stated.]"
+  },
+  {
+    "id": "module",
+    "question": "What scan depth should accounting get and why?",
+    "tools": ["tier-of", "crown-jewels"],
+    "answer": "[PLACEHOLDER: record the live agent's answer here (D7). Expected shape: tier, weighted distance and path, suggested gate from the policy table, note that thresholds are policy.]"
+  }
+]

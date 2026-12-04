@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Sample app</title>
+<style>body{font:20px Helvetica,Arial;margin:0;background:#fff;color:#111}
+header{background:#111;color:#fff;padding:18px 28px;font-weight:700}main{padding:28px}
+a{color:#FF6900}</style>
+<header>Sample app (placeholder — replace data-demo URLs with your AWS app)</header>
+<main id="m"></main>
+<script>
+const p=new URLSearchParams(location.search);
+document.getElementById('m').innerHTML='<h1>View: '+(p.get('view')||'home')+'</h1><p>Deeplink state comes from the URL: <code>'+location.search+'</code></p>'
++'<p><a href="?view=orders">orders</a> · <a href="?view=returns">returns</a></p>';
+</script>
