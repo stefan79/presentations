@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 900" role="img" aria-label="Trafigura Estate Graph – sechs verbundene Bereiche" data-preset="classic" data-theme="dark">
+<style>
+  :root{
+    --grid:#1e293b; --text:#ffffff; --text-muted:#94a3b8; --mask:#0f172a;
+    --arrow:#64748b; --arrow-emphasis:#34d399;
+    --frontend-fill:rgba(8,51,68,0.40);  --frontend-stroke:#22d3ee;
+    --backend-fill:rgba(6,78,59,0.40);    --backend-stroke:#34d399;
+    --database-fill:rgba(76,29,149,0.40); --database-stroke:#a78bfa;
+    --cloud-fill:rgba(120,53,15,0.30);    --cloud-stroke:#fbbf24;
+    --security-fill:rgba(136,19,55,0.40); --security-stroke:#fb7185;
+    --messagebus-fill:rgba(251,146,60,0.30); --messagebus-stroke:#fb923c;
+    --external-fill:rgba(30,41,59,0.50);  --external-stroke:#94a3b8;
+  }
+  text{ font-family:'DM Sans','Outfit','Helvetica Neue',Arial,sans-serif; }
+  .c-grid{ stroke:transparent; fill:none; }
+  .c-mask{ fill:var(--mask); stroke:none; }
+  .c-frontend{ fill:var(--frontend-fill); stroke:var(--frontend-stroke); }
+  .c-backend{ fill:var(--backend-fill); stroke:var(--backend-stroke); }
+  .c-database{ fill:var(--database-fill); stroke:var(--database-stroke); }
+  .c-cloud{ fill:var(--cloud-fill); stroke:var(--cloud-stroke); }
+  .c-security{ fill:var(--security-fill); stroke:var(--security-stroke); }
+  .c-messagebus{ fill:var(--messagebus-fill); stroke:var(--messagebus-stroke); }
+  .c-external{ fill:var(--external-fill); stroke:var(--external-stroke); }
+  .c-reg-db{ fill:rgba(167,139,250,0.05); stroke:var(--database-stroke); stroke-dasharray:8,4; }
+  .c-reg-cloud{ fill:rgba(251,191,36,0.05); stroke:var(--cloud-stroke); stroke-dasharray:8,4; }
+  .c-reg-frontend{ fill:rgba(34,211,238,0.05); stroke:var(--frontend-stroke); stroke-dasharray:8,4; }
+  .c-reg-backend{ fill:rgba(52,211,153,0.05); stroke:var(--backend-stroke); stroke-dasharray:8,4; }
+  .c-reg-messagebus{ fill:rgba(251,146,60,0.05); stroke:var(--messagebus-stroke); stroke-dasharray:8,4; }
+  .c-reg-security{ fill:rgba(251,113,133,0.05); stroke:var(--security-stroke); stroke-dasharray:8,4; }
+  .t-primary{ fill:var(--text); }
+  .t-muted{ fill:var(--text-muted); }
+  .t-frontend{ fill:var(--frontend-stroke); }
+  .t-backend{ fill:var(--backend-stroke); }
+  .t-database{ fill:var(--database-stroke); }
+  .t-cloud{ fill:var(--cloud-stroke); }
+  .t-security{ fill:var(--security-stroke); }
+  .t-messagebus{ fill:var(--messagebus-stroke); }
+  .t-external{ fill:var(--external-stroke); }
+  .t-edge-default{ fill:var(--arrow); }
+  .t-edge-emphasis{ fill:var(--arrow-emphasis); }
+  .a-default{ stroke:var(--arrow); fill:none; }
+  .a-emphasis{ stroke:var(--arrow-emphasis); fill:none; }
+  .m-default{ fill:var(--arrow); }
+  .m-emphasis{ fill:var(--arrow-emphasis); }
+  .semantic-sigil{ fill:none; stroke:currentColor; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; opacity:0.76; pointer-events:none; }
+  .semantic-sigil>*{ vector-effect:non-scaling-stroke; }
+  .semantic-sigil .sigil-fill{ fill:currentColor; stroke:none; }
+  .s-frontend{ color:var(--frontend-stroke); }
+  .s-backend{ color:var(--backend-stroke); }
+  .s-database{ color:var(--database-stroke); }
+  .s-cloud{ color:var(--cloud-stroke); }
+  .s-security{ color:var(--security-stroke); }
+  .s-messagebus{ color:var(--messagebus-stroke); }
+  .s-external{ color:var(--external-stroke); }
+  [data-node-id] > rect:not(.c-mask){ filter:drop-shadow(0 6px 14px rgba(0,0,0,0.35)); }
+  [data-edge-from]{ stroke-linecap:round; stroke-linejoin:round; }
+</style>
+  <title id="archify-diagram-title">Trafigura Estate Graph – sechs verbundene Bereiche</title>
+  <desc id="archify-diagram-description">Ein von Archify erstelltes Architekturdiagramm.</desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
+    </marker>
+    <marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" class="m-emphasis" />
+    </marker>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect width="100%" height="100%" fill="url(#grid)" />
+
+  <!-- Regions (behind everything) -->
+  <rect data-graph-role="structural-frame" data-composition-frame-label="Load and provenance" x="20" y="60" width="520" height="370" rx="12" class="c-reg-db" stroke-width="1"/>
+  <rect data-graph-role="structural-frame" data-composition-frame-label="Software catalogue" x="570" y="60" width="520" height="370" rx="12" class="c-reg-cloud" stroke-width="1"/>
+  <rect data-graph-role="structural-frame" data-composition-frame-label="Commercials" x="1120" y="60" width="520" height="370" rx="12" class="c-reg-messagebus" stroke-width="1"/>
+  <rect data-graph-role="structural-frame" data-composition-frame-label="Estate footprint" x="20" y="470" width="520" height="370" rx="12" class="c-reg-backend" stroke-width="1"/>
+  <rect data-graph-role="structural-frame" data-composition-frame-label="Organisation" x="570" y="470" width="520" height="370" rx="12" class="c-reg-frontend" stroke-width="1"/>
+  <rect data-graph-role="structural-frame" data-composition-frame-label="Initiatives" x="1120" y="470" width="520" height="370" rx="12" class="c-reg-security" stroke-width="1"/>
+
+  <!-- Region titles -->
+  <text x="40" y="90" class="t-database" font-size="12.5" font-weight="700" letter-spacing="1.5">1 · LOAD &amp; PROVENANCE</text>
+  <text x="590" y="90" class="t-cloud" font-size="12.5" font-weight="700" letter-spacing="1.5">2 · SOFTWARE CATALOGUE</text>
+  <text x="1140" y="90" class="t-messagebus" font-size="12.5" font-weight="700" letter-spacing="1.5">5 · COMMERCIALS</text>
+  <text x="40" y="500" class="t-backend" font-size="12.5" font-weight="700" letter-spacing="1.5">4 · ESTATE FOOTPRINT</text>
+  <text x="590" y="500" class="t-frontend" font-size="12.5" font-weight="700" letter-spacing="1.5">3 · ORGANISATION</text>
+  <text x="1140" y="500" class="t-security" font-size="12.5" font-weight="700" letter-spacing="1.5">6 · INITIATIVES</text>
+
+  <!-- Connection paths (before components) -->
+  <!-- within R1: LoadBatch -> SourceRecord : contains -->
+  <g data-graph-role="automatic-crossover">
+    <path data-graph-role="automatic-crossover-underlay" d="M 155 192 L 155 306 L 300 306" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+    <path data-edge-from="loadbatch" data-edge-to="sourcerecord" d="M 155 192 L 155 306 L 300 306" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  </g>
+  <!-- within R2: Release -> CatalogProduct : release of -->
+  <g data-graph-role="automatic-crossover">
+    <path data-edge-from="release" data-edge-to="catalogproduct" d="M 770 166 L 860 166" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  </g>
+  <!-- within R2: CatalogProduct -> Capability : provides -->
+  <g data-graph-role="automatic-crossover">
+    <path data-edge-from="catalogproduct" data-edge-to="capability" d="M 945 192 L 945 290" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  </g>
+  <!-- within R3: Entitlement -> Contract : part of -->
+  <g data-graph-role="automatic-crossover">
+    <path data-graph-role="automatic-crossover-underlay" d="M 1495 280 L 1495 240 L 1245 240 L 1245 192" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+    <path data-edge-from="entitlement" data-edge-to="contract" d="M 1495 280 L 1495 240 L 1245 240 L 1245 192" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  </g>
+  <!-- within R4: Installation -> Device : on -->
+  <g data-graph-role="automatic-crossover">
+    <path data-edge-from="installation" data-edge-to="device" d="M 240 706 L 320 706" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  </g>
+  <!-- within R5: Person -> OrgUnit : member of -->
+  <g data-graph-role="automatic-crossover">
+    <path data-edge-from="person" data-edge-to="orgunit" d="M 695 680 L 695 592" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  </g>
+  <!-- within R6: DataRequest -> Suggestion : unlocks -->
+  <g data-graph-role="automatic-crossover">
+    <path data-edge-from="datarequest" data-edge-to="suggestion" d="M 1245 690 L 1245 592" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  </g>
+  <!-- within R6: Initiative -> Suggestion : formalises (emphasis) -->
+  <g data-graph-role="automatic-crossover">
+    <path data-edge-from="initiative" data-edge-to="suggestion" d="M 1410 566 L 1330 566" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+  </g>
+
+  <!-- cross: SourceRecord -> Application : maps to -->
+  <g data-graph-role="automatic-crossover">
+    <path data-graph-role="automatic-crossover-underlay" d="M 385 332 L 385 460 L 155 460 L 155 540" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+    <path data-edge-from="sourcerecord" data-edge-to="application" d="M 385 332 L 385 460 L 155 460 L 155 540" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  </g>
+  <!-- cross: Installation -> Release : matched -->
+  <g data-graph-role="automatic-crossover">
+    <path data-graph-role="automatic-crossover-underlay" d="M 240 706 L 555 706 L 555 166 L 600 166" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+    <path data-edge-from="installation" data-edge-to="release" d="M 240 706 L 555 706 L 555 166 L 600 166" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  </g>
+  <!-- cross: Application -> CatalogProduct : realised by -->
+  <g data-graph-role="automatic-crossover">
+    <path data-graph-role="automatic-crossover-underlay" d="M 240 566 L 500 566 L 500 120 L 945 120 L 945 140" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+    <path data-edge-from="application" data-edge-to="catalogproduct" d="M 240 566 L 500 566 L 500 120 L 945 120 L 945 140" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  </g>
+  <!-- cross: Person -> Application : uses -->
+  <g data-graph-role="automatic-crossover">
+    <path data-graph-role="automatic-crossover-underlay" d="M 610 706 L 610 630 L 240 630 L 240 566" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+    <path data-edge-from="person" data-edge-to="application" d="M 610 706 L 610 630 L 240 630 L 240 566" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  </g>
+  <!-- cross: Entitlement -> CatalogProduct : covers -->
+  <g data-graph-role="automatic-crossover">
+    <path data-graph-role="automatic-crossover-underlay" d="M 1410 306 L 1075 306 L 1075 166 L 1030 166" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+    <path data-edge-from="entitlement" data-edge-to="catalogproduct" d="M 1410 306 L 1075 306 L 1075 166 L 1030 166" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  </g>
+  <!-- cross: Suggestion -> CatalogProduct : targets (emphasis) -->
+  <g data-graph-role="automatic-crossover">
+    <path data-graph-role="automatic-crossover-underlay" d="M 1260 540 L 1260 185 L 1030 185" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+    <path data-edge-from="suggestion" data-edge-to="catalogproduct" d="M 1260 540 L 1260 185 L 1030 185" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+  </g>
+  <!-- cross: Initiative -> OrgUnit : targets (emphasis) -->
+  <g data-graph-role="automatic-crossover">
+    <path data-graph-role="automatic-crossover-underlay" d="M 1495 592 L 1495 640 L 720 640 L 720 592" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+    <path data-edge-from="initiative" data-edge-to="orgunit" d="M 1495 592 L 1495 640 L 720 640 L 720 592" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+  </g>
+
+  <!-- Components -->
+  <!-- R1 database -->
+  <g id="node-loadbatch" data-node-id="loadbatch" data-node-kind="database">
+    <title>LoadBatch · immutable load batch</title>
+    <rect x="70" y="140" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="70" y="140" width="170" height="52" rx="6" class="c-database" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-database" transform="translate(76 146) scale(0.6875)">
+      <ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+    </g>
+    <text x="155" y="172" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">LoadBatch</text>
+  </g>
+  <g id="node-sourcerecord" data-node-id="sourcerecord" data-node-kind="database">
+    <title>SourceRecord · staged record, as delivered</title>
+    <rect x="300" y="280" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="300" y="280" width="170" height="52" rx="6" class="c-database" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-database" transform="translate(306 286) scale(0.6875)">
+      <ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+    </g>
+    <text x="385" y="312" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">SourceRecord</text>
+  </g>
+  <!-- R2 cloud -->
+  <g id="node-release" data-node-id="release" data-node-kind="cloud">
+    <title>Release · support and licence status</title>
+    <rect x="600" y="140" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="600" y="140" width="170" height="52" rx="6" class="c-cloud" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-cloud" transform="translate(606 146) scale(0.6875)">
+      <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+    </g>
+    <text x="685" y="172" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Release</text>
+  </g>
+  <g id="node-catalogproduct" data-node-id="catalogproduct" data-node-kind="cloud">
+    <title>CatalogProduct · product in the catalogue</title>
+    <rect x="860" y="140" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="860" y="140" width="170" height="52" rx="6" class="c-cloud" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-cloud" transform="translate(866 146) scale(0.6875)">
+      <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+    </g>
+    <text x="945" y="172" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">CatalogProduct</text>
+  </g>
+  <g id="node-capability" data-node-id="capability" data-node-kind="cloud">
+    <title>Capability · e.g. PDF Editing, Java Runtime</title>
+    <rect x="860" y="290" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="860" y="290" width="170" height="52" rx="6" class="c-cloud" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-cloud" transform="translate(866 296) scale(0.6875)">
+      <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+    </g>
+    <text x="945" y="322" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Capability</text>
+  </g>
+  <!-- R3 messagebus -->
+  <g id="node-contract" data-node-id="contract" data-node-kind="messagebus">
+    <title>Contract · vendor contract</title>
+    <rect x="1160" y="140" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="1160" y="140" width="170" height="52" rx="6" class="c-messagebus" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-messagebus" transform="translate(1166 146) scale(0.6875)">
+      <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5" cy="4.5" r="1" class="sigil-fill"/><circle cx="10.5" cy="8" r="1" class="sigil-fill"/><circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
+    </g>
+    <text x="1245" y="172" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Contract</text>
+  </g>
+  <g id="node-entitlement" data-node-id="entitlement" data-node-kind="messagebus">
+    <title>Entitlement · priced seats / cores</title>
+    <rect x="1410" y="280" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="1410" y="280" width="170" height="52" rx="6" class="c-messagebus" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-messagebus" transform="translate(1416 286) scale(0.6875)">
+      <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5" cy="4.5" r="1" class="sigil-fill"/><circle cx="10.5" cy="8" r="1" class="sigil-fill"/><circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
+    </g>
+    <text x="1495" y="312" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Entitlement</text>
+  </g>
+  <!-- R4 backend -->
+  <g id="node-application" data-node-id="application" data-node-kind="backend">
+    <title>Application · AppCat application</title>
+    <rect x="70" y="540" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="70" y="540" width="170" height="52" rx="6" class="c-backend" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-backend" transform="translate(76 546) scale(0.6875)">
+      <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+    </g>
+    <text x="155" y="572" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Application</text>
+  </g>
+  <g id="node-installation" data-node-id="installation" data-node-kind="backend">
+    <title>Installation · installed software instance</title>
+    <rect x="70" y="680" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="70" y="680" width="170" height="52" rx="6" class="c-backend" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-backend" transform="translate(76 686) scale(0.6875)">
+      <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+    </g>
+    <text x="155" y="712" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Installation</text>
+  </g>
+  <g id="node-device" data-node-id="device" data-node-kind="backend">
+    <title>Device · workstation or server</title>
+    <rect x="320" y="680" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="320" y="680" width="170" height="52" rx="6" class="c-backend" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-backend" transform="translate(326 686) scale(0.6875)">
+      <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+    </g>
+    <text x="405" y="712" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Device</text>
+  </g>
+  <!-- R5 frontend -->
+  <g id="node-orgunit" data-node-id="orgunit" data-node-kind="frontend">
+    <title>OrgUnit · division / business line / department</title>
+    <rect x="610" y="540" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="610" y="540" width="170" height="52" rx="6" class="c-frontend" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-frontend" transform="translate(616 546) scale(0.6875)">
+      <rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6.5h12"/><circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/><circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+    </g>
+    <text x="695" y="572" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">OrgUnit</text>
+  </g>
+  <g id="node-person" data-node-id="person" data-node-kind="frontend">
+    <title>Person · pseudonymised in analysis views</title>
+    <rect x="610" y="680" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="610" y="680" width="170" height="52" rx="6" class="c-frontend" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-frontend" transform="translate(616 686) scale(0.6875)">
+      <rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6.5h12"/><circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/><circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+    </g>
+    <text x="695" y="712" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Person</text>
+  </g>
+  <!-- R6 security -->
+  <g id="node-suggestion" data-node-id="suggestion" data-node-kind="security">
+    <title>Suggestion · from estimates</title>
+    <rect x="1160" y="540" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="1160" y="540" width="170" height="52" rx="6" class="c-security" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-security" transform="translate(1166 546) scale(0.6875)">
+      <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/><path d="m5.8 8 1.5 1.5 3-3"/>
+    </g>
+    <text x="1245" y="572" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Suggestion</text>
+  </g>
+  <g id="node-initiative" data-node-id="initiative" data-node-kind="security">
+    <title>Initiative · funded plan, contract-priced</title>
+    <rect x="1410" y="540" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="1410" y="540" width="170" height="52" rx="6" class="c-security" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-security" transform="translate(1416 546) scale(0.6875)">
+      <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/><path d="m5.8 8 1.5 1.5 3-3"/>
+    </g>
+    <text x="1495" y="572" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Initiative</text>
+  </g>
+  <g id="node-datarequest" data-node-id="datarequest" data-node-kind="security">
+    <title>DataRequest · names the missing evidence</title>
+    <rect x="1160" y="690" width="170" height="52" rx="6" class="c-mask"/>
+    <rect x="1160" y="690" width="170" height="52" rx="6" class="c-security" stroke-width="1.5"/>
+    <g aria-hidden="true" class="semantic-sigil s-security" transform="translate(1166 696) scale(0.6875)">
+      <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/><path d="m5.8 8 1.5 1.5 3-3"/>
+    </g>
+    <text x="1245" y="722" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">DataRequest</text>
+  </g>
+
+  <!-- Connection labels -->
+  <g><rect x="203" y="299" width="48" height="14" rx="3" class="c-mask"/><text x="227" y="309" class="t-edge-default" font-size="8" text-anchor="middle">contains</text></g>
+  <g><rect x="787" y="159" width="56" height="14" rx="3" class="c-mask"/><text x="815" y="169" class="t-edge-default" font-size="8" text-anchor="middle">release of</text></g>
+  <g><rect x="920" y="234" width="50" height="14" rx="3" class="c-mask"/><text x="945" y="244" class="t-edge-default" font-size="8" text-anchor="middle">provides</text></g>
+  <g><rect x="1349" y="233" width="42" height="14" rx="3" class="c-mask"/><text x="1370" y="243" class="t-edge-default" font-size="8" text-anchor="middle">part of</text></g>
+  <g><rect x="248" y="453" width="44" height="14" rx="3" class="c-mask"/><text x="270" y="463" class="t-edge-default" font-size="8" text-anchor="middle">maps to</text></g>
+  <g><rect x="531" y="423" width="48" height="14" rx="3" class="c-mask"/><text x="555" y="433" class="t-edge-default" font-size="8" text-anchor="middle">matched</text></g>
+  <g><rect x="693" y="113" width="58" height="14" rx="3" class="c-mask"/><text x="722" y="123" class="t-edge-default" font-size="8" text-anchor="middle">realised by</text></g>
+  <g><rect x="408" y="623" width="34" height="14" rx="3" class="c-mask"/><text x="425" y="633" class="t-edge-default" font-size="8" text-anchor="middle">uses</text></g>
+  <g><rect x="1221" y="299" width="42" height="14" rx="3" class="c-mask"/><text x="1242" y="309" class="t-edge-default" font-size="8" text-anchor="middle">covers</text></g>
+  <g><rect x="1238" y="363" width="44" height="14" rx="3" class="c-mask"/><text x="1260" y="373" class="t-edge-emphasis" font-size="8" text-anchor="middle">targets</text></g>
+  <g><rect x="1344" y="559" width="52" height="14" rx="3" class="c-mask"/><text x="1370" y="569" class="t-edge-emphasis" font-size="8" text-anchor="middle">formalises</text></g>
+  <g><rect x="1078" y="633" width="44" height="14" rx="3" class="c-mask"/><text x="1100" y="643" class="t-edge-emphasis" font-size="8" text-anchor="middle">targets</text></g>
+  <g><rect x="669" y="629" width="52" height="14" rx="3" class="c-mask"/><text x="695" y="639" class="t-edge-default" font-size="8" text-anchor="middle">member of</text></g>
+  <g><rect x="268" y="699" width="24" height="14" rx="3" class="c-mask"/><text x="280" y="709" class="t-edge-default" font-size="8" text-anchor="middle">on</text></g>
+  <g><rect x="1223" y="634" width="44" height="14" rx="3" class="c-mask"/><text x="1245" y="644" class="t-edge-default" font-size="8" text-anchor="middle">unlocks</text></g>
+</svg>

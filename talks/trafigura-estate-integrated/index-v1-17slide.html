@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trafigura software estate rationalisation — integrated approach</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../templates/themes/epam.css">
+  <style>
+    /* ─────────────────────────────────────────────────────────────
+       Deck: Trafigura software estate rationalisation — integrated approach
+       House style: EPAM dark kit (navy variant). EPAM Internal · Confidential.
+       COLOUR ROLES: accent (blue) = the ask / key phrase; teal = built /
+       positive / provided; amber = risk + (mock) data flags.
+       DATA MARKS: (AppCat)=catalogue dump 30 Sep · (triage run)=Pavel 8 Oct ·
+       (mock)=invented, replace with PoC output before the deck goes to Trafigura.
+       ───────────────────────────────────────────────────────────── */
+    :root{
+      --accent:#2AA3E6; --accent-bg:rgba(42,163,230,0.14); --accent-tint:rgba(42,163,230,0.06);
+      --teal:#2FD1B0; --teal-bg:rgba(47,209,176,0.12);
+      --amber:#F2B84B; --amber-bg:rgba(242,184,75,0.12);
+      --purple:#A78BFA; --purple-bg:rgba(167,139,250,0.12);
+      --bg:#0F1722; --surface:#172231; --surface2:#1B2838;
+      --subtle:#8B9AA8; --ink:#B7C4D0; --head:#EEF2F5; --line:#2A3A4C;
+      --light:rgba(255,255,255,0.05); --neutral:#6F7E8C;
+      --r-main-font-size:24px;
+    }
+    .reveal{ background:var(--bg); }
+    .reveal::after{ display:none !important; }
+    .reveal .slides section{ padding:40px 46px 36px; height:720px; box-sizing:border-box; text-align:left; color:var(--ink); background:var(--bg); }
+    .reveal .slides section[data-marker]{ display:flex; flex-direction:column; }
+    html.print-pdf .reveal .slides section[data-marker]{ padding:40px 46px 36px !important; display:flex !important; flex-direction:column !important; }
+
+    /* chrome */
+    .reveal .marker{ position:absolute; top:14px; left:46px; font-family:var(--r-heading-font); font-size:13px; color:var(--subtle); letter-spacing:0.08em; font-weight:600; }
+    .reveal .deck-footer{ position:absolute; bottom:12px; left:46px; right:46px; display:flex; gap:12px; font-size:10.5px; color:var(--subtle); letter-spacing:0.02em; font-family:var(--r-heading-font); }
+    .reveal .deck-footer .right{ margin-left:auto; }
+
+    /* eyebrow + title */
+    .reveal .eyebrow{ font-family:var(--r-heading-font); font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:4px; }
+    .reveal .title{ font-family:var(--r-heading-font); font-weight:800; color:var(--head); font-size:28px; line-height:1.1; letter-spacing:-0.02em; margin:0; max-width:99%; }
+    .reveal .title .ac{ color:var(--accent); }
+    .reveal .stage{ flex:1; position:relative; margin-top:10px; min-height:0; display:flex; flex-direction:column; }
+
+    /* kernel message */
+    .reveal .kernel{ background:var(--accent-tint); border-left:3px solid var(--accent); border-radius:6px; padding:8px 13px; font-size:14px; color:var(--head); line-height:1.32; }
+    .reveal .kernel .ac{ color:var(--accent); font-weight:600; }
+    .reveal .kernel.teal{ border-left-color:var(--teal); background:var(--teal-bg); }
+    .reveal .kernel.teal .ac{ color:var(--teal); }
+
+    /* body text */
+    .reveal .b{ font-size:14px; color:var(--ink); line-height:1.34; margin:5px 0; }
+    .reveal .lbl{ font-size:11.5px; color:var(--subtle); letter-spacing:0.02em; }
+    .reveal .lbl.caps{ text-transform:uppercase; letter-spacing:0.1em; font-weight:700; }
+    .reveal .cap{ font-size:12px; color:var(--subtle); line-height:1.32; }
+    .reveal b.h{ color:var(--head); }
+    .reveal .ac{ color:var(--accent); }
+    .reveal .tl{ color:var(--teal); }
+
+    /* data-source marks */
+    .reveal .src{ font-size:10px; font-weight:700; letter-spacing:0.02em; white-space:nowrap; }
+    .reveal .src.a{ color:var(--teal); }
+    .reveal .src.t{ color:var(--accent); }
+    .reveal .src.m{ color:var(--amber); }
+
+    /* cards */
+    .reveal .card{ background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:12px 14px; display:flex; flex-direction:column; }
+    .reveal .card h3{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:15px; margin:0 0 6px; }
+    .reveal .card.teal{ border-color:var(--teal); }
+    .reveal .card.accent{ border-color:var(--accent); }
+
+    /* bullet lists */
+    .reveal ul.blist{ list-style:none; margin:0; padding:0; }
+    .reveal ul.blist > li::marker{ content:""; }
+    .reveal ul.blist li{ position:relative; padding-left:15px; font-size:13px; color:var(--ink); line-height:1.3; margin:5px 0; }
+    .reveal ul.blist li::before{ content:""; position:absolute; left:0; top:7px; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+    .reveal ul.blist.teal li::before{ background:var(--teal); }
+    .reveal ul.blist.sm li{ font-size:12px; margin:3.5px 0; line-height:1.28; }
+    .reveal ul.blist.sm li::before{ top:6px; }
+
+    /* numbered call-out circle */
+    .reveal .num{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; font-family:var(--r-heading-font); font-weight:800; font-size:13px; flex:none; }
+    .reveal .num.teal{ background:var(--teal); color:#0F1722; }
+
+    /* cover */
+    .reveal section.cover{ padding:0; overflow:hidden; }
+    .reveal .cover-bg{ position:absolute; inset:0; background:#0F1722 url('assets/cover-trafigura.png') center/cover no-repeat; }
+    .reveal .cover-scrim{ position:absolute; inset:0; background:linear-gradient(90deg, rgba(15,23,34,0.94) 0%, rgba(15,23,34,0.82) 40%, rgba(15,23,34,0.45) 68%, rgba(15,23,34,0.2) 100%); }
+    .reveal .cover-wrap{ position:absolute; left:56px; bottom:64px; width:74%; }
+    .reveal .cover-eyebrow{ font-family:var(--r-heading-font); font-size:14px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+    .reveal .cover-rule{ width:64px; height:3px; background:var(--teal); margin-bottom:20px; }
+    .reveal .cover h1{ font-family:var(--r-heading-font); font-size:52px; font-weight:800; color:#fff; margin:0; letter-spacing:-0.02em; line-height:1.05; }
+    .reveal .cover h1::after{ display:none; }
+    .reveal .cover-subt{ font-size:21px; color:#E6E9ED; margin-top:16px; font-weight:400; line-height:1.4; max-width:94%; }
+    .reveal .cover-subt .ac{ color:var(--accent); }
+    .reveal .cover-meta{ font-size:14px; color:#9FB0BC; margin-top:20px; letter-spacing:0.02em; }
+    .reveal .cover-el{ position:absolute; left:56px; bottom:26px; font-size:11px; color:var(--subtle); font-family:var(--r-heading-font); }
+
+    /* band / statement */
+    .reveal .band{ background:var(--accent-tint); border:1px solid var(--line); border-radius:8px; padding:10px 14px; font-size:14px; color:var(--head); line-height:1.36; }
+    .reveal .band .ac{ color:var(--accent); font-weight:600; }
+    .reveal .band.teal{ background:var(--teal-bg); border-color:var(--teal); }
+    .reveal .band.teal .tl{ color:var(--teal); font-weight:600; }
+
+    /* archify svg frame */
+    .reveal .archframe{ background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 10px; display:flex; align-items:center; justify-content:center; min-height:0; overflow:hidden; }
+    .reveal .archframe img{ width:100%; height:100%; object-fit:contain; display:block; }
+
+    /* generic data table */
+    .reveal table.dt{ width:100%; border-collapse:collapse; font-size:13px; }
+    .reveal table.dt th{ font-family:var(--r-heading-font); text-align:left; padding:6px 11px; border-bottom:1px solid var(--line); color:var(--head); font-weight:700; font-size:12.5px; vertical-align:bottom; }
+    .reveal table.dt td{ padding:5px 11px; border-bottom:1px solid rgba(139,148,158,0.14); color:var(--ink); vertical-align:top; line-height:1.3; }
+    .reveal table.dt td.k{ color:var(--head); font-weight:600; }
+    .reveal table.dt tr.sum td{ color:var(--head); font-weight:700; border-top:1px solid var(--line); }
+    .reveal table.dt td .ac{ color:var(--accent); }
+
+    /* order pill (levers) */
+    .reveal .pill{ display:inline-block; font-family:var(--r-heading-font); font-weight:700; font-size:10px; letter-spacing:0.04em; padding:1px 7px; border-radius:20px; }
+    .reveal .pill.rm{ color:var(--accent); background:var(--accent-bg); }
+    .reveal .pill.cons{ color:var(--teal); background:var(--teal-bg); }
+    .reveal .pill.rep{ color:var(--purple); background:var(--purple-bg); }
+    .reveal .pill.ret{ color:var(--subtle); background:var(--light); }
+
+    /* ontology tree (slide 4) */
+    .reveal .tree{ font-size:12px; line-height:1.4; }
+    .reveal .tree .lv{ display:block; padding:2px 0 2px 0; color:var(--ink); }
+    .reveal .tree .n1{ color:var(--head); font-weight:700; }
+    .reveal .tree .n2{ padding-left:16px; color:var(--teal); font-weight:600; }
+    .reveal .tree .n3{ padding-left:32px; color:var(--ink); }
+    .reveal .tree .n4{ padding-left:48px; color:var(--subtle); font-size:11px; }
+
+    /* flag chips (outdated / cost-relevant / free) */
+    .reveal .flag{ font-size:9.5px; font-weight:700; padding:0 5px; border-radius:4px; letter-spacing:0.02em; }
+    .reveal .flag.out{ color:var(--amber); border:1px solid var(--amber); }
+    .reveal .flag.cost{ color:var(--purple); border:1px solid var(--purple); }
+    .reveal .flag.free{ color:var(--teal); border:1px solid var(--teal); }
+
+    /* risk rows */
+    .reveal .risk{ background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:7px 10px; }
+    .reveal .risk .rt{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:12.5px; }
+    .reveal .risk .rm{ font-size:11.5px; color:var(--subtle); line-height:1.26; margin-top:2px; }
+
+    /* closing */
+    .reveal .closing{ font-family:var(--r-heading-font); font-weight:800; color:var(--head); font-size:26px; line-height:1.16; letter-spacing:-0.01em; }
+    .reveal .closing .ac{ color:var(--accent); }
+
+    /* kvtable (initiative summary) */
+    .reveal table.kv{ width:100%; border-collapse:collapse; font-size:12.5px; }
+    .reveal table.kv td{ padding:5px 11px; border-bottom:1px solid rgba(139,148,158,0.14); vertical-align:top; line-height:1.3; }
+    .reveal table.kv td.key{ color:var(--accent); font-weight:700; width:34%; font-family:var(--r-heading-font); }
+    .reveal table.kv td.val{ color:var(--ink); }
+    .reveal table.kv td.val b{ color:var(--head); }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ═══════════════ 01 COVER ═══════════════ -->
+      <section class="cover">
+        <div class="cover-bg"></div>
+        <div class="cover-scrim"></div>
+        <div class="cover-wrap">
+          <div class="cover-eyebrow">EPAM · Proposal</div>
+          <div class="cover-rule"></div>
+          <h1>Trafigura software<br>estate rationalisation</h1>
+          <div class="cover-subt">From scattered inventories to funded initiatives — <span class="ac">on one evidence graph that stays with Trafigura</span></div>
+          <div class="cover-meta">EPAM · proposal presentation · October 2026</div>
+        </div>
+        <div class="cover-el">EPAM Internal · Confidential</div>
+        <aside class="notes">The integrated approach: one Estate Scanner graph in the middle, fed by deterministic plugins and reviewed AI-generated reference data; analysts and initiative owners work in Claude Cowork and the Estate Scanner UI on the same graph.</aside>
+      </section>
+
+      <!-- ═══════════════ 02 WHAT TRAFIGURA NEEDS ═══════════════ -->
+      <section data-marker="02 / 17">
+        <div class="eyebrow">The need</div>
+        <h2 class="title">The data exists, but it is <span class="ac">incomplete and scattered</span></h2>
+        <div class="stage">
+          <div class="kernel">Trafigura needs <span class="ac">one integrated view</span> — and from it, either concrete savings proposals or precise requests for the data still missing.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div style="width:62%; display:flex; flex-direction:column; gap:8px;">
+              <div class="card" style="padding:9px 13px;">
+                <div class="lbl caps" style="color:var(--accent); margin-bottom:3px;">Incomplete data</div>
+                <div class="b" style="margin:0;">AppCat was entered by hand, not maintained under ALM. Of 902 production applications, <b class="h">238</b> have no user count, <b class="h">398</b> no licensing flag, <b class="h">249</b> no IT owner <span class="src a">(AppCat)</span>. Usage and cost are not in the catalogue at all.</div>
+              </div>
+              <div class="card" style="padding:9px 13px;">
+                <div class="lbl caps" style="color:var(--accent); margin-bottom:3px;">No integrated view</div>
+                <div class="b" style="margin:0;">AppCat, Tachyon, SCCM, Defender and SolarWinds/SCOM each see one part. Nobody can answer today, from one place: who uses an application, what it costs, what depends on it, and what would replace it.</div>
+              </div>
+              <div class="card" style="padding:9px 13px;">
+                <div class="lbl caps" style="color:var(--accent); margin-bottom:3px;">Evidence — or a precise data request</div>
+                <div class="b" style="margin:0;">Per application, one of two outcomes: a proposal to cut cost (retire, consolidate, replace), or a clear statement of which data is still missing to decide, and what it would unlock.</div>
+              </div>
+              <div class="card teal" style="padding:9px 13px;">
+                <div class="lbl caps" style="color:var(--teal); margin-bottom:3px;">Driven, not only reported</div>
+                <div class="b" style="margin:0;">Savings happen only when initiatives are approved, tracked and closed — so we offer a dashboard to <b class="h">review and drive</b> initiatives, fed from the same graph.</div>
+              </div>
+            </div>
+            <div class="card accent" style="width:38%; background:var(--accent-tint);">
+              <h3 style="color:var(--accent);">What the RFP asks for</h3>
+              <ul class="blist sm">
+                <li>Remove first, consolidate second, replace third — replacements preferably AI-built in-house.</li>
+                <li>Per application: user count, technology stack, version &amp; type, functional summary, proposed treatment.</li>
+                <li>Data stays on Trafigura's network. Trafigura owns all data and findings.</li>
+                <li>AI &amp; automated tooling is scored <b class="h">twice</b>; data availability after the analysis is scored once.</li>
+              </ul>
+              <div class="cap" style="margin-top:auto; padding-top:8px; border-top:1px solid var(--line);">Data marks used throughout: <span class="src a">(AppCat)</span> 30 Sep dump · <span class="src t">(triage run)</span> 8 Oct · <span class="src m">(mock)</span> illustrative.</div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">The estate data is real but partial and siloed. The ask reduces to: one view, and from it either a saving or a precise request for what is missing — then drive the resulting initiatives to a close.</aside>
+      </section>
+
+      <!-- ═══════════════ 03 SOLUTION OVERVIEW ═══════════════ -->
+      <section data-marker="03 / 17">
+        <div class="eyebrow">Solution overview</div>
+        <h2 class="title">One graph in the middle — <span class="ac">loaded, mapped, enriched, used</span></h2>
+        <div class="stage">
+          <div class="kernel">Files are loaded as they are, mapped by <span class="ac">deterministic plugins</span>, enriched with <span class="ac">reviewed AI-generated reference data</span>, and used through the UI, Claude Cowork and exports — the graph stays the system of record.</div>
+          <div class="archframe" style="flex:1; margin-top:10px;">
+            <img src="assets/solution-overview.svg" alt="Integrated solution overview: sources and reviewed generated data load into immutable staging, deterministic plugins map them into one central Estate Scanner graph, served via MCP to the UI, Claude Cowork and exports.">
+          </div>
+          <div class="cap" style="margin-top:8px;">Pavel's column mappings for AppCat, the Tachyon server inventory and the host package list become the first three <b class="h">plugins</b>. Generated reference data (software catalogue, mock org mapping) is <b class="h">reviewed by people</b> before it is loaded, then loaded like any other source — an immutable, versioned batch.</div>
+        </div>
+        <aside class="notes">Walk left to right: staging keeps every file as delivered; plugins are ordinary testable mapping code; generated data is reviewed before load; one MCP serves the UI, Cowork and exports. Show three screens live: UI exploring one application, a dashboard, and Cowork drafting an initiative from a question.</aside>
+      </section>
+
+      <!-- ═══════════════ 04 SOFTWARE CATALOGUE ═══════════════ -->
+      <section data-marker="04 / 17">
+        <div class="eyebrow">Software catalogue</div>
+        <h2 class="title">Knowledge about products, <span class="ac">not only a list</span></h2>
+        <div class="stage">
+          <div class="kernel">The catalogue tells us what each product <span class="ac">is</span>, which versions are out of support or costly, and what it <span class="ac">should cost</span> — prices become real only when a contract is linked to actual users or devices.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div class="card" style="width:42%; padding:11px 13px;">
+              <h3>An ontology for products</h3>
+              <div class="tree" style="background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px 10px;">
+                <span class="lv n1">Runtime &amp; Middleware <span class="cap">· category</span></span>
+                <span class="lv n2">Java Runtime <span class="cap">· product type</span></span>
+                <span class="lv n3">Oracle JDK · Temurin · Corretto <span class="cap">· products</span></span>
+                <span class="lv n4">JDK 17.0.12 <span class="flag free">FREE</span> · 17.0.13+ <span class="flag cost">COST</span> · Java 8u202 <span class="flag free">FREE</span></span>
+              </div>
+              <ul class="blist sm" style="margin-top:8px;">
+                <li><b class="h">Releases carry support &amp; licence status.</b> Out-of-support → <span class="flag out">OUTDATED</span>; paid subscription → <span class="flag cost">COST-RELEVANT</span>.</li>
+                <li>Oracle JDK/JRE later releases need a subscription; <b class="tl">Temurin / Corretto</b> are free alternatives of the same product type.</li>
+              </ul>
+            </div>
+            <div style="width:58%; display:flex; flex-direction:column; gap:7px;">
+              <ul class="blist sm" style="margin:0;">
+                <li><b class="h">Capabilities &amp; alternatives.</b> Each product provides capabilities (e.g. PDF Editing, Java Runtime); products with the same capability are alternatives — the basis for consolidation and open-source switches.</li>
+                <li><b class="h">Price estimates.</b> An estimated price per unit (user, device, core) with source and date. Estimates <b class="ac">rank</b> suggestions; they do not decide.</li>
+                <li><b class="h">Contracts override estimates.</b> A price is shown only when a product is connected to an instance or user; a covering contract entitlement overrides the estimate.</li>
+                <li><b class="h">Rule: initiatives need specific contract licence prices</b> linked to the instances and users affected. Where they are missing, the system raises a data request.</li>
+              </ul>
+              <div class="band teal" style="margin-top:auto;"><b class="tl">Status of the triage today:</b> 2,439 rows classified into <b class="h">1,174 products</b>, <b class="h">421</b> of them paid, every product with a function <span class="src t">(triage run)</span>. This becomes the starting content of the catalogue.</div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">The catalogue is a knowledge base, not a spreadsheet: ontology, release-level support and licence status, capabilities for alternatives, and a price ladder that only resolves to money when a contract touches real users or devices.</aside>
+      </section>
+
+      <!-- ═══════════════ 05 MATCHING ═══════════════ -->
+      <section data-marker="05 / 17">
+        <div class="eyebrow">Matching across sources</div>
+        <h2 class="title">Embeddings, <span class="ac">not rules</span></h2>
+        <div class="stage">
+          <div class="kernel">We load data as it is and never edit it in the graph. Records are matched by <span class="ac">similarity</span>, and uncertainty is fixed at its origin — in the catalogue or in the source.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div style="width:50%; display:flex; flex-direction:column; gap:7px;">
+              <ul class="blist sm" style="margin:0;">
+                <li><b class="h">Respect the data as loaded.</b> No manually updated states in the graph. Each source is an immutable batch; corrections are made at source and re-imported, so every number is traceable to a file and a date.</li>
+                <li><b class="h">Matching with embeddings &amp; indexes.</b> Names from AppCat, Tachyon, SCCM, Defender and the host package list are embedded and compared with the catalogue; exact keys (host, user account, AppCat key) join through indexes.</li>
+                <li><b class="h">Similarity on every match.</b> Each match stores its similarity value, the method (exact key, alias, embedding) and the index version — views can filter by similarity, so weak matches are visible.</li>
+              </ul>
+            </div>
+            <div style="width:50%; display:flex; flex-direction:column; gap:7px;">
+              <div class="card accent" style="background:var(--accent-tint); padding:10px 13px;">
+                <div class="lbl caps" style="color:var(--accent); margin-bottom:4px;">No manual review loop on matches</div>
+                <div class="b" style="margin:0 0 4px;">Uncertainty is resolved one of two ways, and the fix applies to every future load:</div>
+                <ul class="blist sm" style="margin:0;">
+                  <li><b class="h">Add an alias to the catalogue</b> (e.g. a vendor's old product name) → a new catalogue version, or</li>
+                  <li><b class="h">Fix the name in the source</b> (AppCat or another) and re-import.</li>
+                </ul>
+              </div>
+              <div class="card" style="padding:10px 13px;">
+                <div class="lbl caps" style="margin-bottom:4px;">Why we replace the regex rules</div>
+                <div class="b" style="margin:0;">Regex rules need every spelling in every field of every source and break with each new source. Pavel's knowledge is kept but <b class="ac">moves into the catalogue</b>: licence traps become release attributes, vendor variants become aliases, platform dependencies become product dependencies.</div>
+              </div>
+            </div>
+          </div>
+          <div class="cap" style="margin-top:8px;">Where people <b class="h">do</b> review: generated reference data (catalogue, product tree) is reviewed before loading. Matching itself runs without manual steps.</div>
+        </div>
+        <aside class="notes">The key shift from Pavel's regex approach: matching is similarity-based and self-documenting, and we never patch the graph by hand — we fix the catalogue or the source and re-run, so the fix is durable and auditable.</aside>
+      </section>
+
+      <!-- ═══════════════ 06 REFERENCE DATA ═══════════════ -->
+      <section data-marker="06 / 17">
+        <div class="eyebrow">Reference data</div>
+        <h2 class="title">What we <span class="ac">generate</span> and what Trafigura <span class="tl">provides</span></h2>
+        <div class="stage">
+          <div class="kernel">The software catalogue can be generated from scratch with AI; the org mapping must come from Trafigura.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div class="card accent" style="width:50%; background:var(--accent-tint); padding:11px 14px;">
+              <h3 style="color:var(--accent);">Software catalogue — generated by EPAM</h3>
+              <ul class="blist sm" style="margin:0;">
+                <li>Built from scratch with AI, from Pavel's taxonomy and his <b class="h">1,174 classified products</b> <span class="src t">(triage run)</span>.</li>
+                <li>Category tree, product types, products, releases with support &amp; licence status, capabilities, alternatives, aliases, dependencies, and price estimates with source and date.</li>
+                <li><b class="h">Reviewed by EPAM analysts before loading</b>; Trafigura SMEs confirm the parts that matter most (e.g. trading &amp; risk products).</li>
+                <li>Kept current: each version is a new load batch; corrections are made in the catalogue, never in the graph.</li>
+                <li><b class="ac">Reusable</b> — EPAM's accelerator, growing with every engagement. Trafigura owns its own prices and findings.</li>
+              </ul>
+            </div>
+            <div class="card teal" style="width:50%; padding:11px 14px;">
+              <h3 style="color:var(--teal);">Org mapping — provided by Trafigura</h3>
+              <ul class="blist teal sm" style="margin:0;">
+                <li>Source: HR system or Entra ID export.</li>
+                <li>Org units (division, business line, department), locations, roles, people (pseudonymised in analysis views), and leaver status.</li>
+                <li>Needed for: target organisations of initiatives, usage per function, overlap per department, licences of leavers.</li>
+                <li><b class="h">For the PoC only:</b> a mock org mapping built on the real AppCat fields (division, business line, department, region), marked synthetic.</li>
+                <li>Functions and needed capabilities per org unit are derived with AI and reviewed before loading.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Clear split of responsibility: we bring and maintain the catalogue (and can start on day one); the org mapping is Trafigura's to provide, and until it arrives we run on a clearly-marked synthetic stand-in.</aside>
+      </section>
+
+      <!-- ═══════════════ 07 THE GRAPH MODEL ═══════════════ -->
+      <section data-marker="07 / 17">
+        <div class="eyebrow">The graph model</div>
+        <h2 class="title">Six areas, <span class="ac">one connected model</span></h2>
+        <div class="stage">
+          <div class="kernel">This is what lets us answer questions no single source can — the questions are <span class="ac">paths</span>, not tables.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div class="archframe" style="width:66%;">
+              <img src="assets/graph-model.svg" alt="Graph model overview: six connected areas — load &amp; provenance, software catalogue, organisation, estate footprint, commercials, and initiatives — with the key relationships between their entities.">
+            </div>
+            <div style="width:34%; display:flex; flex-direction:column; gap:5px; font-size:12px;">
+              <div class="b" style="margin:0;"><b class="h">1 · Load &amp; provenance</b><br>sources, load batches, staged records — every entity points to its batch.</div>
+              <div class="b" style="margin:0;"><b class="h">2 · Software catalogue</b><br>categories, types, products, releases, capabilities, aliases, prices.</div>
+              <div class="b" style="margin:0;"><b class="h">3 · Organisation</b><br>org units, functions, roles, people, locations.</div>
+              <div class="b" style="margin:0;"><b class="h">4 · Estate footprint</b><br>applications, devices, installations, services, usage &amp; call observations, matches.</div>
+              <div class="b" style="margin:0;"><b class="h">5 · Commercials</b><br>vendors, contracts, entitlements, assignments, resolved prices.</div>
+              <div class="b" style="margin:0;"><b class="h">6 · Initiatives</b><br>suggestions, initiatives, target orgs, business cases, status events, data requests, evidence.</div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Full per-area UML schemas are backup slides. The point here is connectedness: one path — org unit → person → installation → release → product → capability → alternative → price — answers a question that would be a chain of designed joins in a relational model.</aside>
+      </section>
+
+      <!-- ═══════════════ 08 WHY A GRAPH DB ═══════════════ -->
+      <section data-marker="08 / 17">
+        <div class="eyebrow">Why a graph database</div>
+        <h2 class="title">The model <span class="ac">grows</span> with every source, initiative and request</h2>
+        <div class="stage">
+          <div class="kernel">We do not know today which data structure the final answer needs — a graph lets the model grow without a schema migration.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div style="width:50%; display:flex; flex-direction:column; gap:7px;">
+              <ul class="blist sm" style="margin:0;">
+                <li><b class="h">The model keeps growing.</b> Beyond the estate, the graph holds suggestions, data requests, initiative status, prices at four levels, business cases and evidence — new entity types added during the engagement, no migration.</li>
+                <li><b class="h">The questions are paths, not tables.</b> "Which departments use a paid, out-of-support release, and is there a cheaper alternative with the same capability?" is one traversal — a designed-in-advance chain of joins in a relational model.</li>
+              </ul>
+            </div>
+            <div style="width:50%; display:flex; flex-direction:column; gap:7px;">
+              <ul class="blist sm" style="margin:0;">
+                <li><b class="h">Provenance &amp; similarity live on the links.</b> Every link carries its load batch, method and similarity — natural in a graph, hard in a flat table.</li>
+                <li><b class="h">Embeddings &amp; indexes sit next to the graph.</b> Vector search finds similar names and descriptions; traversal follows the links.</li>
+                <li><b class="h">Immutable loads, current views.</b> Each batch is kept, so Trafigura can compare any two points in time — e.g. Nitro installations before and after an initiative.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">The graph is a deliberate architectural choice for an analysis whose final shape is unknown: it absorbs new sources and new work-item types, and it carries provenance and similarity as first-class properties of every link.</aside>
+      </section>
+
+      <!-- ═══════════════ 09 SAVINGS LEVERS ═══════════════ -->
+      <section data-marker="09 / 17">
+        <div class="eyebrow">Savings levers</div>
+        <h2 class="title">One primary lever per initiative — <span class="ac">so savings stay countable</span></h2>
+        <div class="stage">
+          <div class="kernel">Every initiative has one primary lever, so savings are never counted twice — and the levers match the triage method, so Pavel's workflow and our initiatives share one language.</div>
+          <table class="dt" style="margin-top:10px;">
+            <thead><tr><th style="width:17%;">Lever</th><th style="width:60%;">What it means</th><th style="width:23%;">Trafigura's order</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Retire</td><td>Remove applications with no use or no purpose, even if renewed every year</td><td><span class="pill rm">Remove</span></td></tr>
+              <tr><td class="k">Consolidate</td><td>Merge products with the same capability into one</td><td><span class="pill cons">Consolidate</span></td></tr>
+              <tr><td class="k">Absorb</td><td>Use a function of a larger platform Trafigura already pays for</td><td><span class="pill cons">Consolidate</span></td></tr>
+              <tr><td class="k">Centralise</td><td>Replace local or regional purchases with one central service</td><td><span class="pill cons">Consolidate</span></td></tr>
+              <tr><td class="k">Right-size</td><td>Fewer seats, lower tier, reclaim licences of inactive users and leavers</td><td><span class="pill rm">Remove</span></td></tr>
+              <tr><td class="k">Renegotiate</td><td>Better terms for products that stay, timed to renewal dates</td><td><span class="pill ret">Retain &amp; optimise</span></td></tr>
+              <tr><td class="k">Switch to open source</td><td>Replace a paid product with a free one of the same product type</td><td><span class="pill rep">Replace</span></td></tr>
+              <tr><td class="k">Rebuild with AI</td><td>Build a Trafigura-owned replacement at lower cost and with more control</td><td><span class="pill rep">Replace</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="notes">Eight levers, each mapping to Trafigura's remove / consolidate / replace / retain order. The one-primary-lever rule is what keeps the savings roll-up honest and prevents double counting.</aside>
+      </section>
+
+      <!-- ═══════════════ 10 INITIATIVE REQUEST ═══════════════ -->
+      <section data-marker="10 / 17">
+        <div class="eyebrow">An initiative request</div>
+        <h2 class="title">A funded plan for named parts of the organisation — <span class="ac">not a line in a report</span></h2>
+        <div class="stage">
+          <div class="kernel">That is why we need the org mapping: a change across Trafigura cannot be driven one person at a time. All figures below <span class="src m">(mock)</span>.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div class="card" style="width:52%; padding:8px 12px;">
+              <table class="kv">
+                <tr><td class="key">Initiative</td><td class="val"><b>INI-014</b> · Consolidate PDF editing on Adobe Acrobat; retire Nitro PDF Pro; reclaim inactive Acrobat seats</td></tr>
+                <tr><td class="key">Lever</td><td class="val">Consolidate (primary); right-size as a separate line</td></tr>
+                <tr><td class="key">Target orgs</td><td class="val">Freight Ops Geneva (22), Oil Ops London (15), Credit &amp; Finance Singapore (11), Legal London (7)</td></tr>
+                <tr><td class="key">Licence saving / yr</td><td class="val"><b>€60,600</b> — Nitro contract ended; 140 Acrobat Pro seats removed. Basis: contract prices</td></tr>
+                <tr><td class="key">Transition (one-off)</td><td class="val"><b>€19,160</b> — training, material, comms, file migration, uninstall, PM</td></tr>
+                <tr><td class="key">Business case</td><td class="val">3-year net saving <b>€162,640</b>; payback <b>3.8 months</b></td></tr>
+                <tr><td class="key">Status</td><td class="val">Requested → awaiting owner approval</td></tr>
+              </table>
+            </div>
+            <div style="width:48%; display:flex; flex-direction:column; gap:6px;">
+              <ul class="blist sm" style="margin:0;">
+                <li><b class="h">Target organisations.</b> Each initiative names the org units where the change happens, how many people in each, and who leads it there — communication, training and support as a group, through line managers.</li>
+                <li><b class="h">Transition costs.</b> Training (people × hours × rate + material), file migration (from a sample scan), communication, decommissioning, PM, and parallel running where both products are paid for a while.</li>
+                <li><b class="h">Business case.</b> Licence savings from contract prices, minus transition and added run cost, over three years; payback in months.</li>
+                <li><b class="h">Built by coworkers in Claude Cowork,</b> from the graph, every figure linked to the evidence and price it uses.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">An initiative is a fundable change request with named target orgs, change leads, a plan, transition costs and a three-way business case — all drafted by a coworker from the graph. Full version is a backup slide. Every number here is mock until PoC output replaces it.</aside>
+      </section>
+
+      <!-- ═══════════════ 11 DATA REQUESTS ═══════════════ -->
+      <section data-marker="11 / 17">
+        <div class="eyebrow">Data requests</div>
+        <h2 class="title">When evidence is missing, <span class="ac">we say exactly what — and what it unlocks</span></h2>
+        <div class="stage">
+          <div class="kernel">Then Trafigura decides whether to provide it. After integration, affected suggestions are re-scored, new ones appear, and the data-coverage view shows the change.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div class="card" style="width:50%; padding:11px 13px;">
+              <h3>Each data request states</h3>
+              <ul class="blist sm" style="margin:0;">
+                <li>the gap;</li>
+                <li>the number of applications and users affected;</li>
+                <li>the suggestions and initiatives it blocks;</li>
+                <li>the new opportunities it would make visible;</li>
+                <li>what Trafigura has to provide;</li>
+                <li>the effort to integrate it (typically about <b class="h">two weeks</b>).</li>
+              </ul>
+            </div>
+            <div style="width:50%; display:flex; flex-direction:column; gap:7px;">
+              <div class="card" style="padding:10px 13px;">
+                <div class="lbl caps" style="margin-bottom:4px;">Most frequent request types</div>
+                <ul class="blist sm" style="margin:0;">
+                  <li><b class="h">Contract prices</b> for affected products — needed to trigger an initiative.</li>
+                  <li><b class="h">SSO sign-in logs</b> — SaaS usage.</li>
+                  <li><b class="h">SCCM software metering</b> — desktop usage.</li>
+                  <li><b class="h">HR leaver lists</b> — reclaimable licences.</li>
+                </ul>
+              </div>
+              <div class="band"><b class="ac">Example (backup):</b> SSO sign-in logs for SaaS usage — <b class="h">246</b> apps marked Cloud (SaaS), <b class="h">212</b> with SSO/MFA already recording sign-ins in Entra ID <span class="src a">(AppCat)</span>; unblocks 9 suggestions worth €140k–€310k/yr at estimate level <span class="src m">(mock)</span>.</div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">A data request is a first-class, scored artefact: it quantifies what is blocked and what would open up, so Trafigura can make an informed call on providing the data. This is how "data availability after the analysis" — an RFP scoring criterion — is answered.</aside>
+      </section>
+
+      <!-- ═══════════════ 12 VIEWS & OUTPUTS ═══════════════ -->
+      <section data-marker="12 / 17">
+        <div class="eyebrow">Views and outputs</div>
+        <h2 class="title">One graph, many views — <span class="ac">Excel is an export, not the system</span></h2>
+        <div class="stage">
+          <div class="kernel">All views read the same graph, so figures never differ between views, dashboards and exports.</div>
+          <div style="display:flex; gap:12px; flex:1; min-height:0; margin-top:10px;">
+            <div class="card" style="flex:1; padding:11px 13px;">
+              <h3 style="font-size:14px;">Estate Scanner UI</h3>
+              <ul class="blist sm" style="margin:0;">
+                <li>Graph explorer &amp; application 360</li>
+                <li>Catalogue browser — outdated &amp; cost-relevant releases</li>
+                <li>Capability overlap · function heatmap</li>
+                <li>Dependency map · data coverage</li>
+                <li>Match quality · load history</li>
+              </ul>
+            </div>
+            <div class="card accent" style="flex:1; padding:11px 13px; background:var(--accent-tint);">
+              <h3 style="font-size:14px; color:var(--accent);">Initiative dashboard</h3>
+              <ul class="blist sm" style="margin:0;">
+                <li>Suggestions, initiatives &amp; data requests by status, lever, owner, target org and wave</li>
+                <li>Savings split by price basis</li>
+                <li>Progress per target organisation</li>
+              </ul>
+            </div>
+            <div class="card" style="flex:1; padding:11px 13px;">
+              <h3 style="font-size:14px;">Claude Cowork</h3>
+              <ul class="blist sm" style="margin:0;">
+                <li>Questions in plain language</li>
+                <li>Drafting of initiatives &amp; data requests</li>
+                <li>Tracking of progress — all through MCP</li>
+              </ul>
+            </div>
+            <div class="card teal" style="flex:1; padding:11px 13px;">
+              <h3 style="font-size:14px; color:var(--teal);">Excel &amp; MCP export</h3>
+              <ul class="blist teal sm" style="margin:0;">
+                <li>Any view, query or initiative as an Excel workbook or structured data</li>
+                <li>For steering committees, procurement or Trafigura's own tools</li>
+                <li>The graph remains the system of record</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Four surfaces, one source of truth. The deliberate message: exports are convenience, not the record — so numbers reconcile everywhere and nothing ages into a stale spreadsheet.</aside>
+      </section>
+
+      <!-- ═══════════════ 13 DELIVERY MODE ═══════════════ -->
+      <section data-marker="13 / 17">
+        <div class="eyebrow">Delivery mode</div>
+        <h2 class="title">The graph is <span class="ac">primed before we start</span></h2>
+        <div class="stage">
+          <div class="kernel">From day one the engagement is spent on initiatives and on closing data gaps — not on standing the platform up.</div>
+          <div class="archframe" style="flex:1; max-height:415px; margin-top:10px;">
+            <img src="assets/delivery-phases.svg" alt="Four delivery phases — Prime, Mobilise, Initiative cycles, Hand over — above a single Estate Scanner graph bar that grows fuller with each phase.">
+          </div>
+          <div class="cap" style="margin-top:8px;"><b class="ac">Phase 0</b> is primed at EPAM's cost, so the panel sees its own estate — not a generic demo. From <b class="ac">Phase 2</b> each suggestion becomes an initiative (when contract prices are linked) or a data request, and the share of evidence-backed savings grows every cycle until hand-over to Trafigura.</div>
+        </div>
+        <aside class="notes">Phase 0 is the differentiator: the panel sees its own estate, not a generic demo, because we prime the graph at our cost before award. From there the work is initiatives and data gaps, tracked against the estate itself.</aside>
+      </section>
+
+      <!-- ═══════════════ 14 PRICES & COSTS ═══════════════ -->
+      <section data-marker="14 / 17">
+        <div class="eyebrow">Prices and costs</div>
+        <h2 class="title">From estimate to business case — <span class="ac">four levels of price</span></h2>
+        <div class="stage">
+          <div class="kernel">Estimates find opportunities. <span class="ac">Contract prices trigger initiatives.</span> Actual spend confirms savings.</div>
+          <table class="dt" style="margin-top:10px;">
+            <thead><tr><th style="width:16%;">Level</th><th style="width:34%;">Source</th><th style="width:34%;">Used for</th><th style="width:16%;">Shown as</th></tr></thead>
+            <tbody>
+              <tr><td class="k">1 · Estimate</td><td>Catalogue: estimated price per unit, with rationale</td><td>Ranking suggestions</td><td><span class="src t">estimate</span></td></tr>
+              <tr><td class="k">2 · List price</td><td>Catalogue: public vendor price list, with source and date</td><td>Sizing suggestions</td><td><span class="src t">list</span></td></tr>
+              <tr><td class="k">3 · Contract price</td><td>Trafigura entitlement linked to affected users or devices</td><td><b class="h">Triggering an initiative</b> and its business case</td><td><span class="src a">contract</span></td></tr>
+              <tr><td class="k">4 · Actual spend</td><td>Invoices or ledger lines</td><td>Confirming the baseline and realised saving</td><td><span class="tl">actual</span></td></tr>
+            </tbody>
+          </table>
+          <ul class="blist sm" style="margin-top:10px;">
+            <li>A higher level always replaces a lower one for the same user or device.</li>
+            <li>The savings roll-up <b class="h">never adds estimates and contract-based figures together</b> — it shows them side by side.</li>
+            <li>Every initiative carries three cost blocks: licence savings, transition costs and run-cost changes, netted in the business case.</li>
+          </ul>
+        </div>
+        <aside class="notes">The price ladder is the governance gate: a suggestion can live on an estimate, but an initiative cannot be requested until contract prices exist for every affected user and device. That rule is what keeps proposed savings defensible.</aside>
+      </section>
+
+      <!-- ═══════════════ 15 PROOF OF CONCEPT ═══════════════ -->
+      <section data-marker="15 / 17">
+        <div class="eyebrow">Proof of concept</div>
+        <h2 class="title">The full chain, <span class="ac">on Trafigura's own catalogue</span></h2>
+        <div class="stage">
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:4px;">
+            <div style="width:50%; display:flex; flex-direction:column; gap:8px;">
+              <div class="card" style="padding:10px 13px;">
+                <div class="lbl caps" style="margin-bottom:4px;">Inputs</div>
+                <div class="b" style="margin:0;">Real AppCat dump; Tachyon server inventory &amp; host package list (Pavel's run); generated software catalogue; mock org mapping.</div>
+              </div>
+              <div class="card" style="padding:10px 13px;">
+                <div class="lbl caps" style="margin-bottom:4px;">Build</div>
+                <div class="b" style="margin:0;">Staging and plugins; catalogue load; embedding matching; MCP service; Claude Cowork skills; first dashboard.</div>
+              </div>
+              <div class="card accent" style="padding:10px 13px; background:var(--accent-tint);">
+                <div class="lbl caps" style="color:var(--accent); margin-bottom:4px;">Output</div>
+                <div class="b" style="margin:0;">Suggestions per lever, one initiative request with mock contract prices, one data request.</div>
+              </div>
+            </div>
+            <div style="width:50%; display:flex; flex-direction:column; gap:8px;">
+              <div class="card teal" style="flex:1; padding:11px 13px;">
+                <h3 style="color:var(--teal);">What it proves</h3>
+                <div class="b" style="margin:0;">The method and tooling <b class="h">end to end</b>, on Trafigura's real catalogue.</div>
+              </div>
+              <div class="card" style="flex:1; padding:11px 13px; border-color:var(--amber);">
+                <h3 style="color:var(--amber);">What it does not prove</h3>
+                <div class="b" style="margin:0;">Real usage, real cost, real dependencies — those come from the full extracts in the engagement.</div>
+              </div>
+            </div>
+          </div>
+          <div class="band teal" style="margin-top:10px;"><b class="tl">Honesty by design:</b> the PoC runs on the genuine catalogue, and every figure that is not yet real is clearly marked <span class="src m">(mock)</span> until PoC output replaces it.</div>
+        </div>
+        <aside class="notes">Scope the PoC to prove the chain, not to fake the answers. The credibility comes from running on Trafigura's real catalogue while being explicit about what still needs the full data extracts.</aside>
+      </section>
+
+      <!-- ═══════════════ 16 TEAM ═══════════════ -->
+      <section data-marker="16 / 17">
+        <div class="eyebrow">Team</div>
+        <h2 class="title">A small team, <span class="ac">close to the estate</span></h2>
+        <div class="stage">
+          <div style="display:flex; gap:12px; flex:1; min-height:0; margin-top:6px; align-items:stretch;">
+            <div class="card" style="flex:1; padding:12px 14px;">
+              <h3>Roles</h3>
+              <ul class="blist sm" style="margin:0;">
+                <li>Engagement lead</li>
+                <li>Commodity-trading SME</li>
+                <li>Solution architect</li>
+                <li>Scanner engineers — plugins, matching, UI</li>
+                <li>Analysts working in Claude Cowork</li>
+                <li>Catalogue curator</li>
+              </ul>
+            </div>
+            <div class="card" style="flex:1; padding:12px 14px;">
+              <h3>Ways of working</h3>
+              <ul class="blist sm" style="margin:0;">
+                <li>Largely remote, with presence in <b class="h">London and Geneva</b> when needed.</li>
+                <li>Size and phasing to be set with the commercials.</li>
+                <li>Pavel's skills and agents run in Claude Cowork alongside our initiative skills.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Lean and senior, with commodity-trading context in the room. Deliberately sized to the analysis phase; it scales with the implementation that follows.</aside>
+      </section>
+
+      <!-- ═══════════════ 17 COMMERCIALS & NEXT STEPS ═══════════════ -->
+      <section data-marker="17 / 17">
+        <div class="eyebrow">Commercials and next steps</div>
+        <h2 class="title">Fixed price for the analysis, <span class="ac">with a gain-share option</span></h2>
+        <div class="stage">
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:6px;">
+            <div style="width:50%; display:flex; flex-direction:column; gap:8px;">
+              <div class="card" style="padding:11px 13px;">
+                <div class="lbl caps" style="margin-bottom:4px;">Commercials</div>
+                <ul class="blist sm" style="margin:0;">
+                  <li>Fixed price for the analysis phase, with a <b class="h">gain-share option</b> as discussed on 5 Oct.</li>
+                  <li>Costs broken down by area (software, labour, tools, compute) and phased over time, as the RFP asks.</li>
+                </ul>
+              </div>
+              <div class="card accent" style="padding:11px 13px; background:var(--accent-tint);">
+                <div class="lbl caps" style="color:var(--accent); margin-bottom:4px;">Next steps</div>
+                <ul class="blist sm" style="margin:0;">
+                  <li>Data samples and contract-price clearance.</li>
+                  <li>Security approval for the on-site installation.</li>
+                  <li>Named initiative owners.</li>
+                </ul>
+              </div>
+            </div>
+            <div style="width:50%; display:flex; flex-direction:column; justify-content:center;">
+              <div class="closing">One evidence graph.<br><span class="ac">Funded initiatives, not a report that ages.</span></div>
+              <div class="cap" style="margin-top:14px;">The graph, catalogue instance, views, skills, initiatives and findings belong to Trafigura — and stay on Trafigura's network.</div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Close on ownership and momentum: fixed, phased, RFP-shaped commercials; a short list of concrete next steps; and the one-line promise — a living evidence graph that produces funded initiatives and stays with Trafigura.</aside>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+  <script src="../../node_modules/reveal.js/plugin/notes/notes.js"></script>
+  <script>
+    document.querySelectorAll('.reveal .slides section[data-marker]').forEach(function (s) {
+      var m = s.dataset.marker;
+      var marker = document.createElement('div');
+      marker.className = 'marker'; marker.textContent = m; s.appendChild(marker);
+      var f = document.createElement('div');
+      f.className = 'deck-footer';
+      f.innerHTML = '<span>EPAM Internal · Confidential — Trafigura software estate rationalisation</span>' +
+                    '<span class="right">' + m + '</span>';
+      s.appendChild(f);
+    });
+    Reveal.initialize({ width: 1280, height: 720, margin: 0, center: false, hash: true, slideNumber: false, transition: 'slide', plugins: [RevealNotes] });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trafigura — from estate assessment to measurable rationalisation</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../templates/themes/epam.css">
+  <style>
+    /* ─────────────────────────────────────────────────────────────
+       Deck: Trafigura — from estate assessment to measurable rationalisation
+       12-slide customer pitch (Situation→Complication→Resolution→Value→Execution)
+       + technical / evidence appendices. EPAM Internal · Confidential.
+       COLOUR ROLES: accent (blue) = resolution / key phrase; teal = value /
+       provided / positive; amber = complication + (mock)/illustrative flags;
+       purple = execution / graph. Mock figures are ALWAYS labelled.
+       ───────────────────────────────────────────────────────────── */
+    :root{
+      --accent:#2AA3E6; --accent-bg:rgba(42,163,230,0.14); --accent-tint:rgba(42,163,230,0.06);
+      --teal:#2FD1B0; --teal-bg:rgba(47,209,176,0.12);
+      --amber:#F2B84B; --amber-bg:rgba(242,184,75,0.12);
+      --purple:#A78BFA; --purple-bg:rgba(167,139,250,0.12);
+      --bg:#0F1722; --surface:#172231; --surface2:#1B2838;
+      --subtle:#8B9AA8; --ink:#B7C4D0; --head:#EEF2F5; --line:#2A3A4C;
+      --light:rgba(255,255,255,0.05); --neutral:#6F7E8C;
+      --r-main-font-size:24px;
+    }
+    .reveal{ background:var(--bg); }
+    .reveal::after{ display:none !important; }
+    .reveal .slides section{ padding:40px 46px 36px; height:720px; box-sizing:border-box; text-align:left; color:var(--ink); background:var(--bg); }
+    .reveal .slides section[data-marker]{ display:flex; flex-direction:column; }
+    html.print-pdf .reveal .slides section[data-marker]{ padding:40px 46px 36px !important; display:flex !important; flex-direction:column !important; }
+
+    /* chrome */
+    .reveal .marker{ position:absolute; top:14px; left:46px; font-family:var(--r-heading-font); font-size:13px; color:var(--subtle); letter-spacing:0.08em; font-weight:600; }
+    .reveal .deck-footer{ position:absolute; bottom:12px; left:46px; right:46px; display:flex; gap:12px; font-size:10.5px; color:var(--subtle); letter-spacing:0.02em; font-family:var(--r-heading-font); }
+    .reveal .deck-footer .right{ margin-left:auto; }
+
+    /* eyebrow + arc marker + title */
+    .reveal .eyebrow{ font-family:var(--r-heading-font); font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:5px; display:flex; align-items:center; gap:10px; }
+    .reveal .arc{ display:inline-block; font-family:var(--r-heading-font); font-size:9.5px; font-weight:800; letter-spacing:0.14em; padding:2px 8px; border-radius:20px; }
+    .reveal .arc.situation{ color:var(--subtle); border:1px solid var(--neutral); }
+    .reveal .arc.complication{ color:var(--amber); border:1px solid var(--amber); background:var(--amber-bg); }
+    .reveal .arc.resolution{ color:var(--accent); border:1px solid var(--accent); background:var(--accent-bg); }
+    .reveal .arc.value{ color:var(--teal); border:1px solid var(--teal); background:var(--teal-bg); }
+    .reveal .arc.execution{ color:var(--purple); border:1px solid var(--purple); background:var(--purple-bg); }
+    .reveal .title{ font-family:var(--r-heading-font); font-weight:800; color:var(--head); font-size:27px; line-height:1.1; letter-spacing:-0.02em; margin:0; max-width:99%; }
+    .reveal .title .ac{ color:var(--accent); }
+    .reveal .title .tl{ color:var(--teal); }
+    .reveal .stage{ flex:1; position:relative; margin-top:10px; min-height:0; display:flex; flex-direction:column; }
+
+    /* kernel / sub statement */
+    .reveal .kernel{ background:var(--accent-tint); border-left:3px solid var(--accent); border-radius:6px; padding:8px 13px; font-size:14px; color:var(--head); line-height:1.32; }
+    .reveal .kernel .ac{ color:var(--accent); font-weight:600; }
+    .reveal .kernel.amber{ border-left-color:var(--amber); background:var(--amber-bg); }
+    .reveal .kernel.amber .ac{ color:var(--amber); }
+    .reveal .kernel.teal{ border-left-color:var(--teal); background:var(--teal-bg); }
+    .reveal .kernel.teal .ac{ color:var(--teal); }
+
+    /* takeaway line */
+    .reveal .takeaway{ margin-top:auto; padding-top:9px; font-family:var(--r-heading-font); font-size:13px; color:var(--head); font-weight:600; line-height:1.3; }
+    .reveal .takeaway::before{ content:"→  "; color:var(--accent); font-weight:800; }
+
+    /* body text */
+    .reveal .b{ font-size:14px; color:var(--ink); line-height:1.34; margin:5px 0; }
+    .reveal .lbl{ font-size:11.5px; color:var(--subtle); letter-spacing:0.02em; }
+    .reveal .lbl.caps{ text-transform:uppercase; letter-spacing:0.1em; font-weight:700; }
+    .reveal .cap{ font-size:12px; color:var(--subtle); line-height:1.32; }
+    .reveal b.h{ color:var(--head); }
+    .reveal .ac{ color:var(--accent); }
+    .reveal .tl{ color:var(--teal); }
+    .reveal .pu{ color:var(--purple); }
+    .reveal .am{ color:var(--amber); }
+
+    /* data-source + mock marks */
+    .reveal .src{ font-size:10px; font-weight:700; letter-spacing:0.02em; white-space:nowrap; }
+    .reveal .src.a{ color:var(--teal); }
+    .reveal .src.t{ color:var(--accent); }
+    .reveal .src.m{ color:var(--amber); }
+    .reveal .mockbadge{ display:inline-block; font-family:var(--r-heading-font); font-size:9.5px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); border:1px solid var(--amber); background:var(--amber-bg); border-radius:5px; padding:1px 7px; vertical-align:middle; }
+
+    /* cards */
+    .reveal .card{ background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:12px 14px; display:flex; flex-direction:column; }
+    .reveal .card h3{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:15px; margin:0 0 6px; }
+    .reveal .card.teal{ border-color:var(--teal); }
+    .reveal .card.accent{ border-color:var(--accent); }
+    .reveal .card.amber{ border-color:var(--amber); }
+    .reveal .card.purple{ border-color:var(--purple); }
+
+    /* bullet lists */
+    .reveal ul.blist{ list-style:none; margin:0; padding:0; }
+    .reveal ul.blist > li::marker{ content:""; }
+    .reveal ul.blist li{ position:relative; padding-left:15px; font-size:13px; color:var(--ink); line-height:1.3; margin:5px 0; }
+    .reveal ul.blist li::before{ content:""; position:absolute; left:0; top:7px; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+    .reveal ul.blist.teal li::before{ background:var(--teal); }
+    .reveal ul.blist.amber li::before{ background:var(--amber); }
+    .reveal ul.blist.sm li{ font-size:12px; margin:3.5px 0; line-height:1.28; }
+    .reveal ul.blist.sm li::before{ top:6px; }
+
+    /* numbered call-out circle */
+    .reveal .num{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; font-family:var(--r-heading-font); font-weight:800; font-size:13px; flex:none; }
+    .reveal .num.teal{ background:var(--teal); color:#0F1722; }
+
+    /* cover */
+    .reveal section.cover{ padding:0; overflow:hidden; }
+    .reveal .cover-bg{ position:absolute; inset:0; background:#0F1722 url('assets/cover-trafigura.png') center/cover no-repeat; }
+    .reveal .cover-scrim{ position:absolute; inset:0; background:linear-gradient(90deg, rgba(15,23,34,0.94) 0%, rgba(15,23,34,0.82) 40%, rgba(15,23,34,0.45) 68%, rgba(15,23,34,0.2) 100%); }
+    .reveal .cover-wrap{ position:absolute; left:56px; bottom:62px; width:78%; }
+    .reveal .cover-eyebrow{ font-family:var(--r-heading-font); font-size:14px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+    .reveal .cover-rule{ width:64px; height:3px; background:var(--teal); margin-bottom:20px; }
+    .reveal .cover h1{ font-family:var(--r-heading-font); font-size:48px; font-weight:800; color:#fff; margin:0; letter-spacing:-0.02em; line-height:1.06; }
+    .reveal .cover h1::after{ display:none; }
+    .reveal .cover-subt{ font-size:21px; color:#E6E9ED; margin-top:16px; font-weight:400; line-height:1.4; max-width:94%; }
+    .reveal .cover-subt .ac{ color:var(--accent); }
+    .reveal .cover-meta{ font-size:14px; color:#9FB0BC; margin-top:20px; letter-spacing:0.02em; }
+    .reveal .cover-el{ position:absolute; left:56px; bottom:26px; font-size:11px; color:var(--subtle); font-family:var(--r-heading-font); }
+
+    /* band / statement */
+    .reveal .band{ background:var(--accent-tint); border:1px solid var(--line); border-radius:8px; padding:10px 14px; font-size:14px; color:var(--head); line-height:1.36; }
+    .reveal .band .ac{ color:var(--accent); font-weight:600; }
+    .reveal .band.amber{ background:var(--amber-bg); border-color:var(--amber); }
+    .reveal .band.amber .am{ color:var(--amber); font-weight:600; }
+    .reveal .band.teal{ background:var(--teal-bg); border-color:var(--teal); }
+    .reveal .band.teal .tl{ color:var(--teal); font-weight:600; }
+
+    /* archify svg frame (used in appendices) */
+    .reveal .archframe{ background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 10px; display:flex; align-items:center; justify-content:center; min-height:0; overflow:hidden; }
+    .reveal .archframe img{ width:100%; height:100%; object-fit:contain; display:block; }
+
+    /* generic data table */
+    .reveal table.dt{ width:100%; border-collapse:collapse; font-size:13px; }
+    .reveal table.dt th{ font-family:var(--r-heading-font); text-align:left; padding:6px 11px; border-bottom:1px solid var(--line); color:var(--head); font-weight:700; font-size:12.5px; vertical-align:bottom; }
+    .reveal table.dt td{ padding:5px 11px; border-bottom:1px solid rgba(139,148,158,0.14); color:var(--ink); vertical-align:top; line-height:1.3; }
+    .reveal table.dt td.k{ color:var(--head); font-weight:600; }
+    .reveal table.dt tr.sum td{ color:var(--head); font-weight:700; border-top:1px solid var(--line); }
+    .reveal table.dt td .ac{ color:var(--accent); }
+
+    /* order / status pills */
+    .reveal .pill{ display:inline-block; font-family:var(--r-heading-font); font-weight:700; font-size:10px; letter-spacing:0.04em; padding:1px 7px; border-radius:20px; }
+    .reveal .pill.rm{ color:var(--accent); background:var(--accent-bg); }
+    .reveal .pill.cons{ color:var(--teal); background:var(--teal-bg); }
+    .reveal .pill.rep{ color:var(--purple); background:var(--purple-bg); }
+    .reveal .pill.ret{ color:var(--subtle); background:var(--light); }
+
+    /* ontology tree (appendix) */
+    .reveal .tree{ font-size:12px; line-height:1.4; }
+    .reveal .tree .lv{ display:block; padding:2px 0; }
+    .reveal .tree .n1{ color:var(--head); font-weight:700; }
+    .reveal .tree .n2{ padding-left:16px; color:var(--teal); font-weight:600; }
+    .reveal .tree .n3{ padding-left:32px; color:var(--ink); }
+    .reveal .tree .n4{ padding-left:48px; color:var(--subtle); font-size:11px; }
+    .reveal .flag{ font-size:9.5px; font-weight:700; padding:0 5px; border-radius:4px; letter-spacing:0.02em; }
+    .reveal .flag.out{ color:var(--amber); border:1px solid var(--amber); }
+    .reveal .flag.cost{ color:var(--purple); border:1px solid var(--purple); }
+    .reveal .flag.free{ color:var(--teal); border:1px solid var(--teal); }
+
+    /* risk rows / kv / closing (appendix reuse) */
+    .reveal .risk{ background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:7px 10px; }
+    .reveal .risk .rt{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:12.5px; }
+    .reveal .risk .rm{ font-size:11.5px; color:var(--subtle); line-height:1.26; margin-top:2px; }
+    .reveal table.kv{ width:100%; border-collapse:collapse; font-size:12.5px; }
+    .reveal table.kv td{ padding:5px 11px; border-bottom:1px solid rgba(139,148,158,0.14); vertical-align:top; line-height:1.3; }
+    .reveal table.kv td.key{ color:var(--accent); font-weight:700; width:34%; font-family:var(--r-heading-font); }
+    .reveal table.kv td.val b{ color:var(--head); }
+    .reveal .closing{ font-family:var(--r-heading-font); font-weight:800; color:var(--head); font-size:26px; line-height:1.16; letter-spacing:-0.01em; }
+    .reveal .closing .ac{ color:var(--accent); }
+
+    /* ── NEW: staircase (treatment hierarchy, slide 2) ── */
+    .reveal .stair{ display:flex; align-items:stretch; gap:12px; }
+    .reveal .step{ flex:1; border-radius:9px; border:1px solid var(--line); padding:13px 15px; display:flex; flex-direction:column; }
+    .reveal .step .so{ font-family:var(--r-heading-font); font-weight:800; font-size:11px; letter-spacing:0.08em; }
+    .reveal .step .st{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:17px; margin-top:4px; }
+    .reveal .step .sd{ font-size:12px; color:var(--subtle); line-height:1.3; margin-top:6px; }
+    .reveal .step.s1{ background:var(--accent-tint); border-color:var(--accent); }
+    .reveal .step.s1 .so{ color:var(--accent); }
+    .reveal .step.s2{ background:var(--teal-bg); border-color:var(--teal); }
+    .reveal .step.s2 .so{ color:var(--teal); }
+    .reveal .step.s3{ background:var(--purple-bg); border-color:var(--purple); }
+    .reveal .step.s3 .so{ color:var(--purple); }
+
+    /* ── NEW: stage-gate chain (slide 3) ── */
+    .reveal .chain{ display:flex; align-items:stretch; gap:0; }
+    .reveal .chain .st{ flex:1; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:9px 8px 10px; text-align:center; position:relative; }
+    .reveal .chain .st .cn{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:12.5px; line-height:1.18; }
+    .reveal .chain .st .cs{ font-size:10px; color:var(--subtle); margin-top:3px; line-height:1.2; }
+    .reveal .chain .arr{ align-self:center; color:var(--neutral); font-size:16px; padding:0 4px; flex:none; }
+    .reveal .chain .st.start{ border-color:var(--amber); }
+    .reveal .chain .st.end{ border-color:var(--teal); background:var(--teal-bg); }
+    .reveal .chain .st .gate{ position:absolute; top:-9px; left:50%; transform:translateX(-50%); font-family:var(--r-heading-font); font-size:8.5px; font-weight:800; letter-spacing:0.04em; color:var(--accent); background:var(--bg); border:1px solid var(--accent); border-radius:10px; padding:0 6px; white-space:nowrap; }
+    .reveal .valgrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
+    .reveal .valchip{ background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--amber); border-radius:6px; padding:6px 9px; font-size:11.5px; color:var(--ink); line-height:1.25; }
+    .reveal .valchip b{ color:var(--head); }
+
+    /* ── NEW: feedback loops (slide 4) ── */
+    .reveal .loop{ background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:10px 12px; }
+    .reveal .loop .lh{ display:flex; align-items:center; gap:8px; font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:13px; margin-bottom:8px; }
+    .reveal .loop .cyc{ display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; border:1.5px solid var(--accent); color:var(--accent); font-size:12px; }
+    .reveal .loop.l2 .cyc{ border-color:var(--teal); color:var(--teal); }
+    .reveal .loopflow{ display:flex; align-items:center; gap:6px; }
+    .reveal .ln{ flex:1; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:7px 6px; text-align:center; font-size:11px; color:var(--head); line-height:1.2; }
+    .reveal .loop.l2 .ln{ border-color:rgba(47,209,176,0.3); }
+    .reveal .la{ color:var(--neutral); font-size:14px; flex:none; }
+    .reveal .lret{ font-size:10.5px; color:var(--subtle); margin-top:6px; text-align:center; font-style:italic; }
+    .reveal .stat{ background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 10px; text-align:center; }
+    .reveal .stat .v{ font-family:var(--r-heading-font); font-weight:800; color:var(--head); font-size:22px; line-height:1; }
+    .reveal .stat .v.am{ color:var(--amber); }
+    .reveal .stat .l{ font-size:10.5px; color:var(--subtle); margin-top:4px; line-height:1.2; }
+
+    /* ── NEW: four-module map (slide 5) ── */
+    .reveal .modmap{ display:grid; grid-template-columns:1fr 1fr; gap:14px; flex:1; }
+    .reveal .mod{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; position:relative; }
+    .reveal .mod.m1{ border-top:3px solid var(--accent); }
+    .reveal .mod.m2{ border-top:3px solid var(--teal); }
+    .reveal .mod.m3{ border-top:3px solid var(--purple); }
+    .reveal .mod.m4{ border-top:3px solid var(--amber); }
+    .reveal .mod .mn{ display:flex; align-items:center; gap:10px; }
+    .reveal .mod .mnum{ font-family:var(--r-heading-font); font-weight:800; font-size:13px; color:#fff; width:24px; height:24px; border-radius:6px; display:flex; align-items:center; justify-content:center; flex:none; }
+    .reveal .mod.m1 .mnum{ background:var(--accent); } .reveal .mod.m2 .mnum{ background:var(--teal); color:#0F1722; }
+    .reveal .mod.m3 .mnum{ background:var(--purple); color:#0F1722; } .reveal .mod.m4 .mnum{ background:var(--amber); color:#0F1722; }
+    .reveal .mod .mt{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:16px; }
+    .reveal .mod .mo{ font-size:13px; color:var(--ink); line-height:1.32; margin-top:8px; }
+    .reveal .mod .mo b{ color:var(--head); }
+
+    /* ── NEW: horizontal flow (slide 6, 7) ── */
+    .reveal .flow{ display:flex; align-items:stretch; gap:6px; }
+    .reveal .fnode{ flex:1; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:10px 10px; text-align:center; display:flex; flex-direction:column; justify-content:center; }
+    .reveal .fnode .ft{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:13px; line-height:1.18; }
+    .reveal .fnode .fd{ font-size:10.5px; color:var(--subtle); line-height:1.24; margin-top:4px; }
+    .reveal .fnode.hot{ border-color:var(--accent); background:var(--accent-tint); }
+    .reveal .fa{ align-self:center; color:var(--neutral); font-size:17px; flex:none; }
+    .reveal .govband{ background:var(--purple-bg); border:1px solid var(--purple); border-radius:8px; padding:7px 13px; font-size:12.5px; color:var(--head); display:flex; align-items:center; gap:10px; }
+    .reveal .govband .gl{ font-family:var(--r-heading-font); font-weight:800; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--purple); }
+
+    /* ── NEW: split compare (slide 7) ── */
+    .reveal .split{ display:flex; gap:0; align-items:stretch; }
+    .reveal .sp{ flex:1; border:1px solid var(--line); border-radius:9px; padding:11px 13px; }
+    .reveal .sp.know{ background:var(--surface); }
+    .reveal .sp.add{ background:var(--accent-tint); border-color:var(--accent); }
+    .reveal .spmid{ align-self:center; color:var(--accent); font-size:20px; padding:0 10px; flex:none; }
+    .reveal .sp h4{ font-family:var(--r-heading-font); font-weight:700; font-size:13px; margin:0 0 6px; }
+    .reveal .sp.know h4{ color:var(--subtle); } .reveal .sp.add h4{ color:var(--accent); }
+
+    /* ── NEW: initiative workspace mockup (slide 8) ── */
+    .reveal .iw{ background:var(--surface2); border:1px solid var(--line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; flex:1; min-height:0; }
+    .reveal .iw-head{ background:var(--surface); border-bottom:1px solid var(--line); padding:9px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .reveal .iw-head .iw-id{ font-family:var(--r-heading-font); font-weight:800; color:var(--accent); font-size:14px; }
+    .reveal .iw-head .iw-ttl{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:13.5px; }
+    .reveal .iw-head .iw-meta{ display:flex; align-items:center; gap:8px; font-size:11px; color:var(--subtle); flex:none; }
+    .reveal .iw-body{ display:grid; grid-template-columns:1.15fr 1fr 0.95fr; gap:0; flex:1; min-height:0; }
+    .reveal .iw-col{ padding:10px 14px; border-right:1px solid var(--line); display:flex; flex-direction:column; gap:6px; }
+    .reveal .iw-col:last-child{ border-right:none; }
+    .reveal .iw-col .ch{ font-family:var(--r-heading-font); font-weight:800; font-size:9.5px; letter-spacing:0.09em; text-transform:uppercase; color:var(--subtle); }
+    .reveal .iw-org{ font-size:11.5px; color:var(--ink); line-height:1.25; }
+    .reveal .iw-org b{ color:var(--head); }
+    .reveal .mtask{ display:flex; align-items:center; gap:7px; font-size:11px; color:var(--ink); }
+    .reveal .mtask .dot{ width:9px; height:9px; border-radius:50%; flex:none; }
+    .reveal .mtask .dot.done{ background:var(--teal); } .reveal .mtask .dot.now{ background:var(--accent); } .reveal .mtask .dot.todo{ background:var(--neutral); }
+    .reveal .mtask .gk{ margin-left:auto; font-size:8.5px; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:9px; padding:0 5px; }
+    .reveal .econ{ display:flex; justify-content:space-between; font-size:12px; color:var(--ink); padding:2px 0; }
+    .reveal .econ b{ color:var(--head); }
+    .reveal .econ.net{ border-top:1px solid var(--line); margin-top:2px; padding-top:5px; }
+    .reveal .conf{ height:7px; border-radius:4px; background:var(--light); overflow:hidden; margin-top:3px; }
+    .reveal .conf i{ display:block; height:100%; background:var(--teal); }
+
+    /* ── NEW: control tower dashboard (slide 9) ── */
+    .reveal .ct{ background:var(--surface2); border:1px solid var(--line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; flex:1; min-height:0; }
+    .reveal .ct-head{ background:var(--surface); border-bottom:1px solid var(--line); padding:8px 14px; display:flex; align-items:center; justify-content:space-between; font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:13.5px; }
+    .reveal .ct-kpis{ display:grid; grid-template-columns:repeat(5,1fr); gap:0; border-bottom:1px solid var(--line); }
+    .reveal .kpi{ padding:9px 12px; border-right:1px solid var(--line); text-align:center; }
+    .reveal .kpi:last-child{ border-right:none; }
+    .reveal .kpi .kv{ font-family:var(--r-heading-font); font-weight:800; color:var(--head); font-size:21px; line-height:1; }
+    .reveal .kpi .kv.tl{ color:var(--teal); } .reveal .kpi .kv.am{ color:var(--amber); } .reveal .kpi .kv.ac{ color:var(--accent); }
+    .reveal .kpi .kl{ font-size:9.5px; color:var(--subtle); margin-top:4px; letter-spacing:0.04em; line-height:1.2; }
+    .reveal .ct-grid{ display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:0; flex:1; min-height:0; }
+    .reveal .ct-col{ padding:9px 14px; border-right:1px solid var(--line); display:flex; flex-direction:column; gap:5px; }
+    .reveal .ct-col:last-child{ border-right:none; }
+    .reveal .ct-col .ch{ font-family:var(--r-heading-font); font-weight:800; font-size:9.5px; letter-spacing:0.09em; text-transform:uppercase; color:var(--subtle); margin-bottom:2px; }
+    .reveal .fbar{ display:flex; align-items:center; gap:8px; font-size:11px; color:var(--ink); }
+    .reveal .fbar .bar{ height:13px; border-radius:3px; background:var(--accent); flex:none; }
+    .reveal .fbar .fn{ min-width:92px; } .reveal .fbar .fc{ color:var(--head); font-weight:700; }
+    .reveal .blk{ display:flex; align-items:flex-start; gap:7px; font-size:11px; color:var(--ink); line-height:1.24; }
+    .reveal .blk .sev{ width:8px; height:8px; border-radius:50%; margin-top:4px; flex:none; }
+    .reveal .blk .sev.hi{ background:#F2726B; } .reveal .blk .sev.md{ background:var(--amber); } .reveal .blk .sev.lo{ background:var(--neutral); }
+    .reveal .wave{ font-size:11px; color:var(--ink); }
+    .reveal .wave .wb{ height:11px; border-radius:3px; background:var(--purple); margin-top:2px; }
+
+    /* ── NEW: options chips (slide 11) ── */
+    .reveal .optchip{ background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:9px 13px; flex:1; }
+    .reveal .optchip .ot{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:13px; }
+    .reveal .optchip .od{ font-size:11.5px; color:var(--subtle); line-height:1.28; margin-top:3px; }
+    .reveal .optchip.a{ border-left:3px solid var(--teal); } .reveal .optchip.b{ border-left:3px solid var(--accent); }
+    .reveal .tbd{ color:var(--amber); font-weight:700; font-style:italic; }
+
+    /* ── NEW: screen placeholders (illustrative screens to follow) ── */
+    .reveal .shotph{ border:1.5px dashed var(--neutral); border-radius:9px; background:repeating-linear-gradient(45deg, rgba(255,255,255,0.016) 0 11px, transparent 11px 22px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; color:var(--subtle); text-align:center; padding:12px 16px; }
+    .reveal .shotph.row{ flex-direction:row; justify-content:flex-start; text-align:left; gap:14px; }
+    .reveal .shotph svg{ color:var(--subtle); opacity:0.55; flex:none; }
+    .reveal .shotph .pt{ font-family:var(--r-heading-font); font-weight:700; font-size:13px; color:var(--ink); }
+    .reveal .shotph .ps{ font-size:10.5px; color:var(--subtle); line-height:1.25; }
+    .reveal .shotph .tag{ font-size:9px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--amber); border:1px solid var(--amber); border-radius:4px; padding:1px 6px; white-space:nowrap; }
+
+    /* ES deep-dive CSS moved to talks/trafigura-estate-scanner/index.html */
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ═══════════════ 01 COVER · OPENING ═══════════════ -->
+      <section class="cover">
+        <div class="cover-bg"></div>
+        <div class="cover-scrim"></div>
+        <div class="cover-wrap">
+          <div class="cover-eyebrow">EPAM · Proposal · October 2026</div>
+          <div class="cover-rule"></div>
+          <h1>From software estate assessment<br>to measurable rationalisation</h1>
+          <div class="cover-subt">Evidence-backed decisions. Executable initiatives. <span class="ac">Benefits Trafigura can track.</span></div>
+          <div class="cover-meta">In response to the Software estate assessment &amp; optimisation RFP (28 Sep 2026)</div>
+        </div>
+        <div class="cover-el">EPAM Internal · Confidential</div>
+        <aside class="notes">One-line offer: we move Trafigura from a one-off estate assessment to measurable, repeatable rationalisation — discover what can go, understand who and what is affected, plan the change, track the savings. No feature or commercial claims on the cover.</aside>
+      </section>
+
+      <!-- ═══════════════ 02 THE REQUEST · SITUATION ═══════════════ -->
+      <section data-marker="02 / 12">
+        <div class="eyebrow">Trafigura's request <span class="arc situation">Situation</span></div>
+        <h2 class="title">The goal is clear: <span class="ac">remove complexity and cost, safely</span></h2>
+        <div class="stage">
+          <div class="kernel">Trafigura's own view of its estate: legacy and dormant tools, tactical applications, fragmented niche tools and outdated technology — carrying cost and risk. <span class="ac">Stated as Trafigura's concerns, to be tested with evidence.</span></div>
+          <div style="display:flex; gap:16px; flex:1; min-height:0; margin-top:12px;">
+            <div style="width:60%; display:flex; flex-direction:column;">
+              <div class="lbl caps" style="margin-bottom:8px;">Treatment hierarchy the RFP asks for</div>
+              <div class="stair" style="margin-top:2px;">
+                <div class="step s1"><div class="so">1 · PREFERRED</div><div class="st">Remove</div><div class="sd">Retire dormant or purposeless applications, even if renewed every year</div></div>
+                <div class="step s2"><div class="so">2 · THEN</div><div class="st">Consolidate</div><div class="sd">Merge overlapping tools; absorb into platforms already paid for</div></div>
+                <div class="step s3"><div class="so">3 · ONLY IF JUSTIFIED</div><div class="st">Replace</div><div class="sd">Prefer Trafigura-owned, AI-built replacements where appropriate</div></div>
+              </div>
+              <div class="cap" style="margin-top:8px;">Delivered through <b class="h">automated assessment</b>, <b class="h">human validation</b>, and <b class="h">rationalisation delivery options</b> — on Trafigura's network, data and findings owned by Trafigura.</div>
+            </div>
+            <div class="card accent" style="width:40%; background:var(--accent-tint);">
+              <h3 style="color:var(--accent);">Outputs Trafigura wants</h3>
+              <ul class="blist sm">
+                <li><b class="h">Application assessment</b> — name, type/stack, version, user count, functional summary.</li>
+                <li><b class="h">Recommended disposition</b> — remove, consolidate or replace, with target solution.</li>
+                <li><b class="h">Delivery options</b> — approach, timeline and sequencing to achieve it.</li>
+                <li><b class="h">Transparent economics</b> — costs itemised and phased over time.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway">What Trafigura asked us to accomplish — and the order in which it wants it done.</div>
+        </div>
+        <aside class="notes">Mirror the RFP's mandate and desired outputs. Frame the estate problems as Trafigura's expressed concerns/hypotheses, not facts we have independently proven. The treatment order — remove, then consolidate, then justified replacement — is the spine of everything that follows. Bridge to slide 3: the treatments are clear; safely achieving them takes more than discovering candidates.</aside>
+      </section>
+
+      <!-- ═══════════════ 03 WHY IDENTIFICATION ISN'T ENOUGH · COMPLICATION ═══════════════ -->
+      <section data-marker="03 / 12">
+        <div class="eyebrow">The decision-to-change gap <span class="arc complication">Complication</span></div>
+        <h2 class="title">Finding an opportunity is only the <span class="am">first step</span> toward savings</h2>
+        <div class="stage">
+          <div class="kernel amber">A product overlap or a dormant installation is <span class="am">not yet a decommissioning instruction</span>. Between a candidate and a confirmed saving sit people, dependencies, cost and a decision owner.</div>
+          <div class="lbl caps" style="margin:14px 0 14px;">From candidate to realised benefit — with human approval gates</div>
+          <div class="chain">
+            <div class="st start"><div class="cn">Candidate</div><div class="cs">overlap or dormant signal</div></div>
+            <div class="arr">→</div>
+            <div class="st"><div class="gate">VALIDATE</div><div class="cn">Validated opportunity</div><div class="cs">use · equivalence · impact</div></div>
+            <div class="arr">→</div>
+            <div class="st"><div class="cn">Business case</div><div class="cs">entitlement · cost · transition</div></div>
+            <div class="arr">→</div>
+            <div class="st"><div class="gate">APPROVE</div><div class="cn">Approved initiative</div><div class="cs">owner signs off</div></div>
+            <div class="arr">→</div>
+            <div class="st"><div class="cn">Rollout</div><div class="cs">migrate users · decommission</div></div>
+            <div class="arr">→</div>
+            <div class="st end"><div class="gate">CONFIRM</div><div class="cn">Realised benefit</div><div class="cs">actual spend changes</div></div>
+          </div>
+          <div class="lbl caps" style="margin:16px 0 8px;">Each candidate must survive seven questions before it becomes a saving</div>
+          <div class="valgrid">
+            <div class="valchip"><b>Actual use</b> — is it really used, by whom?</div>
+            <div class="valchip"><b>Functional equivalence</b> — can the alternative do the job?</div>
+            <div class="valchip"><b>People &amp; organisations</b> — who is affected, where?</div>
+            <div class="valchip"><b>Dependencies &amp; risk</b> — what breaks if it goes?</div>
+            <div class="valchip"><b>Transition effort</b> — migration, data, training cost?</div>
+            <div class="valchip"><b>Entitlement &amp; cost</b> — what does the contract actually say?</div>
+            <div class="valchip"><b>Decision ownership</b> — who can approve the change?</div>
+            <div class="valchip" style="border-left-color:var(--teal);"><b class="tl">Only then</b> — a recommendation is not yet a saving.</div>
+          </div>
+          <div class="takeaway">Why a found candidate does not deliver savings on its own — the work is closing the gap to an approved, executed change.</div>
+        </div>
+        <aside class="notes">Home of principle #1: "A recommendation is not yet a saving" — reprised only in the closing line. This slide owns the initiative lifecycle with its gates; it deliberately excludes the data-completeness statistics (slide 4), the detailed initiative card (8) and the portfolio dashboard (9). Bridge to 4: even a well-defined decision process cannot proceed without sufficient evidence — and that evidence arrives over time.</aside>
+      </section>
+
+      <!-- ═══════════════ 04 EVOLVING EVIDENCE · COMPLICATION ═══════════════ -->
+      <section data-marker="04 / 12">
+        <div class="eyebrow">An evolving evidence problem <span class="arc complication">Complication</span></div>
+        <h2 class="title">The evidence is incomplete today — and <span class="am">new evidence reveals new opportunities</span></h2>
+        <div class="stage">
+          <div class="kernel amber">AppCat exists, but misses facts that decisions depend on. More evidence can <span class="am">confirm, disqualify or newly expose</span> an opportunity — so analysis has to run in cycles, not once.</div>
+          <div style="display:flex; gap:16px; flex:1; min-height:0; margin-top:12px;">
+            <div style="width:33%; display:flex; flex-direction:column;">
+              <div class="lbl caps" style="margin-bottom:8px;">What AppCat does not tell us <span class="src a">(AppCat, 30 Sep)</span></div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; flex:1;">
+                <div class="stat"><div class="v">902</div><div class="l">production applications</div></div>
+                <div class="stat"><div class="v am">238</div><div class="l">missing user count</div></div>
+                <div class="stat"><div class="v am">398</div><div class="l">missing licensing flag</div></div>
+                <div class="stat"><div class="v am">249</div><div class="l">missing IT owner</div></div>
+              </div>
+              <div class="cap" style="margin-top:8px;">Usage, cost and dependencies are not in the catalogue at all; they live in other systems.</div>
+            </div>
+            <div style="width:67%; display:flex; flex-direction:column; gap:10px;">
+              <div class="loop">
+                <div class="lh"><span class="cyc">⟳</span> Loop 1 · Close the knowledge gap</div>
+                <div class="loopflow">
+                  <div class="ln">Identify a data gap</div><div class="la">→</div>
+                  <div class="ln">Request / ingest the data</div><div class="la">→</div>
+                  <div class="ln">Re-assess the opportunity</div>
+                </div>
+                <div class="lret">↻ repeats as permissions allow more sources (usage, HR, contracts, SSO, metering)</div>
+              </div>
+              <div class="loop l2">
+                <div class="lh"><span class="cyc">⟳</span> Loop 2 · Learn from execution</div>
+                <div class="loopflow">
+                  <div class="ln">Plan / execute a change</div><div class="la">→</div>
+                  <div class="ln">Validate the outcome</div><div class="la">→</div>
+                  <div class="ln">Update the evidence</div>
+                </div>
+                <div class="lret">↻ realised results feed back and re-score the remaining opportunities</div>
+              </div>
+            </div>
+          </div>
+          <div class="band amber" style="margin-top:12px;"><span class="am">A static report captures a moment;</span> a governed evidence pipeline supports successive decision cycles.</div>
+          <div class="takeaway">Why one round of evidence is not enough — and why every gap should lead to a purposeful request, not a guessed answer.</div>
+        </div>
+        <aside class="notes">Home of principle #2: "Every data gap should lead to a purposeful request — not a guessed answer." This slide owns the evidence-iteration axis; it excludes ingestion architecture (6), the external catalogue (7) and the initiative-stage gates (3). The two loops are the only feedback-loop diagram in the main deck. Bridge to 5: these two complications call for a shared mechanism for trusted information, enrichment, initiative planning and oversight.</aside>
+      </section>
+
+      <!-- ═══════════════ 05 THE RESPONSE · RESOLUTION / SYNTHESIS ═══════════════ -->
+      <section data-marker="05 / 12">
+        <div class="eyebrow">The response in one view <span class="arc resolution">Resolution</span></div>
+        <h2 class="title">We connect <span class="ac">intelligence, enrichment, planning and oversight</span></h2>
+        <div class="stage">
+          <div class="kernel">Four complementary capabilities turn a scattered estate into evidence-backed, executable and tracked change. <span class="ac">Each is explained on the slides that follow.</span></div>
+          <div class="modmap" style="margin-top:12px;">
+            <div class="mod m1">
+              <div class="mn"><span class="mnum">1</span><span class="mt">Trusted Estate Intelligence</span></div>
+              <div class="mo">Collects and links evidence with quality, confidence and provenance — <b>one reconciled, traceable view of the estate.</b></div>
+            </div>
+            <div class="mod m2">
+              <div class="mn"><span class="mnum">2</span><span class="mt">AI-Generated Knowledge Enrichment</span></div>
+              <div class="mo">EPAM-curated software-product knowledge expands what internal inventories say — <b>know what each product is, costs and can be replaced by.</b></div>
+            </div>
+            <div class="mod m3">
+              <div class="mn"><span class="mnum">3</span><span class="mt">Rationalisation Workspace</span></div>
+              <div class="mo">Recommendations become initiatives with business cases, impacts, plans, owners and approvals — <b>turn opportunities into executable, owned change.</b></div>
+            </div>
+            <div class="mod m4">
+              <div class="mn"><span class="mnum">4</span><span class="mt">Initiative Control Tower</span></div>
+              <div class="mo">Monitors status, blockers, evidence requests, expected vs realised benefit and new waves — <b>track benefit from proposal to realised saving.</b></div>
+            </div>
+          </div>
+          <div class="takeaway">What EPAM is proposing, at a glance — four capabilities, one outcome each.</div>
+        </div>
+        <aside class="notes">The only intentional high-level summary. Name the four modules with one outcome each — do NOT explain their internals, draw a process loop (that belongs to slide 4) or a technology architecture. Bridge to 6→7: first connect Trafigura-owned observations, then add EPAM-created reference knowledge; never blur the two.</aside>
+      </section>
+
+      <!-- ═══════════════ 06 PERSISTENT EVIDENCE · RESOLUTION / HOW ═══════════════ -->
+      <section data-marker="06 / 12">
+        <div class="eyebrow">Trusted Estate Intelligence <span class="arc resolution">Resolution</span></div>
+        <h2 class="title">A governed estate evidence base makes decisions <span class="ac">traceable and repeatable</span></h2>
+        <div class="stage">
+          <div class="kernel">Trafigura's own data, made trustworthy: collected with conventional, testable methods, kept with its source lineage, and matched across systems with confidence.</div>
+          <div class="lbl caps" style="margin:14px 0 10px;">From source systems to reusable, governed evidence</div>
+          <div class="flow">
+            <div class="fnode"><div class="ft">Source systems</div><div class="fd">AppCat, then approved Tachyon · SCCM · Defender · SolarWinds/SCOM; later HR, usage, contracts, SSO</div></div>
+            <div class="fa">→</div>
+            <div class="fnode"><div class="ft">Validated ingestion &amp; provenance</div><div class="fd">conventional mapping; source batches preserved; every value traceable</div></div>
+            <div class="fa">→</div>
+            <div class="fnode hot"><div class="ft">Connected estate evidence</div><div class="fd">matched across sources with confidence; ambiguity routed for review</div></div>
+            <div class="fa">→</div>
+            <div class="fnode"><div class="ft">Analyst · agent · workspace access</div><div class="fd">one reconciled view behind every recommendation</div></div>
+          </div>
+          <div class="govband" style="margin-top:12px;"><span class="gl">Governance</span> confidence &amp; provenance on every fact · exceptions routed to humans · source batches re-runnable before each decision cycle</div>
+          <div style="display:flex; gap:14px; margin-top:12px;">
+            <div style="flex:1.05; display:flex; flex-direction:column; gap:9px;">
+              <div class="card" style="padding:9px 13px;">
+                <div class="b" style="margin:0;"><b class="h">Conventional and testable.</b> Collection and mapping is ordinary, auditable engineering — not a black box. Existing mappings and analytical skills are reused, not discarded.</div>
+              </div>
+              <div class="card" style="padding:9px 13px;">
+                <div class="b" style="margin:0;"><b class="h">Carries the RFP inventory fields.</b> The application-360 output holds name, type/stack, version, user count and functional summary <span class="cap">(full field list in the appendix)</span>.</div>
+              </div>
+            </div>
+            <div class="shotph" style="flex:1; min-height:132px;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 20.5h8M12 17.5v3"/></svg>
+              <div class="pt">Estate Scanner — Application 360</div>
+              <div class="ps">one application · sources, RFP fields &amp; confidence</div>
+              <div class="tag">Screen to follow</div>
+            </div>
+          </div>
+          <div class="takeaway">How Trafigura's internal evidence becomes trustworthy and reusable — the shared estate model is the enabler, not the headline.</div>
+        </div>
+        <aside class="notes">Customer terminology: "governed evidence base" — the Estate Scanner graph and its mechanics live in appendices A/D. This slide owns customer-source ingestion, identity resolution, lineage, confidence, exceptions and governance; it excludes EPAM's generated product knowledge (7), business-case planning (8) and the gap-management loop (4).</aside>
+      </section>
+
+      <!-- ═══════════════ 07 EPAM ENRICHMENT · RESOLUTION / DIFFERENTIATOR ═══════════════ -->
+      <section data-marker="07 / 12">
+        <div class="eyebrow">AI-Generated Knowledge Enrichment <span class="arc resolution">Resolution</span></div>
+        <h2 class="title">We enrich Trafigura's inventories with <span class="ac">AI-generated, expert-reviewed</span> product intelligence</h2>
+        <div class="stage">
+          <div class="kernel">EPAM brings reference knowledge Trafigura's inventories do not contain — generated with AI, grounded in sources and curated by people before use.</div>
+          <div class="split" style="margin-top:12px;">
+            <div class="sp know">
+              <h4>What Trafigura knows</h4>
+              <ul class="blist sm" style="margin:0;"><li>Application names &amp; metadata</li><li>Owners (where recorded)</li><li>Installed / catalogued entries</li></ul>
+            </div>
+            <div class="spmid">＋</div>
+            <div class="sp add">
+              <h4>What EPAM's catalogue adds</h4>
+              <ul class="blist sm" style="margin:0;"><li>Product family/type, releases &amp; aliases, capabilities</li><li>Support lifecycle &amp; licence characteristics, dependencies</li><li>Possible substitutes &amp; <b class="h">indicative</b> prices, with source &amp; as-of date</li></ul>
+            </div>
+            <div class="spmid">→</div>
+            <div class="sp" style="background:var(--teal-bg); border-color:var(--teal);">
+              <h4 style="color:var(--teal);">New decision opportunities</h4>
+              <ul class="blist teal sm" style="margin:0;"><li>Out-of-support or cost-relevant releases</li><li>Free / lower-cost equivalents</li><li>Consolidation candidates by capability</li></ul>
+            </div>
+          </div>
+          <div class="lbl caps" style="margin:14px 0 8px;">Worked example — Java, from observation to a reviewed recommendation</div>
+          <div class="chain">
+            <div class="st start"><div class="cn">Observed Java install &amp; version</div></div>
+            <div class="arr">→</div>
+            <div class="st"><div class="cn">Product / release association</div></div>
+            <div class="arr">→</div>
+            <div class="st"><div class="cn">Support &amp; licence check</div></div>
+            <div class="arr">→</div>
+            <div class="st"><div class="cn">Possible supported alternative</div></div>
+            <div class="arr">→</div>
+            <div class="st end"><div class="gate">REVIEW</div><div class="cn">Targeted validation / recommendation</div></div>
+          </div>
+          <div class="band" style="margin-top:12px; font-size:12.5px;">Triage classified <b class="h">2,439 rows → 1,174 products; 421 labelled paid</b> <span class="src t">(triage run, 8 Oct; classification pending review)</span>. A generated price <span class="am">never</span> substitutes for a contract entitlement, and technical/licensing assertions are reviewed before they drive a decision.</div>
+          <div class="shotph row" style="margin-top:12px; min-height:92px;">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 20.5h8M12 17.5v3M2.5 8h19"/></svg>
+            <div><div class="pt">Estate Scanner — Catalogue browser</div><div class="ps">product → releases with support/licence flags → alternatives</div></div>
+            <div class="tag" style="margin-left:auto;">Screen to follow</div>
+          </div>
+          <div class="takeaway">The new knowledge EPAM brings — and why it is treated as reviewable reference data, not fact.</div>
+        </div>
+        <aside class="notes">Owns the external, expert-curated catalogue and the Java example. Excludes inventory-integration mechanics (6), initiative rollouts/savings maths (8) and the product schema detail (appendix B). Avoid definitive Oracle pricing claims without contract and entitlement verification.</aside>
+      </section>
+
+      <!-- ═══════════════ 08 RATIONALISATION WORKSPACE · RESOLUTION / WORK ═══════════════ -->
+      <section data-marker="08 / 12">
+        <div class="eyebrow">Rationalisation Workspace <span class="arc resolution">Resolution</span> <span class="mockbadge">Illustrative · all figures mock</span></div>
+        <h2 class="title">Each opportunity becomes an initiative people can <span class="ac">actually execute</span></h2>
+        <div class="stage">
+          <div class="iw" style="margin-top:8px;">
+            <div class="iw-head">
+              <div><span class="iw-id">INI-014</span>&nbsp; <span class="iw-ttl">Consolidate PDF editing on Adobe Acrobat · retire Nitro PDF Pro</span></div>
+              <div class="iw-meta"><span class="pill cons">Consolidate</span><span>Owner: IT Workplace lead</span><span style="color:var(--amber);">Status: Requested → awaiting approval</span></div>
+            </div>
+            <div class="iw-body">
+              <div class="iw-col">
+                <div class="ch">Affected organisations &amp; user migration</div>
+                <div class="iw-org"><b>Freight Ops Geneva</b> 22 · <b>Oil Ops London</b> 15 · <b>Credit &amp; Finance Singapore</b> 11 · <b>Legal London</b> 7</div>
+                <div class="mtask"><span class="dot done"></span>Communicate change to each function<span class="gk">done</span></div>
+                <div class="mtask"><span class="dot now"></span>Train users on Acrobat equivalents<span class="gk">gate</span></div>
+                <div class="mtask"><span class="dot todo"></span>Migrate Nitro-specific files &amp; forms</div>
+                <div class="mtask"><span class="dot todo"></span>Reassign licences from inactive pool</div>
+                <div class="mtask"><span class="dot todo"></span>Uninstall Nitro · confirm zero installs<span class="gk">gate</span></div>
+              </div>
+              <div class="iw-col">
+                <div class="ch">Dependencies, risk &amp; schedule</div>
+                <div class="iw-org"><b class="h">Dependencies:</b> shared-drive forms &amp; batch-OCR profiles in Freight Ops.</div>
+                <div class="iw-org"><b class="h">Risk / rollback:</b> keep Nitro licensed until renewal; re-image on exception.</div>
+                <div class="iw-org"><b class="h">Treatment &amp; solution:</b> retire Nitro; standardise on Acrobat Pro + Reader.</div>
+                <div class="iw-org"><b class="h">Waves:</b> <span class="pill rep" style="background:var(--purple-bg);">W1 Geneva</span> <span class="pill rep" style="background:var(--purple-bg);">W2 London</span> <span class="pill rep" style="background:var(--purple-bg);">W3 APAC</span></div>
+                <div class="iw-org"><b class="h">Approvers:</b> IT Workplace lead → Procurement.</div>
+              </div>
+              <div class="iw-col">
+                <div class="ch">Economics &amp; evidence <span class="src m">(mock)</span></div>
+                <div class="econ"><span>Licence saving / yr</span><b>€60,600</b></div>
+                <div class="econ"><span>Transition (one-off)</span><b>€19,160</b></div>
+                <div class="econ net"><span>3-yr net saving</span><b class="tl">€162,640</b></div>
+                <div class="econ"><span>Payback</span><b>3.8 months</b></div>
+                <div class="econ"><span>Benefit basis</span><b>contract prices</b></div>
+                <div style="margin-top:6px;"><div class="lbl" style="font-size:10px;">Evidence confidence — usage &amp; entitlement linked</div><div class="conf"><i style="width:72%;"></i></div></div>
+                <div class="cap" style="margin-top:4px;">Non-financial: one PDF tool to support &amp; patch; fewer vendors.</div>
+              </div>
+            </div>
+          </div>
+          <div class="shotph row" style="margin-top:10px; min-height:66px;">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-4 3z"/></svg>
+            <div><div class="pt">Claude Cowork — drafted from a question</div><div class="ps">"Which Consolidate candidates have contract prices?" → overlap table → this initiative</div></div>
+            <div class="tag" style="margin-left:auto;">Screen to follow</div>
+          </div>
+          <div class="takeaway">What an actionable initiative looks like — people migrated off the old tool, with owner, plan, risk, economics and evidence in one place. All figures mock.</div>
+        </div>
+        <aside class="notes">Owns the single-initiative view: treatment + target solution, affected users/functions, user-migration (off the application, not employment), dependencies, risk/rollback, economics, qualitative benefits, owner/approvers, waves, evidence and approval status. Excludes portfolio summaries and realised-benefit dashboards (9) and how opportunities were discovered (4, 7). Every number is illustrative.</aside>
+      </section>
+
+      <!-- ═══════════════ 09 CONTROL TOWER · RESOLUTION / GOVERN ═══════════════ -->
+      <section data-marker="09 / 12">
+        <div class="eyebrow">Initiative Control Tower <span class="arc resolution">Resolution</span> <span class="mockbadge">Proposed UI · illustrative · mock data</span></div>
+        <h2 class="title">Track the journey from proposal to <span class="ac">approved change and realised benefit</span></h2>
+        <div class="stage">
+          <div class="ct" style="margin-top:8px;">
+            <div class="ct-head"><span>Initiative portfolio — status, benefit &amp; blockers</span><span class="cap">forecast is contract-backed; realised is confirmed from actual spend</span></div>
+            <div class="ct-kpis">
+              <div class="kpi"><div class="kv">148</div><div class="kl">OPPORTUNITIES</div></div>
+              <div class="kpi"><div class="kv ac">37</div><div class="kl">VALIDATED CASES</div></div>
+              <div class="kpi"><div class="kv ac">12</div><div class="kl">APPROVED INITIATIVES</div></div>
+              <div class="kpi"><div class="kv am">7</div><div class="kl">IN FLIGHT</div></div>
+              <div class="kpi"><div class="kv tl">€0</div><div class="kl">REALISED (NONE YET CONFIRMED)</div></div>
+            </div>
+            <div class="ct-grid">
+              <div class="ct-col">
+                <div class="ch">Approval funnel</div>
+                <div class="fbar"><span class="fn">Opportunities</span><span class="bar" style="width:150px;"></span><span class="fc">148</span></div>
+                <div class="fbar"><span class="fn">Validated</span><span class="bar" style="width:92px;"></span><span class="fc">37</span></div>
+                <div class="fbar"><span class="fn">Business case</span><span class="bar" style="width:60px;"></span><span class="fc">21</span></div>
+                <div class="fbar"><span class="fn">Approved</span><span class="bar" style="width:40px;"></span><span class="fc">12</span></div>
+                <div class="fbar"><span class="fn">In flight</span><span class="bar" style="width:24px; background:var(--amber);"></span><span class="fc">7</span></div>
+                <div class="fbar"><span class="fn">Realised</span><span class="bar" style="width:4px; background:var(--teal);"></span><span class="fc">0</span></div>
+              </div>
+              <div class="ct-col">
+                <div class="ch">Blockers &amp; decisions due</div>
+                <div class="blk"><span class="sev hi"></span>Contract prices missing for 3 approved cases — data request raised</div>
+                <div class="blk"><span class="sev md"></span>Dependency check pending for 2 retirements</div>
+                <div class="blk"><span class="sev md"></span>Owner approval due this week for 2 initiatives</div>
+                <div class="blk"><span class="sev lo"></span>SSO sign-in logs requested to re-score 9 SaaS opportunities</div>
+                <div class="cap" style="margin-top:4px;">New evidence re-scores hypotheses; it never silently changes an approved business case.</div>
+              </div>
+              <div class="ct-col">
+                <div class="ch">By wave</div>
+                <div class="wave">Wave 1 · Quick retirements<div class="wb" style="width:70%;"></div></div>
+                <div class="wave">Wave 2 · Consolidations<div class="wb" style="width:48%;"></div></div>
+                <div class="wave">Wave 3 · Justified replacements<div class="wb" style="width:28%;"></div></div>
+                <div class="ch" style="margin-top:8px;">Approval &amp; change history</div>
+                <div class="cap">Every status change, approval and re-score is logged for audit.</div>
+              </div>
+            </div>
+          </div>
+          <div class="takeaway">How a portfolio of initiatives is governed and measured — forecast vs realised, blockers and decisions, never shown as a live production system.</div>
+        </div>
+        <aside class="notes">Owns the cross-initiative/portfolio view after initiatives are defined. Excludes the single-initiative plan and cost model (8), the EPAM engagement phases (10) and the data-request mechanism rationale (4). Realised savings deliberately shown as €0 confirmed to reinforce that recommended ≠ realised. Clearly a proposed, illustrative UI with mock data.</aside>
+      </section>
+
+      <!-- ═══════════════ 10 DELIVERY JOURNEY · EXECUTION ═══════════════ -->
+      <section data-marker="10 / 12">
+        <div class="eyebrow">How EPAM delivers <span class="arc execution">Execution</span></div>
+        <h2 class="title">Start with available evidence; <span class="pu">deepen the analysis in focused cycles</span></h2>
+        <div class="stage">
+          <div class="kernel">We collect evidence with conventional, controlled mechanisms; curate it into a traceable shared model; and apply AI skills and agents to investigate, enrich and propose actions — <span class="ac">humans validate and approve throughout.</span></div>
+          <div style="display:flex; gap:8px; margin-top:12px; align-items:stretch;">
+            <div class="card" style="flex:1; padding:10px 12px;"><div class="lbl caps ac" style="margin-bottom:3px;">Phase 0 · Prepare</div><div class="b" style="margin:0; font-size:12px;">Demo on authorised materials. <span class="cap">Gate: scope &amp; access agreed.</span></div></div>
+            <div class="fa" style="align-self:center;">→</div>
+            <div class="card" style="flex:1; padding:10px 12px;"><div class="lbl caps ac" style="margin-bottom:3px;">Phase 1 · Mobilise</div><div class="b" style="margin:0; font-size:12px;">Approved in-network tooling &amp; data. <span class="cap">Gate: security approval.</span></div></div>
+            <div class="fa" style="align-self:center;">→</div>
+            <div class="card" style="flex:1; padding:10px 12px;"><div class="lbl caps ac" style="margin-bottom:3px;">Phase 2 · Assess &amp; iterate</div><div class="b" style="margin:0; font-size:12px;">Initiatives + targeted data requests. <span class="cap">Gate: validated cases.</span></div></div>
+            <div class="fa" style="align-self:center;">→</div>
+            <div class="card" style="flex:1; padding:10px 12px;"><div class="lbl caps ac" style="margin-bottom:3px;">Phase 3 · Deliver</div><div class="b" style="margin:0; font-size:12px;">Portfolio, ranked roadmap, commercials, handover. <span class="cap">Gate: acceptance.</span></div></div>
+            <div class="fa" style="align-self:center;">→</div>
+            <div class="card purple" style="flex:1; padding:10px 12px; border-style:dashed; background:var(--purple-bg);"><div class="lbl caps pu" style="margin-bottom:3px;">Phase 4 · Optional</div><div class="b" style="margin:0; font-size:12px;">Execution / ongoing iteration. <span class="cap">Separate scope &amp; award.</span></div></div>
+          </div>
+          <div style="margin-top:16px;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;"><span class="lbl caps" style="width:160px; color:var(--accent);">Evidence grows</span><div style="flex:1; height:12px; border-radius:6px; background:linear-gradient(90deg, rgba(42,163,230,0.2), var(--accent));"></div></div>
+            <div style="display:flex; align-items:center; gap:10px;"><span class="lbl caps" style="width:160px; color:var(--teal);">Initiative maturity grows</span><div style="flex:1; height:12px; border-radius:6px; background:linear-gradient(90deg, rgba(47,209,176,0.2), var(--teal));"></div></div>
+          </div>
+          <div class="takeaway">EPAM's delivery stages, outputs and gates — mapped to the RFP's assessment → analysis → delivery-options structure, with execution kept as a separate, optional award.</div>
+        </div>
+        <aside class="notes">Owns the supplier delivery plan: stages, outputs, acceptance gates, access/security dependencies and the optional-execution boundary. Excludes the customer initiative lifecycle (3), product features (6–9) and pricing/comparison (11–12). Do NOT imply week-2 savings or guaranteed completion before actual contracts, source access and approvals exist.</aside>
+      </section>
+
+      <!-- ═══════════════ 11 WHY THIS APPROACH · VALUE ═══════════════ -->
+      <section data-marker="11 / 12">
+        <div class="eyebrow">Why this approach · ownership <span class="arc value">Value</span></div>
+        <h2 class="title">Designed for a programme — <span class="tl">not just a one-off snapshot</span></h2>
+        <div class="stage">
+          <div class="kernel teal">Both options use valuable AI skills. The question is whether Trafigura wants a point-in-time diagnostic or a capability it can keep using as the estate changes — a deliberate, commercially transparent choice.</div>
+          <table class="dt" style="margin-top:12px;">
+            <thead><tr><th style="width:24%;">Dimension</th><th style="width:38%;">One-off diagnostic</th><th style="width:38%;">Persistent capability</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Shape</td><td>Loaders · Excel · prompts/agents · point-in-time report</td><td>Governed data · repeatable enrichment · workspace · control tower</td></tr>
+              <tr><td class="k">Re-analysis</td><td>Reconcile the estate again each time</td><td>Evidence persists; decisions build on prior cycles</td></tr>
+              <tr><td class="k">Initiatives</td><td>Recommendations handed over as a document</td><td>Owned, tracked initiatives through to realised benefit</td></tr>
+              <tr><td class="k">Follow-up waves</td><td>New engagement to repeat</td><td>Next wave starts from the live evidence base</td></tr>
+              <tr><td class="k">Cost &amp; footprint</td><td><b class="h">Lower</b> setup &amp; governance; fits a bounded assessment</td><td><b class="h">More</b> setup &amp; governance, in exchange for reuse &amp; traceability</td></tr>
+            </tbody>
+          </table>
+          <div style="display:flex; gap:12px; margin-top:12px;">
+            <div class="optchip a"><div class="ot">Option A · Bounded assessment</div><div class="od">Lower-footprint diagnostic and recommendations for a one-off decision.</div></div>
+            <div class="optchip b"><div class="ot">Option B · Assessment + reusable capability</div><div class="od">The above, plus a governed evidence base, workspace and control tower for ongoing waves.</div></div>
+          </div>
+          <div class="cap" style="margin-top:10px;">Trafigura retains its data, findings, evidence and agreed engagement deliverables. EPAM's pre-existing tooling remains supplier-owned and is <b class="h">licensed</b>; it can run on Trafigura's network. Deployment, access, licence and handover terms are to be agreed commercially.</div>
+          <div class="takeaway">Why a persistent capability can be worth more than a snapshot — stated as a trade-off, not a mandate.</div>
+        </div>
+        <aside class="notes">Makes exactly one design-choice argument with its trade-off; it is not a second capability walkthrough (5–9) nor a price table (12). Present both options fairly — the one-off is a legitimate, lower-footprint choice. Clarify background-IP licensing and customer-hosted operation without claiming transfer of EPAM IP. Bridge to 12: having justified the footprint, state the commercial choices.</aside>
+      </section>
+
+      <!-- ═══════════════ 12 COMMERCIALS & DECISION · EXECUTION / CLOSE ═══════════════ -->
+      <section data-marker="12 / 12">
+        <div class="eyebrow">Commercials &amp; the decision <span class="arc execution">Execution</span></div>
+        <h2 class="title">A transparent assessment, an actionable roadmap and <span class="ac">clear options to proceed</span></h2>
+        <div class="stage">
+          <div style="display:flex; gap:16px; flex:1; min-height:0; margin-top:6px;">
+            <div style="width:50%; display:flex; flex-direction:column; gap:9px;">
+              <div class="card" style="padding:10px 13px;">
+                <div class="lbl caps" style="color:var(--accent); margin-bottom:4px;">Initial deliverables (this award)</div>
+                <ul class="blist sm" style="margin:0;">
+                  <li>Reconciled estate view with coverage, quality and open-data requests</li>
+                  <li>Application treatment recommendations + target solutions</li>
+                  <li>Worked validation / business cases and prioritised initiatives</li>
+                  <li>Transition roadmaps and benefit methodology</li>
+                  <li>On-prem / SaaS / AWS support-improvement <b class="h">observations</b></li>
+                  <li>In-network artefacts, exports and handover</li>
+                </ul>
+              </div>
+              <div class="card" style="padding:10px 13px;">
+                <div class="lbl caps" style="margin-bottom:4px;">Dependencies on Trafigura</div>
+                <div class="b" style="margin:0; font-size:12.5px;">Source &amp; system access · tooling/security approvals · contract &amp; entitlement data · SMEs and named decision owners.</div>
+              </div>
+            </div>
+            <div style="width:50%; display:flex; flex-direction:column; gap:9px;">
+              <div class="card amber" style="padding:10px 13px;">
+                <div class="lbl caps am" style="margin-bottom:4px;">Commercials — itemised as the RFP requires <span class="mockbadge">figures to confirm</span></div>
+                <table class="dt" style="font-size:12px;">
+                  <tr><td class="k" style="width:52%;">Software / tools (licence)</td><td class="tbd">TBD — input needed</td></tr>
+                  <tr><td class="k">Compute</td><td class="tbd">TBD — input needed</td></tr>
+                  <tr><td class="k">Labour — role · rate · duration</td><td class="tbd">TBD — staffing to confirm</td></tr>
+                  <tr><td class="k">Time-phased spend</td><td class="tbd">TBD — by phase</td></tr>
+                  <tr><td class="k">Optional post-assessment delivery/support</td><td class="tbd">separate scope</td></tr>
+                </table>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <div class="optchip a" style="padding:8px 11px;"><div class="ot" style="font-size:12px;">Option A</div><div class="od">Bounded assessment</div></div>
+                <div class="optchip b" style="padding:8px 11px;"><div class="ot" style="font-size:12px;">Option B</div><div class="od">Assessment + reusable capability</div></div>
+              </div>
+              <div class="band teal" style="padding:9px 13px;"><b class="tl">Next step:</b> confirm source &amp; security access, contract data and decision owners — then we scope the chosen option and the commercials.</div>
+            </div>
+          </div>
+          <div class="closing" style="margin-top:12px;">Not just where to save — <span class="ac">but how to act, measure and keep improving.</span></div>
+        </div>
+        <aside class="notes">The procurement answer and requested decision: scope, option-specific deliverables, itemised/phased commercials (placeholders only — no invented numbers), and dependencies/next steps. Support-improvement observations are an assessment output, not an awarded support service. Do not re-teach solution capabilities (5–9) or re-argue persistence (11).</aside>
+      </section>
+
+      <!-- ░░░░░░░░░░░░░░░░░ APPENDICES ░░░░░░░░░░░░░░░░░ -->
+            <!-- ═══════════════════════════════════════════════════════════════
+           APPENDICES — technical & evidence detail (opt-in reading)
+           ═══════════════════════════════════════════════════════════════ -->
+
+      <!-- ░░░░░░░░░ APPENDIX DIVIDER ░░░░░░░░░ -->
+      <section>
+        <div class="eyebrow" style="margin-top:40px;">Appendices</div>
+        <h2 class="title" style="font-size:40px;">Technical &amp; evidence detail</h2>
+        <div class="cap" style="margin-top:14px; max-width:70%; font-size:14px;">Reference material for readers who opt into the detail. Everything the main deck asserts is grounded here. All figures that are not observed AppCat or triage data are labelled <span class="src m">(mock)</span>.</div>
+        <div style="display:flex; gap:26px; margin-top:24px; font-size:13px;">
+          <ul class="blist" style="flex:1;">
+            <li><b class="h">A</b> · Estate Scanner + Pavel / Claude Cowork architecture</li>
+            <li><b class="h">B</b> · Software product catalogue — schema &amp; pricing caveats</li>
+            <li><b class="h">C</b> · Product &amp; name matching — confidence &amp; exception review</li>
+            <li><b class="h">D</b> · Six-area graph model &amp; provenance</li>
+          </ul>
+          <ul class="blist" style="flex:1;">
+            <li><b class="h">E</b> · Savings-lever taxonomy &amp; disposition mapping</li>
+            <li><b class="h">F</b> · Illustrative initiative &amp; transition-cost model</li>
+            <li><b class="h">G</b> · Data-gap request types &amp; prioritisation</li>
+            <li><b class="h">H</b> · Output channels — UI / agent / Excel / MCP</li>
+          </ul>
+          <ul class="blist" style="flex:1;">
+            <li><b class="h">I</b> · Phase plan, PoC scope &amp; known limitations</li>
+            <li><b class="h">J</b> · Staffing, governance, tooling / IP boundaries</li>
+            <li><b class="h">K</b> · Commercial breakdown — figures <span class="src m">TBD</span></li>
+          </ul>
+        </div>
+        <aside class="notes">Divider. The pitch is the first 12 slides; these appendices preserve the full technical depth for evaluators who want it.</aside>
+      </section>
+
+      <!-- ░░░░░░░░░ APPENDIX A — ARCHITECTURE ░░░░░░░░░ -->
+      <section data-marker="APPENDIX A">
+        <div class="eyebrow">Appendix A · Architecture</div>
+        <h2 class="title">Deterministic ingestion, one evidence model, <span class="ac">MCP &amp; exports</span></h2>
+        <div class="stage">
+          <div class="kernel">Files are loaded as delivered, mapped by deterministic plugins, enriched with reviewed AI-generated reference data, and used through the UI, Claude Cowork and exports. The graph is the shared evidence model — an enabler, not the headline.</div>
+          <div class="archframe" style="flex:1; margin-top:10px;">
+            <img src="assets/solution-overview.svg" alt="Architecture: sources and reviewed generated data load into immutable staging; deterministic plugins map them into the shared estate evidence model; served via MCP to the UI, Claude Cowork and exports.">
+          </div>
+          <div class="cap" style="margin-top:8px;">Pavel's column mappings for AppCat, the Tachyon server inventory and the host package list become the first deterministic <b class="h">plugins</b> — ordinary, testable mapping code. Generated reference data (software catalogue, mock org mapping) is <b class="h">reviewed by people before it is loaded</b>, then loaded like any other source: an immutable, versioned batch with provenance.</div>
+        </div>
+        <aside class="notes">Appendix detail for the architecture summarised on main slide 6. Existing Estate Scanner tooling plus Pavel's mappings and Claude Cowork skills, composed — not rebuilt.</aside>
+      </section>
+
+      <!-- ░░░░░░░░░ APPENDIX B — CATALOGUE ░░░░░░░░░ -->
+      <section data-marker="APPENDIX B">
+        <div class="eyebrow">Appendix B · Software product catalogue</div>
+        <h2 class="title">Schema, ontology, versioning &amp; <span class="ac">pricing caveats</span></h2>
+        <div class="stage">
+          <div class="kernel">Generated reference knowledge about products — structured, versioned and source-grounded. Generated and indicative prices never substitute for a verified contract entitlement.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div class="card" style="width:42%; padding:11px 13px;">
+              <h3>An ontology for products</h3>
+              <div class="tree" style="background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px 10px;">
+                <span class="lv n1">Runtime &amp; Middleware <span class="cap">· category</span></span>
+                <span class="lv n2">Java Runtime <span class="cap">· product type</span></span>
+                <span class="lv n3">Oracle JDK · Temurin · Corretto <span class="cap">· products</span></span>
+                <span class="lv n4">JDK 17.0.12 <span class="flag free">FREE</span> · 17.0.13+ <span class="flag cost">COST</span> · Java 8u202 <span class="flag free">FREE</span></span>
+              </div>
+              <ul class="blist sm" style="margin-top:8px;">
+                <li><b class="h">Releases carry support &amp; licence indicators.</b> Out-of-support → <span class="flag out">OUTDATED</span>; paid subscription → <span class="flag cost">COST-RELEVANT</span>. Licence/lifecycle assertions are reviewed, not taken as audited fact.</li>
+                <li>Oracle JDK/JRE later releases may need a subscription; <b class="tl">Temurin / Corretto</b> are candidate free alternatives of the same product type — a hypothesis to validate.</li>
+              </ul>
+            </div>
+            <div style="width:58%; display:flex; flex-direction:column; gap:7px;">
+              <ul class="blist sm" style="margin:0;">
+                <li><b class="h">Attributes per product:</b> family / type, releases &amp; aliases, capabilities, support lifecycle, licence characteristics, dependencies, possible substitutes, and indicative prices — each with source and as-of date.</li>
+                <li><b class="h">Capabilities &amp; alternatives.</b> Products sharing a capability are candidate alternatives — the basis for consolidation and open-source hypotheses.</li>
+                <li><b class="h">Price ladder.</b> Estimate → list → <b class="ac">contract</b> → actual. Estimates rank; only a contract entitlement linked to the affected users or devices can justify an initiative (Appendix F).</li>
+                <li><b class="h">Generated by EPAM, curated by people.</b> AI-generation → source grounding / human curation → versioned catalogue. Corrections are made in the catalogue, never in the graph.</li>
+              </ul>
+              <div class="band teal" style="margin-top:auto;"><b class="tl">Triage evidence:</b> 2,439 rows classified into <b class="h">1,174 products</b>, <b class="h">421</b> labelled paid, every product with a function <span class="src t">(triage run, 8 Oct; classification pending review)</span>. Starting content for the catalogue, not independently audited licensing data.</div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Catalogue schema and the honest framing of generated knowledge: structured, versioned, source-attributed, human-reviewed; prices indicative until contract entitlement is verified.</aside>
+      </section>
+
+      <!-- ░░░░░░░░░ APPENDIX C — MATCHING (softened per §6) ░░░░░░░░░ -->
+      <section data-marker="APPENDIX C">
+        <div class="eyebrow">Appendix C · Matching across sources</div>
+        <h2 class="title">Identity first, similarity with confidence, <span class="ac">exceptions reviewed</span></h2>
+        <div class="stage">
+          <div class="kernel">We load data as delivered and link records with the best-suited method — then route ambiguous or low-confidence links to human review before any retire or consolidate decision.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div style="width:50%; display:flex; flex-direction:column; gap:7px;">
+              <ul class="blist sm" style="margin:0;">
+                <li><b class="h">Deterministic IDs and joins first.</b> Exact keys — host name, user account, AppCat key — join through indexes. This is the backbone and the most reliable.</li>
+                <li><b class="h">Then aliases, then similarity.</b> Catalogue aliases resolve known name variants; vector similarity handles the long tail. Each match stores its method, similarity value and index version.</li>
+                <li><b class="h">Confidence is explicit and filterable.</b> Views surface weak matches; nothing is silently assumed correct.</li>
+              </ul>
+            </div>
+            <div style="width:50%; display:flex; flex-direction:column; gap:7px;">
+              <div class="card accent" style="background:var(--accent-tint); padding:10px 13px;">
+                <div class="lbl caps" style="color:var(--accent); margin-bottom:4px;">Ambiguous links are reviewed, not guessed</div>
+                <div class="b" style="margin:0 0 4px;">Low-confidence or conflicting links are routed to a reviewer. Safety-critical retire / consolidate proposals require resolved, reviewed links. Uncertainty is then fixed at its origin:</div>
+                <ul class="blist sm" style="margin:0;">
+                  <li><b class="h">Add an alias to the catalogue</b> → a new catalogue version, or</li>
+                  <li><b class="h">Fix the name in the source</b> and re-import — the fix is durable and applies to every future load.</li>
+                </ul>
+              </div>
+              <div class="card" style="padding:10px 13px;">
+                <div class="lbl caps" style="margin-bottom:4px;">Pavel's rule knowledge is kept</div>
+                <div class="b" style="margin:0;">Rather than maintaining brittle regex per source, his knowledge <b class="ac">moves into the catalogue</b>: licence traps become release attributes, vendor variants become aliases, platform dependencies become product dependencies — reusable and explainable.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Softened per CR §6: no categorical "embeddings not rules" and no "no manual review loop". Deterministic joins are primary; similarity is explainable with confidence; ambiguous links and exceptions get human review before disposition decisions.</aside>
+      </section>
+
+      <!-- ░░░░░░░░░ APPENDIX D — GRAPH MODEL ░░░░░░░░░ -->
+      <section data-marker="APPENDIX D">
+        <div class="eyebrow">Appendix D · Graph model</div>
+        <h2 class="title">Six connected areas, provenance on every link — <span class="ac">an enabler, not the headline</span></h2>
+        <div class="stage">
+          <div class="kernel">One connected model answers questions that are <span class="ac">paths</span>, not tables — while carrying load batch, method and confidence on every link.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div class="archframe" style="width:60%;">
+              <img src="assets/graph-model.svg" alt="Graph model: six connected areas — load &amp; provenance, software catalogue, organisation, estate footprint, commercials, initiatives — with the key relationships between their entities.">
+            </div>
+            <div style="width:40%; display:flex; flex-direction:column; gap:6px; font-size:11.5px;">
+              <div class="b" style="margin:0;"><b class="h">1 Load &amp; provenance</b> · sources, batches, staged records — every entity points to its batch.</div>
+              <div class="b" style="margin:0;"><b class="h">2 Software catalogue</b> · categories, types, products, releases, capabilities, aliases, prices.</div>
+              <div class="b" style="margin:0;"><b class="h">3 Organisation</b> · org units, functions, roles, people, locations.</div>
+              <div class="b" style="margin:0;"><b class="h">4 Estate footprint</b> · applications, devices, installations, services, usage, matches.</div>
+              <div class="b" style="margin:0;"><b class="h">5 Commercials</b> · vendors, contracts, entitlements, assignments, resolved prices.</div>
+              <div class="b" style="margin:0;"><b class="h">6 Initiatives</b> · suggestions, initiatives, target orgs, business cases, status, data requests, evidence.</div>
+              <div class="band" style="margin-top:4px; font-size:11px;">Why a graph: the model grows without schema migration; provenance &amp; confidence live on the links; immutable loads allow point-in-time comparison. The graph serves the analysis — it is not the product being sold.</div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Graph model and the graph-vs-tabular rationale. Deliberately framed as enabling technology behind the customer-facing capabilities.</aside>
+      </section>
+
+      <!-- ░░░░░░░░░ APPENDIX E — LEVERS ░░░░░░░░░ -->
+      <section data-marker="APPENDIX E">
+        <div class="eyebrow">Appendix E · Savings levers</div>
+        <h2 class="title">Lever taxonomy &amp; <span class="ac">disposition mapping</span></h2>
+        <div class="stage">
+          <div class="kernel">One primary lever per initiative keeps savings countable. Note the distinction: licence <span class="ac">right-sizing</span> and <span class="ac">renegotiation</span> optimise products that stay — they are not application retirement.</div>
+          <table class="dt" style="margin-top:10px;">
+            <thead><tr><th style="width:17%;">Lever</th><th style="width:48%;">What it means</th><th style="width:19%;">Disposition</th><th style="width:16%;">Nature</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Retire</td><td>Remove applications with no use or no purpose, even if renewed every year</td><td><span class="pill rm">Remove</span></td><td>App retirement</td></tr>
+              <tr><td class="k">Consolidate</td><td>Merge products with the same capability into one</td><td><span class="pill cons">Consolidate</span></td><td>App retirement</td></tr>
+              <tr><td class="k">Absorb</td><td>Use a function of a larger platform Trafigura already pays for</td><td><span class="pill cons">Consolidate</span></td><td>App retirement</td></tr>
+              <tr><td class="k">Centralise</td><td>Replace local or regional purchases with one central service</td><td><span class="pill cons">Consolidate</span></td><td>App retirement</td></tr>
+              <tr><td class="k">Right-size</td><td>Fewer seats, lower tier, reclaim licences of inactive users and leavers</td><td><span class="pill rm">Remove</span></td><td><span class="tl">Licence optimisation</span></td></tr>
+              <tr><td class="k">Renegotiate</td><td>Better terms for products that stay, timed to renewal dates</td><td><span class="pill ret">Retain &amp; optimise</span></td><td><span class="tl">Licence optimisation</span></td></tr>
+              <tr><td class="k">Switch to open source</td><td>Replace a paid product with a free one of the same product type</td><td><span class="pill rep">Replace</span></td><td>Justified replacement</td></tr>
+              <tr><td class="k">Rebuild with AI</td><td>Build a Trafigura-owned replacement at lower cost and with more control</td><td><span class="pill rep">Replace</span></td><td>Justified replacement</td></tr>
+            </tbody>
+          </table>
+          <div class="cap" style="margin-top:9px;">The RFP's priority is <b class="h">remove → consolidate → justified replacement</b>. Right-sizing and renegotiation are real savings but are reported separately from application retirement so the two are never conflated.</div>
+        </div>
+        <aside class="notes">Lever taxonomy with the §6 distinction: pure licence right-sizing / renegotiation is separated from application retirement in both counting and reporting.</aside>
+      </section>
+
+      <!-- ░░░░░░░░░ APPENDIX F — ILLUSTRATIVE INITIATIVE + COST MODEL ░░░░░░░░░ -->
+      <section data-marker="APPENDIX F">
+        <div class="eyebrow">Appendix F · Illustrative initiative</div>
+        <h2 class="title">Worked initiative &amp; transition-cost model — <span class="src m">all figures mock</span></h2>
+        <div class="stage">
+          <div class="kernel">An <span class="src m">illustrative</span> case showing the shape of a commercially defensible initiative. These are <span class="src m">(mock)</span> numbers to demonstrate format — never verified customer savings.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div class="card" style="width:52%; padding:8px 12px;">
+              <table class="kv">
+                <tr><td class="key">Initiative</td><td class="val"><b>INI-014</b> <span class="src m">(mock)</span> · Consolidate PDF editing on Adobe Acrobat; retire Nitro PDF Pro; reclaim inactive Acrobat seats</td></tr>
+                <tr><td class="key">Lever</td><td class="val">Consolidate (primary); right-size as a separate line</td></tr>
+                <tr><td class="key">Target orgs</td><td class="val">Freight Ops Geneva (22), Oil Ops London (15), Credit &amp; Finance Singapore (11), Legal London (7) <span class="src m">(mock)</span></td></tr>
+                <tr><td class="key">Licence saving / yr</td><td class="val"><b>€60,600</b> <span class="src m">(mock)</span> — basis: contract prices</td></tr>
+                <tr><td class="key">Transition (one-off)</td><td class="val"><b>€19,160</b> <span class="src m">(mock)</span> — training, material, comms, file migration, uninstall, PM</td></tr>
+                <tr><td class="key">Business case</td><td class="val">3-year net <b>€162,640</b>; payback <b>3.8 months</b> <span class="src m">(mock)</span></td></tr>
+                <tr><td class="key">Status</td><td class="val">Requested → awaiting owner approval</td></tr>
+              </table>
+            </div>
+            <div style="width:48%; display:flex; flex-direction:column; gap:7px;">
+              <div class="lbl caps" style="margin-bottom:0;">The four price levels — only contract triggers an initiative</div>
+              <table class="dt" style="font-size:12px;">
+                <thead><tr><th style="width:26%;">Level</th><th>Used for</th></tr></thead>
+                <tbody>
+                  <tr><td class="k">1 · Estimate <span class="src t">est</span></td><td>Ranking opportunities</td></tr>
+                  <tr><td class="k">2 · List <span class="src t">list</span></td><td>Sizing opportunities</td></tr>
+                  <tr><td class="k">3 · Contract <span class="src a">contract</span></td><td><b class="h">Triggering an initiative</b> &amp; business case</td></tr>
+                  <tr><td class="k">4 · Actual <span class="tl">actual</span></td><td>Confirming the realised saving</td></tr>
+                </tbody>
+              </table>
+              <div class="cap" style="margin-top:2px;">A higher level replaces a lower one for the same user/device. The roll-up never adds estimate and contract figures together. Every initiative nets three blocks: licence savings, transition costs, run-cost changes.</div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Detailed illustrative initiative and the cost model behind main slide 8. All figures explicitly mock; the four-level price ladder and the contract-triggers-initiative rule are the substantive content.</aside>
+      </section>
+
+      <!-- ░░░░░░░░░ APPENDIX G — DATA REQUESTS ░░░░░░░░░ -->
+      <section data-marker="APPENDIX G">
+        <div class="eyebrow">Appendix G · Data-gap requests</div>
+        <h2 class="title">Request types, examples &amp; <span class="ac">prioritisation</span></h2>
+        <div class="stage">
+          <div class="kernel">When evidence is missing we state exactly what, how much depends on it, and what it would unlock — then Trafigura decides. After integration, affected hypotheses are re-scored.</div>
+          <div style="display:flex; gap:14px; flex:1; min-height:0; margin-top:10px;">
+            <div class="card" style="width:50%; padding:11px 13px;">
+              <h3>Each data request states</h3>
+              <ul class="blist sm" style="margin:0;">
+                <li>the gap;</li>
+                <li>the number of applications and users affected;</li>
+                <li>the opportunities and initiatives it blocks;</li>
+                <li>the new opportunities it would make visible;</li>
+                <li>what Trafigura has to provide;</li>
+                <li>the effort to integrate it (typically about <b class="h">two weeks</b>, subject to data access).</li>
+              </ul>
+            </div>
+            <div style="width:50%; display:flex; flex-direction:column; gap:7px;">
+              <div class="card" style="padding:10px 13px;">
+                <div class="lbl caps" style="margin-bottom:4px;">Most frequent request types</div>
+                <ul class="blist sm" style="margin:0;">
+                  <li><b class="h">Contract prices</b> for affected products — needed to trigger an initiative.</li>
+                  <li><b class="h">SSO sign-in logs</b> — SaaS usage.</li>
+                  <li><b class="h">SCCM software metering</b> — desktop usage.</li>
+                  <li><b class="h">HR leaver lists</b> — reclaimable licences.</li>
+                </ul>
+              </div>
+              <div class="band"><b class="ac">Example:</b> SSO sign-in logs for SaaS usage — <b class="h">246</b> apps marked Cloud (SaaS), <b class="h">212</b> with SSO/MFA already recording sign-ins in Entra ID <span class="src a">(AppCat)</span>; would unblock ~9 opportunities, indicatively €140k–€310k/yr at estimate level <span class="src m">(mock)</span>.</div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Data-request mechanism in detail. Prioritised by how much is blocked and what new opportunity it opens; the SSO example mixes observed AppCat counts with mock indicative value.</aside>
+      </section>
+
+      <!-- ░░░░░░░░░ APPENDIX H — OUTPUT CHANNELS ░░░░░░░░░ -->
+      <section data-marker="APPENDIX H">
+        <div class="eyebrow">Appendix H · Output channels</div>
+        <h2 class="title">UI, agent, Excel &amp; MCP — <span class="ac">one evidence base, many surfaces</span></h2>
+        <div class="stage">
+          <div class="kernel">All surfaces read the same evidence base, so figures reconcile between views, dashboards and exports. Excel is an export, not the system of record.</div>
+          <div style="display:flex; gap:12px; flex:1; min-height:0; margin-top:10px;">
+            <div class="card" style="flex:1; padding:11px 13px;">
+              <h3 style="font-size:14px;">Estate Scanner UI</h3>
+              <ul class="blist sm" style="margin:0;">
+                <li>Graph explorer &amp; application 360</li>
+                <li>Catalogue browser — outdated &amp; cost-relevant releases</li>
+                <li>Capability overlap · function heatmap</li>
+                <li>Dependency map · data coverage</li>
+                <li>Match quality · load history</li>
+              </ul>
+            </div>
+            <div class="card accent" style="flex:1; padding:11px 13px; background:var(--accent-tint);">
+              <h3 style="font-size:14px; color:var(--accent);">Initiative dashboard</h3>
+              <ul class="blist sm" style="margin:0;">
+                <li>Initiatives &amp; data requests by status, lever, owner, target org and wave</li>
+                <li>Expected benefit split by price basis</li>
+                <li>Progress per target organisation</li>
+              </ul>
+            </div>
+            <div class="card" style="flex:1; padding:11px 13px;">
+              <h3 style="font-size:14px;">Claude Cowork</h3>
+              <ul class="blist sm" style="margin:0;">
+                <li>Questions in plain language</li>
+                <li>Drafting of initiatives &amp; data requests</li>
+                <li>Tracking of progress — all through MCP</li>
+              </ul>
+            </div>
+            <div class="card teal" style="flex:1; padding:11px 13px;">
+              <h3 style="font-size:14px; color:var(--teal);">Excel &amp; MCP export</h3>
+              <ul class="blist teal sm" style="margin:0;">
+                <li>Any view, query or initiative as a workbook or structured data</li>
+                <li>For steering committees, procurement or Trafigura's own tools</li>
+                <li>The evidence base remains the system of record</li>
+              </ul>
+            </div>
+          </div>
+          <div class="cap" style="margin-top:8px;">The application-360 output carries the RFP inventory fields: name &amp; metadata, user count, technology stack, version &amp; type (on-prem / SaaS / AWS), functional summary, proposed treatment. Full field list in the RFP coverage matrix.</div>
+        </div>
+        <aside class="notes">Output channels, with the note that application-360 holds the RFP-required inventory fields. Proposed collaborative surfaces; the dashboard itself is illustrative (see main slide 9).</aside>
+      </section>
+
+      <!-- ░░░░░░░░░ APPENDIX I — PHASES / PoC / LIMITS ░░░░░░░░░ -->
+      <section data-marker="APPENDIX I">
+        <div class="eyebrow">Appendix I · Delivery &amp; PoC</div>
+        <h2 class="title">Phase plan, PoC scope &amp; <span class="ac">known limitations</span></h2>
+        <div class="stage">
+          <div class="archframe" style="flex:1; max-height:468px; margin-top:4px;">
+            <img src="assets/delivery-phases.svg" alt="Delivery phases — Prepare, Mobilise, Assess & iterate, Deliver portfolio — above an estate evidence base that grows with each phase.">
+          </div>
+          <div style="display:flex; gap:12px; margin-top:8px;">
+            <div class="card teal" style="flex:1; padding:9px 12px;">
+              <div class="lbl caps" style="color:var(--teal); margin-bottom:3px;">PoC proves</div>
+              <div class="b" style="margin:0; font-size:12.5px;">Tooling &amp; method end-to-end on the <b class="h">real AppCat</b> and sample scan extracts.</div>
+            </div>
+            <div class="card" style="flex:1; padding:9px 12px; border-color:var(--amber);">
+              <div class="lbl caps" style="color:var(--amber); margin-bottom:3px;">PoC does NOT prove</div>
+              <div class="b" style="margin:0; font-size:12.5px;">Real utilisation, real cost, real dependencies or feasible replacements — these need full extracts, contracts and access.</div>
+            </div>
+            <div class="card" style="flex:1; padding:9px 12px;">
+              <div class="lbl caps" style="margin-bottom:3px;">Security assumptions</div>
+              <div class="b" style="margin:0; font-size:12.5px;">Approved tooling runs on Trafigura's network; avoid offsite data movement; security approval required for proprietary tooling.</div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Delivery phases, PoC scope and explicit limitations. The phases align to the RFP's Assessment → Analysis → Rationalisation-delivery options (main slide 10); optional execution is a separate, un-awarded scope.</aside>
+      </section>
+
+      <!-- ░░░░░░░░░ APPENDIX J — STAFFING / GOVERNANCE / IP (ownership softened) ░░░░░░░░░ -->
+      <section data-marker="APPENDIX J">
+        <div class="eyebrow">Appendix J · Staffing, governance &amp; IP</div>
+        <h2 class="title">Delivery team, governance &amp; <span class="ac">ownership boundaries</span></h2>
+        <div class="stage">
+          <div class="kernel">Lean, senior, largely remote with onsite activity in London / Geneva. Team sizing and rates are commercial inputs to confirm — not fabricated here.</div>
+          <div style="display:flex; gap:12px; flex:1; min-height:0; margin-top:10px;">
+            <div class="card" style="flex:1; padding:11px 13px;">
+              <h3 style="font-size:14px;">Indicative roles <span class="src m">(sizing TBD)</span></h3>
+              <ul class="blist sm" style="margin:0;">
+                <li>Engagement lead</li>
+                <li>Commodity-trading SME</li>
+                <li>Solution architect</li>
+                <li>Scanner engineers — ingestion, matching, UI</li>
+                <li>Analysts working in Claude Cowork</li>
+                <li>Catalogue curator</li>
+              </ul>
+            </div>
+            <div class="card accent" style="flex:1; padding:11px 13px; background:var(--accent-tint);">
+              <h3 style="font-size:14px; color:var(--accent);">Ownership &amp; IP boundaries</h3>
+              <ul class="blist sm" style="margin:0;">
+                <li><b class="h">Trafigura owns</b> its data, findings and the engagement-specific outputs commissioned under contract.</li>
+                <li><b class="h">Supplier background tooling</b> — the pre-existing Estate Scanner, Pavel's reusable skills and EPAM's catalogue accelerator — remains supplier-owned and is <b class="h">licensed</b>, not transferred.</li>
+                <li>Deployment, access, licence, handover and rights to engagement artefacts are <b class="ac">commercial terms to agree</b>.</li>
+              </ul>
+            </div>
+            <div class="card teal" style="flex:1; padding:11px 13px;">
+              <h3 style="font-size:14px; color:var(--teal);">Support observations</h3>
+              <ul class="blist teal sm" style="margin:0;">
+                <li>The assessment can produce <b class="h">support-improvement observations</b> across on-prem, SaaS and AWS.</li>
+                <li>These are an assessment <b class="h">output</b> — not an awarded support service.</li>
+                <li>Human stakeholders validate and approve all recommendations.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Softened per CR §2/§6: no unconditional transfer of supplier background IP. Trafigura owns data, findings and commissioned outputs; supplier tooling is licensed; rights are commercial terms. Support improvements are observations, not a contracted service.</aside>
+      </section>
+
+      <!-- ░░░░░░░░░ APPENDIX K — COMMERCIAL BREAKDOWN (TBD) ░░░░░░░░░ -->
+      <section data-marker="APPENDIX K">
+        <div class="eyebrow">Appendix K · Commercial breakdown</div>
+        <h2 class="title">Cost structure the RFP requires — <span class="src m">figures TBD</span></h2>
+        <div class="stage">
+          <div class="kernel">Structure confirmed; numbers pending approved commercial inputs. <span class="src m">No prices, rates, durations or team sizes are invented.</span></div>
+          <table class="dt" style="margin-top:10px;">
+            <thead><tr><th style="width:26%;">Category</th><th style="width:48%;">Detail required by the RFP</th><th style="width:26%;">Status</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Software / tools</td><td>Licence model for supplier tooling used in the engagement</td><td><span class="src m">TBD — input needed</span></td></tr>
+              <tr><td class="k">Compute</td><td>In-network compute / hosting for the engagement</td><td><span class="src m">TBD — input needed</span></td></tr>
+              <tr><td class="k">Labour</td><td>By named role · rate · duration (per RFP)</td><td><span class="src m">TBD — input needed</span></td></tr>
+              <tr><td class="k">Time-phased spend</td><td>Spend profile across the assessment phases</td><td><span class="src m">TBD — input needed</span></td></tr>
+              <tr><td class="k">Commercial model</td><td>Fixed price for the analysis; gain-share option raised 5 Oct (to confirm)</td><td><span class="src m">TBD — to confirm</span></td></tr>
+              <tr><td class="k">Optional (post-assessment)</td><td>Delivery / support for approved initiatives — <b class="h">not part of the initial award</b></td><td><span class="src m">TBD — separate scope</span></td></tr>
+            </tbody>
+          </table>
+          <div class="cap" style="margin-top:9px;">Dependencies for firm pricing: source access, tooling &amp; security approvals, contract data, named SMEs and decision owners. The main deck's slide 12 carries price <b class="h">placeholders only</b> until approved estimates exist.</div>
+        </div>
+        <aside class="notes">Commercial skeleton in the RFP's required categories, every cell marked TBD. This deliberately prevents the deck from appearing commercially complete; real inputs must come from the commercial team.</aside>
+      </section>
+
+
+    </div>
+  </div>
+
+  <script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+  <script src="../../node_modules/reveal.js/plugin/notes/notes.js"></script>
+  <script>
+    document.querySelectorAll('.reveal .slides section[data-marker]').forEach(function (s) {
+      var m = s.dataset.marker;
+      var marker = document.createElement('div');
+      marker.className = 'marker'; marker.textContent = m; s.appendChild(marker);
+      var f = document.createElement('div');
+      f.className = 'deck-footer';
+      f.innerHTML = '<span>EPAM Internal · Confidential — Trafigura software estate rationalisation</span>' +
+                    '<span class="right">' + m + '</span>';
+      s.appendChild(f);
+    });
+    Reveal.initialize({ width: 1280, height: 720, margin: 0, center: false, hash: true, slideNumber: false, transition: 'slide', plugins: [RevealNotes] });
+  </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 640" role="img" aria-label="Trafigura Estate Scanner – integrated solution overview" data-preset="classic" data-theme="dark">
+<style>
+  :root{
+    --grid:#1e293b; --text:#ffffff; --text-muted:#94a3b8; --mask:#0f172a;
+    --arrow:#64748b; --arrow-emphasis:#34d399;
+    --frontend-fill:rgba(8,51,68,0.40);  --frontend-stroke:#22d3ee;
+    --backend-fill:rgba(6,78,59,0.40);    --backend-stroke:#34d399;
+    --database-fill:rgba(76,29,149,0.40); --database-stroke:#a78bfa;
+    --cloud-fill:rgba(120,53,15,0.30);    --cloud-stroke:#fbbf24;
+    --security-fill:rgba(136,19,55,0.40); --security-stroke:#fb7185;
+    --messagebus-fill:rgba(251,146,60,0.30); --messagebus-stroke:#fb923c;
+    --external-fill:rgba(30,41,59,0.50);  --external-stroke:#94a3b8;
+  }
+  text{ font-family:'DM Sans','Outfit','Helvetica Neue',Arial,sans-serif; }
+  .c-grid{ stroke:transparent; fill:none; }
+  .c-mask{ fill:var(--mask); stroke:none; }
+  .c-region{ fill:rgba(167,139,250,0.05); stroke:var(--database-stroke); stroke-dasharray:8,4; }
+  .c-frontend{ fill:var(--frontend-fill); stroke:var(--frontend-stroke); }
+  .c-backend{ fill:var(--backend-fill); stroke:var(--backend-stroke); }
+  .c-database{ fill:var(--database-fill); stroke:var(--database-stroke); }
+  .c-cloud{ fill:var(--cloud-fill); stroke:var(--cloud-stroke); }
+  .c-security{ fill:var(--security-fill); stroke:var(--security-stroke); }
+  .c-messagebus{ fill:var(--messagebus-fill); stroke:var(--messagebus-stroke); }
+  .c-external{ fill:var(--external-fill); stroke:var(--external-stroke); }
+  .t-primary{ fill:var(--text); }
+  .t-muted{ fill:var(--text-muted); }
+  .t-frontend{ fill:var(--frontend-stroke); }
+  .t-backend{ fill:var(--backend-stroke); }
+  .t-database{ fill:var(--database-stroke); }
+  .t-cloud{ fill:var(--cloud-stroke); }
+  .t-security{ fill:var(--security-stroke); }
+  .t-messagebus{ fill:var(--messagebus-stroke); }
+  .t-external{ fill:var(--external-stroke); }
+  .t-edge-default{ fill:var(--arrow); }
+  .t-edge-emphasis{ fill:var(--arrow-emphasis); }
+  .a-default{ stroke:var(--arrow); fill:none; }
+  .a-emphasis{ stroke:var(--arrow-emphasis); fill:none; }
+  .a-dashed{ stroke:var(--database-stroke); fill:none; stroke-dasharray:4,4; }
+  .m-default{ fill:var(--arrow); }
+  .m-emphasis{ fill:var(--arrow-emphasis); }
+  .m-dashed{ fill:var(--database-stroke); }
+  .semantic-sigil{ fill:none; stroke:currentColor; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; opacity:0.76; pointer-events:none; }
+  .semantic-sigil>*{ vector-effect:non-scaling-stroke; }
+  .semantic-sigil .sigil-fill{ fill:currentColor; stroke:none; }
+  .s-frontend{ color:var(--frontend-stroke); }
+  .s-backend{ color:var(--backend-stroke); }
+  .s-database{ color:var(--database-stroke); }
+  .s-cloud{ color:var(--cloud-stroke); }
+  .s-security{ color:var(--security-stroke); }
+  .s-messagebus{ color:var(--messagebus-stroke); }
+  .s-external{ color:var(--external-stroke); }
+  [data-node-id] > rect:not(.c-mask){ filter:drop-shadow(0 6px 14px rgba(0,0,0,0.35)); }
+  .colhead{ fill:var(--text-muted); font-size:11px; font-weight:700; letter-spacing:0.12em; text-anchor:middle; }
+</style>
+  <title>Trafigura Estate Scanner – integrated solution overview</title>
+  <desc>Archify architecture diagram: sources and reviewed generated data are loaded into immutable staging, mapped by deterministic plugins into one central estate graph, and used through MCP by the UI, Claude Cowork and exports.</desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" class="m-default"/></marker>
+    <marker id="arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" class="m-emphasis"/></marker>
+    <marker id="arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" class="m-dashed"/></marker>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/></pattern>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+  <!-- central-graph emphasis region -->
+  <rect x="960" y="40" width="345" height="520" rx="14" class="c-region" stroke-width="1"/>
+
+  <!-- column headers -->
+  <text class="colhead" x="155" y="26">SOURCES</text>
+  <text class="colhead" x="155" y="400">GENERATED REFERENCE DATA</text>
+  <text class="colhead" x="627" y="26">STAGING</text>
+  <text class="colhead" x="1132" y="26">ESTATE SCANNER GRAPH</text>
+  <text class="colhead" x="1590" y="26">WORK ON THE SAME GRAPH</text>
+
+  <!-- ══ connection paths ══ -->
+  <!-- sources converge into staging (nested elbows, no crossings) -->
+  <path d="M280,99 L486,99 Q494,99 494,107 L494,222 Q494,230 502,230 L540,230" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <path d="M280,167 L462,167 Q470,167 470,175 L470,272 Q470,280 478,280 L540,280" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <path d="M280,235 L438,235 Q446,235 446,243 L446,322 Q446,330 454,330 L540,330" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <path d="M280,303 L410,303 Q418,303 418,311 L418,372 Q418,380 426,380 L540,380" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <!-- generated -> review -> staging -->
+  <path d="M280,479 L340,479" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <path d="M280,557 L310,557 Q318,557 318,549 L318,518 Q318,510 326,510 L340,510" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <path d="M490,494 L512,494 Q520,494 520,486 L520,448 Q520,440 528,440 L540,440" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <!-- spine: staging -> plugins -> graph -> mcp (emphasis) -->
+  <path d="M715,300 L745,300 Q753,300 753,308 L753,332 Q753,340 761,340 L775,340" class="a-emphasis" stroke-width="2" marker-end="url(#arrowhead-emphasis)"/>
+  <path d="M940,340 L968,340 Q976,340 976,335 L1000,335" class="a-emphasis" stroke-width="2" marker-end="url(#arrowhead-emphasis)"/>
+  <path d="M1265,335 L1320,335" class="a-emphasis" stroke-width="2" marker-end="url(#arrowhead-emphasis)"/>
+  <!-- mcp -> consumers -->
+  <path d="M1460,315 L1478,315 Q1486,315 1486,307 L1486,184 Q1486,176 1494,176 L1500,176" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <path d="M1460,332 L1500,332" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <path d="M1460,368 L1478,368 Q1486,368 1486,376 L1486,489 Q1486,497 1494,497 L1500,497" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <!-- cowork feedback loop (dashed emphasis) -->
+  <path data-underlay="true" d="M1590,390 L1590,422 Q1590,430 1582,430 L1398,430 Q1390,430 1390,422 L1390,390" fill="none" stroke="var(--mask)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1590,390 L1590,422 Q1590,430 1582,430 L1398,430 Q1390,430 1390,422 L1390,390" class="a-emphasis" stroke-width="1.8" stroke-dasharray="5,5" marker-end="url(#arrowhead-emphasis)"/>
+
+  <!-- ══ components ══ -->
+  <!-- SOURCES (external) -->
+  <g data-node-id="s1" data-node-kind="external"><title>AppCat export</title>
+    <rect x="30" y="70" width="250" height="58" rx="6" class="c-mask"/><rect x="30" y="70" width="250" height="58" rx="6" class="c-external" stroke-width="1.5"/>
+    <g class="semantic-sigil s-external" transform="translate(40 80) scale(0.8)"><rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/><path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/></g>
+    <text x="155" y="104" class="t-primary" font-size="13" font-weight="600" text-anchor="middle">AppCat export</text></g>
+  <g data-node-id="s2" data-node-kind="external"><title>Tachyon, SCCM, Defender</title>
+    <rect x="30" y="138" width="250" height="58" rx="6" class="c-mask"/><rect x="30" y="138" width="250" height="58" rx="6" class="c-external" stroke-width="1.5"/>
+    <g class="semantic-sigil s-external" transform="translate(40 148) scale(0.8)"><rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/><path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/></g>
+    <text x="155" y="172" class="t-primary" font-size="12.5" font-weight="600" text-anchor="middle">Tachyon · SCCM · Defender</text></g>
+  <g data-node-id="s3" data-node-kind="external"><title>SolarWinds / SCOM</title>
+    <rect x="30" y="206" width="250" height="58" rx="6" class="c-mask"/><rect x="30" y="206" width="250" height="58" rx="6" class="c-external" stroke-width="1.5"/>
+    <g class="semantic-sigil s-external" transform="translate(40 216) scale(0.8)"><rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/><path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/></g>
+    <text x="155" y="240" class="t-primary" font-size="13" font-weight="600" text-anchor="middle">SolarWinds / SCOM</text></g>
+  <g data-node-id="s4" data-node-kind="external"><title>Contracts, HR org data, SSO logs</title>
+    <rect x="30" y="274" width="250" height="58" rx="6" class="c-mask"/><rect x="30" y="274" width="250" height="58" rx="6" class="c-external" stroke-width="1.5"/>
+    <g class="semantic-sigil s-external" transform="translate(40 284) scale(0.8)"><rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/><path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/></g>
+    <text x="155" y="298" class="t-primary" font-size="12.5" font-weight="600" text-anchor="middle">Contracts · HR org data</text>
+    <text x="155" y="314" class="t-muted" font-size="10" text-anchor="middle">SSO sign-in logs</text></g>
+
+  <!-- GENERATED (messagebus) -->
+  <g data-node-id="g1" data-node-kind="messagebus"><title>Software catalogue (AI-generated)</title>
+    <rect x="30" y="448" width="250" height="78" rx="6" class="c-mask"/><rect x="30" y="448" width="250" height="78" rx="6" class="c-messagebus" stroke-width="1.5"/>
+    <g class="semantic-sigil s-messagebus" transform="translate(40 458) scale(0.8)"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5" cy="4.5" r="1" class="sigil-fill"/><circle cx="10.5" cy="8" r="1" class="sigil-fill"/><circle cx="7" cy="11.5" r="1" class="sigil-fill"/></g>
+    <text x="155" y="478" class="t-primary" font-size="13" font-weight="600" text-anchor="middle">Software catalogue</text>
+    <text x="155" y="494" class="t-muted" font-size="9" text-anchor="middle">product tree · ontology · capabilities</text>
+    <text x="155" y="507" class="t-muted" font-size="9" text-anchor="middle">releases · aliases · price estimates</text>
+    <text x="155" y="520" class="t-messagebus" font-size="8" text-anchor="middle">AI-generated</text></g>
+  <g data-node-id="g2" data-node-kind="messagebus"><title>Mock org mapping (PoC only)</title>
+    <rect x="30" y="536" width="250" height="58" rx="6" class="c-mask"/><rect x="30" y="536" width="250" height="58" rx="6" class="c-messagebus" stroke-width="1.5"/>
+    <g class="semantic-sigil s-messagebus" transform="translate(40 546) scale(0.8)"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5" cy="4.5" r="1" class="sigil-fill"/><circle cx="10.5" cy="8" r="1" class="sigil-fill"/><circle cx="7" cy="11.5" r="1" class="sigil-fill"/></g>
+    <text x="155" y="562" class="t-primary" font-size="13" font-weight="600" text-anchor="middle">Mock org mapping</text>
+    <text x="155" y="578" class="t-muted" font-size="9" text-anchor="middle">PoC only · synthetic</text></g>
+
+  <!-- REVIEW (security) -->
+  <g data-node-id="r" data-node-kind="security"><title>Human review of generated data</title>
+    <rect x="340" y="455" width="150" height="78" rx="6" class="c-mask"/><rect x="340" y="455" width="150" height="78" rx="6" class="c-security" stroke-width="1.5"/>
+    <g class="semantic-sigil s-security" transform="translate(350 465) scale(0.8)"><path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/><path d="m5.8 8 1.5 1.5 3-3"/></g>
+    <text x="415" y="492" class="t-primary" font-size="12.5" font-weight="600" text-anchor="middle">Human review</text>
+    <text x="415" y="507" class="t-muted" font-size="9" text-anchor="middle">of generated data</text></g>
+
+  <!-- STAGING (database) -->
+  <g data-node-id="st" data-node-kind="database"><title>Staging — every file loaded as delivered, immutable</title>
+    <rect x="540" y="60" width="175" height="500" rx="6" class="c-mask"/><rect x="540" y="60" width="175" height="500" rx="6" class="c-database" stroke-width="1.5"/>
+    <g class="semantic-sigil s-database" transform="translate(550 70) scale(0.9)"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></g>
+    <text x="627" y="296" class="t-primary" font-size="15" font-weight="700" text-anchor="middle">Staging</text>
+    <text x="627" y="316" class="t-muted" font-size="10" text-anchor="middle">every file as delivered</text>
+    <text x="627" y="330" class="t-muted" font-size="10" text-anchor="middle">immutable load batches</text>
+    <text x="627" y="350" class="t-database" font-size="9" text-anchor="middle">file · hash · date · rows</text></g>
+
+  <!-- PLUGINS (backend) -->
+  <g data-node-id="p" data-node-kind="backend"><title>Plugins — deterministic mapping to the semantic layer</title>
+    <rect x="775" y="250" width="165" height="180" rx="6" class="c-mask"/><rect x="775" y="250" width="165" height="180" rx="6" class="c-backend" stroke-width="1.5"/>
+    <g class="semantic-sigil s-backend" transform="translate(785 260) scale(0.9)"><path d="M6 3 3 8l3 5M10 3l3 5-3 5"/></g>
+    <text x="857" y="330" class="t-primary" font-size="14" font-weight="700" text-anchor="middle">Plugins</text>
+    <text x="857" y="348" class="t-muted" font-size="9.5" text-anchor="middle">deterministic mapping</text>
+    <text x="857" y="361" class="t-muted" font-size="9.5" text-anchor="middle">to the semantic layer</text>
+    <text x="857" y="380" class="t-backend" font-size="8" text-anchor="middle">classic, testable IT</text></g>
+
+  <!-- GRAPH (database, hero) -->
+  <g data-node-id="sl" data-node-kind="database"><title>Estate Scanner graph — semantic layer, embeddings and indexes</title>
+    <rect x="1000" y="120" width="265" height="430" rx="8" class="c-mask"/><rect x="1000" y="120" width="265" height="430" rx="8" class="c-database" stroke-width="2.5"/>
+    <g class="semantic-sigil s-database" transform="translate(1012 132) scale(1.1)"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></g>
+    <text x="1132" y="318" class="t-primary" font-size="16" font-weight="700" text-anchor="middle">Estate Scanner graph</text>
+    <text x="1132" y="340" class="t-muted" font-size="10.5" text-anchor="middle">semantic layer</text>
+    <text x="1132" y="355" class="t-muted" font-size="10.5" text-anchor="middle">embeddings · indexes</text>
+    <text x="1132" y="378" class="t-database" font-size="9" text-anchor="middle">one graph · system of record</text></g>
+
+  <!-- MCP (backend) -->
+  <g data-node-id="m" data-node-kind="backend"><title>MCP service — one interface to the graph</title>
+    <rect x="1320" y="300" width="140" height="110" rx="6" class="c-mask"/><rect x="1320" y="300" width="140" height="110" rx="6" class="c-backend" stroke-width="1.5"/>
+    <g class="semantic-sigil s-backend" transform="translate(1330 310) scale(0.8)"><path d="M6 3 3 8l3 5M10 3l3 5-3 5"/></g>
+    <text x="1390" y="352" class="t-primary" font-size="13" font-weight="700" text-anchor="middle">MCP service</text>
+    <text x="1390" y="368" class="t-muted" font-size="9" text-anchor="middle">one interface</text>
+    <text x="1390" y="381" class="t-muted" font-size="9" text-anchor="middle">to the graph</text></g>
+
+  <!-- CONSUMERS -->
+  <g data-node-id="ui" data-node-kind="frontend"><title>Estate Scanner UI</title>
+    <rect x="1500" y="130" width="180" height="92" rx="6" class="c-mask"/><rect x="1500" y="130" width="180" height="92" rx="6" class="c-frontend" stroke-width="1.5"/>
+    <g class="semantic-sigil s-frontend" transform="translate(1510 140) scale(0.8)"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6.5h12"/><circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/><circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/></g>
+    <text x="1590" y="170" class="t-primary" font-size="13" font-weight="600" text-anchor="middle">Estate Scanner UI</text>
+    <text x="1590" y="187" class="t-muted" font-size="9" text-anchor="middle">graph · dashboards</text>
+    <text x="1590" y="200" class="t-muted" font-size="9" text-anchor="middle">initiative dashboard</text></g>
+  <g data-node-id="cw" data-node-kind="cloud"><title>Claude Cowork</title>
+    <rect x="1500" y="285" width="180" height="105" rx="6" class="c-mask"/><rect x="1500" y="285" width="180" height="105" rx="6" class="c-cloud" stroke-width="1.5"/>
+    <g class="semantic-sigil s-cloud" transform="translate(1510 295) scale(0.8)"><path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/></g>
+    <text x="1590" y="330" class="t-primary" font-size="13" font-weight="600" text-anchor="middle">Claude Cowork</text>
+    <text x="1590" y="347" class="t-muted" font-size="9" text-anchor="middle">Pavel's + initiative</text>
+    <text x="1590" y="360" class="t-muted" font-size="9" text-anchor="middle">skills &amp; agents</text></g>
+  <g data-node-id="x" data-node-kind="frontend"><title>Excel generator and MCP export</title>
+    <rect x="1500" y="458" width="180" height="78" rx="6" class="c-mask"/><rect x="1500" y="458" width="180" height="78" rx="6" class="c-frontend" stroke-width="1.5"/>
+    <g class="semantic-sigil s-frontend" transform="translate(1510 468) scale(0.8)"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6.5h12"/><circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/><circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/></g>
+    <text x="1590" y="490" class="t-primary" font-size="12.5" font-weight="600" text-anchor="middle">Excel generator</text>
+    <text x="1590" y="506" class="t-muted" font-size="9" text-anchor="middle">&amp; MCP export</text>
+    <text x="1590" y="519" class="t-muted" font-size="9" text-anchor="middle">workbooks · structured data</text></g>
+
+  <!-- ══ edge labels ══ -->
+  <g><rect x="585" y="72" width="88" height="14" rx="3" class="c-mask"/><text x="629" y="82" class="t-edge-default" font-size="8" text-anchor="middle">as delivered</text></g>
+  <g><rect x="490" y="433" width="64" height="14" rx="3" class="c-mask"/><text x="522" y="443" class="t-edge-default" font-size="8" text-anchor="middle">reviewed</text></g>
+  <g><rect x="716" y="293" width="94" height="14" rx="3" class="c-mask"/><text x="763" y="303" class="t-edge-emphasis" font-size="8" text-anchor="middle">staged records</text></g>
+  <g><rect x="945" y="314" width="52" height="14" rx="3" class="c-mask"/><text x="971" y="324" class="t-edge-emphasis" font-size="8" text-anchor="middle">mapped</text></g>
+  <g><rect x="1272" y="321" width="62" height="14" rx="3" class="c-mask"/><text x="1303" y="331" class="t-edge-emphasis" font-size="8" text-anchor="middle">graph API</text></g>
+  <g><rect x="1375" y="423" width="230" height="14" rx="3" class="c-mask"/><text x="1490" y="433" class="t-edge-emphasis" font-size="8" text-anchor="middle">suggestions · initiatives · data requests · status</text></g>
+</svg>
