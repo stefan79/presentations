@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estate Scanner — deep dive · Trafigura</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../templates/themes/epam.css">
+  <style>
+    /* ─────────────────────────────────────────────────────────────
+       Deck: Estate Scanner deep dive — Trafigura RFP add-on section
+       ES 01–07 + appendices L–N. EPAM Internal · Confidential.
+       COLOUR ROLES: accent (blue) = resolution / key phrase; teal = value /
+       provided / positive; amber = complication + (mock)/illustrative flags;
+       purple = execution / graph. Mock figures are ALWAYS labelled.
+       ───────────────────────────────────────────────────────────── */
+    :root{
+      --accent:#2AA3E6; --accent-bg:rgba(42,163,230,0.14); --accent-tint:rgba(42,163,230,0.06);
+      --teal:#2FD1B0; --teal-bg:rgba(47,209,176,0.12);
+      --amber:#F2B84B; --amber-bg:rgba(242,184,75,0.12);
+      --purple:#A78BFA; --purple-bg:rgba(167,139,250,0.12);
+      --bg:#0F1722; --surface:#172231; --surface2:#1B2838;
+      --subtle:#8B9AA8; --ink:#B7C4D0; --head:#EEF2F5; --line:#2A3A4C;
+      --light:rgba(255,255,255,0.05); --neutral:#6F7E8C;
+      --r-main-font-size:24px;
+    }
+    .reveal{ background:var(--bg); }
+    .reveal::after{ display:none !important; }
+    .reveal .slides section{ padding:40px 46px 36px; height:720px; box-sizing:border-box; text-align:left; color:var(--ink); background:var(--bg); }
+    .reveal .slides section[data-marker]{ display:flex; flex-direction:column; }
+    html.print-pdf .reveal .slides section[data-marker]{ padding:40px 46px 36px !important; display:flex !important; flex-direction:column !important; }
+
+    /* chrome */
+    .reveal .marker{ position:absolute; top:14px; left:46px; font-family:var(--r-heading-font); font-size:13px; color:var(--subtle); letter-spacing:0.08em; font-weight:600; }
+    .reveal .deck-footer{ position:absolute; bottom:12px; left:46px; right:46px; display:flex; gap:12px; font-size:10.5px; color:var(--subtle); letter-spacing:0.02em; font-family:var(--r-heading-font); }
+    .reveal .deck-footer .right{ margin-left:auto; }
+
+    /* eyebrow + title */
+    .reveal .eyebrow{ font-family:var(--r-heading-font); font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:5px; display:flex; align-items:center; gap:10px; }
+    .reveal .title{ font-family:var(--r-heading-font); font-weight:800; color:var(--head); font-size:27px; line-height:1.1; letter-spacing:-0.02em; margin:0; max-width:99%; }
+    .reveal .title .ac{ color:var(--accent); }
+    .reveal .title .tl{ color:var(--teal); }
+    .reveal .stage{ flex:1; position:relative; margin-top:10px; min-height:0; display:flex; flex-direction:column; }
+
+    /* sub statement */
+    .reveal .sub{ font-size:14px; color:var(--subtle); line-height:1.32; margin-top:4px; }
+    .reveal .kernel{ background:var(--accent-tint); border-left:3px solid var(--accent); border-radius:6px; padding:8px 13px; font-size:14px; color:var(--head); line-height:1.32; }
+    .reveal .kernel .ac{ color:var(--accent); font-weight:600; }
+
+    /* body text */
+    .reveal .b{ font-size:14px; color:var(--ink); line-height:1.34; margin:5px 0; }
+    .reveal .lbl{ font-size:11.5px; color:var(--subtle); letter-spacing:0.02em; }
+    .reveal .lbl.caps{ text-transform:uppercase; letter-spacing:0.1em; font-weight:700; }
+    .reveal .cap{ font-size:12px; color:var(--subtle); line-height:1.32; }
+    .reveal b.h{ color:var(--head); }
+    .reveal .ac{ color:var(--accent); }
+    .reveal .tl{ color:var(--teal); }
+    .reveal .pu{ color:var(--purple); }
+    .reveal .am{ color:var(--amber); }
+
+    /* mock marks */
+    .reveal .src{ font-size:10px; font-weight:700; letter-spacing:0.02em; white-space:nowrap; }
+    .reveal .src.m{ color:var(--amber); }
+
+    /* cards */
+    .reveal .card{ background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:12px 14px; display:flex; flex-direction:column; }
+    .reveal .card h3{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:15px; margin:0 0 6px; }
+    .reveal .card.teal{ border-color:var(--teal); }
+    .reveal .card.amber{ border-color:var(--amber); }
+
+    /* bullet lists */
+    .reveal ul.blist{ list-style:none; margin:0; padding:0; }
+    .reveal ul.blist > li::marker{ content:""; }
+    .reveal ul.blist li{ position:relative; padding-left:15px; font-size:13px; color:var(--ink); line-height:1.3; margin:5px 0; }
+    .reveal ul.blist li::before{ content:""; position:absolute; left:0; top:7px; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+    .reveal ul.blist.teal li::before{ background:var(--teal); }
+    .reveal ul.blist.amber li::before{ background:var(--amber); }
+    .reveal ul.blist.sm li{ font-size:12px; margin:3.5px 0; line-height:1.28; }
+    .reveal ul.blist.sm li::before{ top:6px; }
+
+    /* numbered call-out circle */
+    .reveal .num{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; font-family:var(--r-heading-font); font-weight:800; font-size:13px; flex:none; }
+
+    /* band */
+    .reveal .band{ background:var(--accent-tint); border:1px solid var(--line); border-radius:8px; padding:10px 14px; font-size:14px; color:var(--head); line-height:1.36; }
+    .reveal .band .ac{ color:var(--accent); font-weight:600; }
+
+    /* generic data table */
+    .reveal table.dt{ width:100%; border-collapse:collapse; font-size:13px; }
+    .reveal table.dt th{ font-family:var(--r-heading-font); text-align:left; padding:6px 11px; border-bottom:1px solid var(--line); color:var(--head); font-weight:700; font-size:12.5px; vertical-align:bottom; }
+    .reveal table.dt td{ padding:5px 11px; border-bottom:1px solid rgba(139,148,158,0.14); color:var(--ink); vertical-align:top; line-height:1.3; }
+    .reveal table.dt td.k{ color:var(--head); font-weight:600; }
+
+    /* ── Estate Scanner deep-dive (ES 01–07 + appendices L–N) ── */
+    .reveal .grd{ background:linear-gradient(90deg,var(--accent),#8B5CF6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .reveal .tag-c{ color:#E35050; font-size:12px; font-style:italic; }
+    .reveal .tag-b{ color:#E35050; font-size:12px; font-style:italic; }
+    .reveal .tag-s{ color:#D97706; font-size:12px; font-style:italic; }
+    .reveal .gated{ background:rgba(242,184,75,0.1); border:1px solid rgba(242,184,75,0.35); border-radius:7px; padding:6px 12px; font-size:12px; color:var(--amber); margin-bottom:8px; }
+    .reveal .cpanel{ background:#0B0F1A; border-radius:9px; padding:12px 16px; font-family:"JetBrains Mono","Consolas",monospace; font-size:11.5px; color:#C4D3E0; line-height:1.55; overflow:hidden; white-space:pre; }
+    .reveal .cpanel .cc{ color:#6B7D8F; }.reveal .cpanel .cs{ color:#7EC8A0; }.reveal .cpanel .ck{ color:#7AB8E0; }
+    .reveal .co{ display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; border-radius:50%; background:var(--accent); color:#fff; font-family:var(--r-heading-font); font-weight:800; font-size:9.5px; vertical-align:middle; flex-shrink:0; }
+    .reveal .llm-band{ display:flex; border-radius:6px; overflow:hidden; flex-shrink:0; margin-top:8px; }
+    .reveal .llb-l{ flex:1; background:rgba(139,148,158,0.08); border:1px solid rgba(139,148,158,0.15); padding:5px 14px; font-size:11.5px; color:var(--subtle); }
+    .reveal .llb-r{ flex:1; background:rgba(167,139,250,0.08); border:1px solid rgba(167,139,250,0.15); border-left:none; padding:5px 14px; font-size:11.5px; color:#A78BFA; }
+    .reveal .chip-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .reveal .chip{ background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:3px 13px; font-size:12px; color:var(--head); font-weight:600; }
+    .reveal .bpleg{ position:absolute; right:0; bottom:0; font-size:10.5px; color:var(--subtle); display:flex; gap:10px; align-items:center; }
+    .reveal .bpl-b{ display:inline-block; width:14px; height:2px; background:var(--subtle); vertical-align:middle; margin-right:3px; }
+    .reveal .bpl-d{ display:inline-block; width:14px; height:0; border-top:2px dashed var(--subtle); vertical-align:middle; margin-right:3px; }
+    .reveal .ccard-row{ display:flex; gap:0; align-items:stretch; }
+    .reveal .ccard{ flex:1; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:11px 9px; display:flex; flex-direction:column; gap:4px; }
+    .reveal .ccard-sep{ display:flex; align-items:center; padding:0 3px; color:var(--neutral); font-size:13px; flex-shrink:0; }
+    .reveal .ccard h3{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:13px; margin:0; }
+    .reveal .ccard p{ font-size:11.5px; color:var(--ink); line-height:1.3; margin:0; }
+    .reveal .arch-box{ border-radius:8px; padding:9px 10px; display:flex; flex-direction:column; position:relative; min-width:0; }
+    .reveal .arch-box.ab-built{ background:var(--surface); border:1.5px solid var(--neutral); }
+    .reveal .arch-box.ab-plan{ background:transparent; border:1.5px dashed var(--neutral); }
+    .reveal .arch-box.ab-accent{ background:var(--accent-tint); border:1.5px solid var(--accent); }
+    .reveal .arch-box .abt{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:12px; line-height:1.2; }
+    .reveal .arch-box .abd{ font-size:10px; color:var(--subtle); line-height:1.2; margin-top:3px; }
+    .reveal .arch-box .abtech{ position:absolute; bottom:5px; right:6px; font-size:9px; color:var(--neutral); background:var(--bg); border-radius:4px; padding:1px 5px; border:1px solid var(--line); white-space:nowrap; }
+    .reveal .arow{ display:flex; align-items:center; padding:0 4px; flex-shrink:0; }
+    .reveal .arow .aln{ height:1px; background:var(--neutral); width:16px; }
+    .reveal .arow .ahd{ width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:5px solid var(--neutral); }
+    .reveal .arow .alb{ font-size:8.5px; color:var(--subtle); margin:0 3px; white-space:nowrap; }
+    .reveal .tz-outer{ display:flex; gap:7px; flex:1; min-height:0; }
+    .reveal .tz{ border-radius:9px; padding:10px; display:flex; flex-direction:column; gap:5px; }
+    .reveal .tz-a{ background:rgba(139,148,158,0.06); border:1px solid rgba(139,148,158,0.14); flex:0.75; }
+    .reveal .tz-b{ background:rgba(42,163,230,0.05); border:2px solid var(--accent); flex:1.5; }
+    .reveal .tz-c{ background:rgba(139,148,158,0.06); border:1px solid rgba(139,148,158,0.14); flex:0.65; }
+    .reveal .tz-lbl{ font-family:var(--r-heading-font); font-weight:800; font-size:9.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--subtle); }
+    .reveal .tz-b .tz-lbl{ color:var(--accent); }
+    .reveal .tz-box{ background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:7px 9px; }
+    .reveal .tz-box .tzt{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:11.5px; }
+    .reveal .tz-box .tzd{ font-size:10.5px; color:var(--subtle); line-height:1.25; margin-top:2px; }
+    .reveal .prov-chain{ display:flex; flex-direction:column; gap:0; }
+    .reveal .prov-step{ background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:8px 12px; }
+    .reveal .prov-step .pst{ font-family:var(--r-heading-font); font-weight:700; color:var(--head); font-size:12px; }
+    .reveal .prov-step .psd{ font-size:11px; color:var(--subtle); margin-top:2px; font-family:"JetBrains Mono","Consolas",monospace; }
+    .reveal .prov-arr{ text-align:center; color:var(--neutral); font-size:18px; line-height:1.5; }
+    .reveal .stnode{ border-radius:6px; padding:6px 10px; font-size:11.5px; }
+    .reveal .stnode-g{ background:rgba(139,148,158,0.1); border:1px solid rgba(139,148,158,0.2); color:var(--ink); }
+    .reveal .stnode-b{ background:var(--accent-tint); border:1px solid var(--accent); color:var(--head); font-weight:700; }
+    .reveal .stnode-t{ background:var(--teal-bg); border:1px solid var(--teal); color:var(--head); font-weight:700; }
+    .reveal .skill-col{ display:flex; flex-direction:column; gap:6px; flex:1; }
+    .reveal .skill-part{ background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:8px 11px; flex:1; }
+    .reveal .skill-part .spl{ font-family:var(--r-heading-font); font-weight:800; font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:4px; }
+    .reveal .skill-part .spc{ font-size:11.5px; color:var(--ink); line-height:1.3; }
+    .reveal .skill-part .spc.mono{ font-family:"JetBrains Mono","Consolas",monospace; font-size:10.5px; }
+    .reveal .sc-built{ display:inline-block; font-family:var(--r-heading-font); font-weight:700; font-size:9.5px; padding:1px 7px; border-radius:20px; background:var(--accent-bg); color:var(--accent); border:1px solid var(--accent); white-space:nowrap; }
+    .reveal .sc-plugin{ display:inline-block; font-family:var(--r-heading-font); font-weight:700; font-size:9.5px; padding:1px 7px; border-radius:20px; color:var(--subtle); border:1px dashed var(--neutral); white-space:nowrap; }
+    .reveal .sc-plan{ display:inline-block; font-family:var(--r-heading-font); font-weight:700; font-size:9.5px; padding:1px 7px; border-radius:20px; background:var(--light); color:var(--subtle); border:1px solid var(--line); white-space:nowrap; }
+    .reveal table.est{ width:100%; border-collapse:collapse; font-size:12.5px; }
+    .reveal table.est th{ background:var(--accent); color:#fff; font-family:var(--r-heading-font); font-weight:700; padding:6px 11px; text-align:left; font-size:12px; }
+    .reveal table.est td{ padding:5px 11px; border-bottom:1px solid rgba(139,148,158,0.1); color:var(--ink); vertical-align:top; line-height:1.3; }
+    .reveal table.est td.k{ color:var(--head); font-weight:600; }
+    .reveal table.mt2{ width:100%; border-collapse:collapse; font-size:12px; }
+    .reveal table.mt2 th{ background:var(--accent); color:#fff; font-family:var(--r-heading-font); font-weight:700; padding:5px 10px; text-align:left; font-size:11.5px; }
+    .reveal table.mt2 td{ padding:5px 10px; border-bottom:1px solid rgba(139,148,158,0.1); color:var(--ink); vertical-align:top; }
+    .reveal table.mt2 td.k{ color:var(--head); font-weight:600; }
+    .reveal .ccard .ctech{ margin-top:auto; padding-top:5px; border-top:1px solid var(--line); font-size:9px; color:var(--subtle); line-height:1.5; font-family:"JetBrains Mono","Consolas",monospace; }
+    @media print {
+      .reveal .grd{ background:none !important; -webkit-background-clip:unset !important; background-clip:unset !important; -webkit-text-fill-color:var(--accent) !important; color:var(--accent) !important; }
+      .reveal span[style*="-webkit-text-fill-color:transparent"]{ background:none !important; -webkit-background-clip:unset !important; background-clip:unset !important; -webkit-text-fill-color:var(--accent) !important; color:var(--accent) !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ── COVER — Under the hood ── -->
+      <section style="background:#0A0D12; padding:0; overflow:hidden;">
+        <div style="position:absolute; inset:0; background:#0A0D12 url('../trafigura-estate-integrated/assets/cover-trafigura.png') center/cover no-repeat; opacity:0.25;"></div>
+        <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(10,13,18,0.98) 0%, rgba(10,13,18,0.85) 50%, rgba(10,13,18,0.6) 100%);"></div>
+        <div style="position:absolute; left:56px; top:50%; transform:translateY(-50%); width:68%;">
+          <div style="font-family:var(--r-heading-font); font-size:13px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent); margin-bottom:18px;">Estate Scanner</div>
+          <h1 style="font-family:var(--r-heading-font); font-size:52px; font-weight:800; color:#fff; margin:0; letter-spacing:-0.02em; line-height:1.06;">How Estate Scanner <span style="background:linear-gradient(90deg,var(--accent),#8B5CF6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">works under the hood</span></h1>
+          <p style="font-size:18px; color:#9FB0BC; margin-top:20px; line-height:1.4; font-weight:400; max-width:90%;">Six capabilities, one graph. Steps 1–4 are deterministic — no model required.</p>
+        </div>
+        <aside class="notes">Marks the move from "what it looks like" to "how it works". The argument that follows: capabilities → building blocks → deployment → plugins and stitching → skills → other use cases.</aside>
+      </section>
+
+      <!-- ── ES 01/07 — Six capabilities ── -->
+      <section data-marker="ESTATE SCANNER · 01/07">
+        <h2 class="title">From raw exports to <span class="grd">costed savings initiatives in six steps</span></h2>
+        <div class="sub">What a user does with Estate Scanner, from first load to a decision-ready initiative.</div>
+        <div class="stage" style="margin-top:10px;">
+          <div class="ccard-row" style="height:430px;">
+            <div class="ccard">
+              <div style="flex:1; display:flex; flex-direction:column; gap:5px; min-height:0;">
+                <div style="font-size:20px;">📥</div>
+                <h3>1 · Load</h3>
+                <p>Bring in any export: SCCM, Tachyon, Defender, AppCat, CSV, Excel.</p>
+                <p>Every import gets a snapshot ID and full provenance.</p>
+              </div>
+              <div style="height:70px; box-sizing:border-box; flex-shrink:0; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--subtle); line-height:1.4; overflow:hidden;">Connect to any source type — APIs, log streams, flat files, cloud exports — via one plugin manifest per source.</div>
+            </div>
+            <div class="ccard-sep">›</div>
+            <div class="ccard">
+              <div style="flex:1; display:flex; flex-direction:column; gap:5px; min-height:0;">
+                <div style="font-size:20px;">🔗</div>
+                <h3>2 · Integrate</h3>
+                <p>Stitchers reconcile the same product across sources using normalised keys.</p>
+                <p>Every link carries a 0–1 confidence score — no fuzzy guessing.</p>
+              </div>
+              <div style="height:70px; box-sizing:border-box; flex-shrink:0; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--subtle); line-height:1.4; overflow:hidden;">Rules match the same product across all sources; each link gets a 0–1 confidence score.</div>
+            </div>
+            <div class="ccard-sep">›</div>
+            <div class="ccard">
+              <div style="flex:1; display:flex; flex-direction:column; gap:5px; min-height:0;">
+                <div style="font-size:20px;">🔍</div>
+                <h3>3 · Explore</h3>
+                <p>Follow a product to its installs, owners and alternatives.</p>
+                <p>Views, GraphQL, MCP tools, and REST — no raw query language needed.</p>
+              </div>
+              <div style="height:70px; box-sizing:border-box; flex-shrink:0; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--subtle); line-height:1.4; overflow:hidden;">Query via pre-built views, GraphQL, REST, or 11 MCP tools — no raw graph query language needed.</div>
+            </div>
+            <div class="ccard-sep">›</div>
+            <div class="ccard">
+              <div style="flex:1; display:flex; flex-direction:column; gap:5px; min-height:0;">
+                <div style="font-size:20px;">💡</div>
+                <h3>4 · Find savings</h3>
+                <p>The built-in rationalisation view queries spend rank, footprint, and capability overlap.</p>
+                <p>Pure graph queries — no model involved.</p>
+              </div>
+              <div style="height:70px; box-sizing:border-box; flex-shrink:0; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--subtle); line-height:1.4; overflow:hidden;">Ranks products by spend, footprint, and capability overlap — pure graph logic, no model needed.</div>
+            </div>
+            <div class="ccard-sep" style="border-left:1px dashed var(--neutral); height:70%; margin:auto 3px; width:1px; padding:0;"><!--divider--></div>
+            <div class="ccard" style="border-color:rgba(167,139,250,0.3);">
+              <div style="flex:1; display:flex; flex-direction:column; gap:5px; min-height:0;">
+                <div style="font-size:20px;">📋</div>
+                <h3>5 · Draft initiatives</h3>
+                <p>A Claude skill guide walks through turning a pattern into a costed initiative.</p>
+                <p>Each draft surfaces the questions that decide go or no-go.</p>
+              </div>
+              <div style="height:70px; box-sizing:border-box; flex-shrink:0; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--subtle); line-height:1.4; overflow:hidden;">A Claude skill turns the savings pattern into a costed initiative brief — asking for owners, costs, and go/no-go criteria.</div>
+            </div>
+            <div class="ccard-sep">›</div>
+            <div class="ccard" style="border-color:rgba(167,139,250,0.3);">
+              <div style="flex:1; display:flex; flex-direction:column; gap:5px; min-height:0;">
+                <div style="font-size:20px;">🔌</div>
+                <h3>6 · Extend</h3>
+                <p>Add a new data source — procurement, usage, HR — as it becomes available.</p>
+                <p>Each new source replaces an estimate with a fact.</p>
+              </div>
+              <div style="height:70px; box-sizing:border-box; flex-shrink:0; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--subtle); line-height:1.4; overflow:hidden;">Write a plugin manifest and scanner per new source — procurement, HR, telemetry. About a day's work per source.</div>
+            </div>
+          </div>
+          <div class="llm-band" style="margin-top:10px; flex-shrink:0;">
+            <div class="llb-l">Deterministic · no LLM — steps 1–4: load, integrate, explore, find</div>
+            <div class="llb-r">Skill-guided · model optional — step 5 · developer SDK: step 6</div>
+          </div>
+          <!-- Loop arrow: step 6 Extend → feeds back → step 1 Load -->
+          <div style="margin-top:4px; flex-shrink:0;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="66" viewBox="0 0 1000 66" preserveAspectRatio="none">
+              <defs>
+                <marker id="s1-loop-hd" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                  <path d="M 0,0 L 8,3 L 0,6 Z" fill="rgba(167,139,250,0.65)"/>
+                </marker>
+              </defs>
+              <path d="M 993,4 C 999,4 999,58 993,58 L 7,58 C 1,58 1,58 1,4"
+                    fill="none" stroke="rgba(167,139,250,0.38)" stroke-width="1.5" stroke-dasharray="5,3"
+                    marker-end="url(#s1-loop-hd)"/>
+              <rect x="175" y="50" width="650" height="15" rx="3" fill="rgba(10,13,18,0.94)"/>
+              <text x="500" y="62" text-anchor="middle" font-size="10" fill="rgba(139,148,158,0.7)"
+                    font-family="system-ui,sans-serif">
+                Each new source extends the graph — continuously feeding back into Load to grow coverage and develop new initiatives
+              </text>
+            </svg>
+          </div>
+        </div>
+        <aside class="notes">Step 4 (find) is deterministic: the rationalisation view runs via run_view, querying spend rank, footprint, and capability overlap — no model. Only step 5 (develop initiatives) uses a Claude skill guide (SKILL.md). The boundary band is the anti-skeptic device: show that steps 1–4 run without any LLM.</aside>
+      </section>
+
+      <!-- ── ES 02/07 — Six components ── -->
+      <section data-marker="ESTATE SCANNER · 02/07">
+        <h2 class="title">Six components, <span class="grd">each owns one capability</span></h2>
+        <div class="sub">Open, standard building blocks. Nothing proprietary sits between you and your data.</div>
+        <div class="stage" style="margin-top:10px;">
+          <div style="display:flex; gap:14px; flex:1; min-height:0;">
+            <!-- Architecture diagram — left 63% (archify SVG) -->
+            <div style="width:63%; align-self:stretch; min-height:0; display:flex;">
+              <img src="assets/es-components.svg" style="width:100%; height:100%; object-fit:contain; object-position:left top;" alt="Estate Scanner component diagram">
+            </div>
+            <!-- Mapping table — right 37% -->
+            <div style="width:37%; display:flex; flex-direction:column; gap:8px;">
+              <table class="mt2">
+                <thead><tr><th>Capability (slide 01)</th><th>Delivered by</th></tr></thead>
+                <tbody>
+                  <tr><td class="k">Load</td><td>Plugins + CLI loader</td></tr>
+                  <tr><td class="k">Integrate</td><td>Stitchers + catalogue</td></tr>
+                  <tr><td class="k">Explore</td><td>Server + UI, search index</td></tr>
+                  <tr><td class="k">Find savings patterns</td><td>MCP server + skills</td></tr>
+                  <tr><td class="k">Develop initiatives</td><td>Skills (agent layer)</td></tr>
+                  <tr><td class="k">Extend</td><td>New plugins</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Solid borders = built today; dashed = planned/rebuild. Technology names as chips on boxes. The mapping table ties architecture back to the user capabilities on slide 01.</aside>
+      </section>
+
+      <!-- ── ES 04/07 (Part 1) — Plugins ── -->
+      <section data-marker="ESTATE SCANNER · 04/07 · Part 1">
+        <h2 class="title">A new data source is <span class="grd">one small plugin away</span></h2>
+        <div class="sub" style="margin-bottom:8px;">Part 1 of 2 · Plugins</div>
+        <div class="stage" style="margin-top:8px;">
+          <div style="display:flex; gap:14px; flex:1; min-height:0;">
+            <div style="width:55%; display:flex; flex-direction:column; gap:6px;">
+              <div class="lbl caps" style="margin-bottom:4px;">Plugin code — TVM (CSV)</div>
+              <div class="cpanel" style="flex:1; font-size:10px;"><span class="ck">def</span> <span class="cs">parse</span>(path: Path) -> Inventory:
+    inv = Inventory()
+    <span class="ck">with</span> path.open(newline=<span class="cs">""</span>, encoding=<span class="cs">"utf-8-sig"</span>) <span class="ck">as</span> fh:
+        reader = csv.DictReader(fh)
+        lower = {(f <span class="ck">or</span> <span class="cs">""</span>).strip().lower(): f
+                 <span class="ck">for</span> f <span class="ck">in</span> (reader.fieldnames <span class="ck">or</span> [])}
+        vendor, name_col, machines = (
+            lower.get(<span class="cs">"vendor"</span>),
+            lower.get(<span class="cs">"name"</span>),
+            lower.get(<span class="cs">"total machines"</span>))
+        <span class="ck">if not</span> (vendor <span class="ck">and</span> name_col):
+            <span class="ck">return</span> inv
+        <span class="ck">for</span> row <span class="ck">in</span> reader:
+            publisher = (row.get(vendor) <span class="ck">or</span> <span class="cs">""</span>).strip()
+            name = (row.get(name_col) <span class="ck">or</span> <span class="cs">""</span>).strip()
+            <span class="ck">if not</span> name:
+                <span class="ck">continue</span>
+            count = _int(row.get(machines, <span class="cs">""</span>)) <span class="ck">if</span> machines <span class="ck">else</span> 0
+            inv.software.add(Software(
+                publisher=publisher, name=name,
+                machine_count=count))
+    <span class="ck">return</span> inv</div>
+            </div>
+            <div style="width:45%; display:flex; flex-direction:column; gap:6px;">
+              <div class="lbl caps" style="margin-bottom:4px;">assertions-0000.jsonl — sorted by (op, type, key)</div>
+              <div class="cpanel" style="flex:1; font-size:9px; white-space:pre-wrap; overflow-wrap:break-word;"><span class="cc"># one record per line — inv:Software node per CSV row</span>
+{<span class="ck">"op"</span>: <span class="cs">"node"</span>, <span class="ck">"type"</span>: <span class="cs">"inv:Software"</span>, <span class="ck">"key"</span>: {<span class="ck">"publisher"</span>: <span class="cs">"Acme Corp"</span>, <span class="ck">"name"</span>: <span class="cs">"Acme Reader"</span>}, <span class="ck">"props"</span>: {<span class="ck">"name"</span>: <span class="cs">"Acme Reader"</span>, <span class="ck">"publisher"</span>: <span class="cs">"Acme Corp"</span>, <span class="ck">"blockKey"</span>: <span class="cs">"acme reader"</span>, <span class="ck">"machineCount"</span>: 50}}
+{<span class="ck">"op"</span>: <span class="cs">"node"</span>, <span class="ck">"type"</span>: <span class="cs">"inv:Software"</span>, <span class="ck">"key"</span>: {<span class="ck">"publisher"</span>: <span class="cs">"Adobe"</span>, <span class="ck">"name"</span>: <span class="cs">"Acrobat Reader"</span>}, <span class="ck">"props"</span>: {<span class="ck">"name"</span>: <span class="cs">"Acrobat Reader"</span>, <span class="ck">"publisher"</span>: <span class="cs">"Adobe"</span>, <span class="ck">"blockKey"</span>: <span class="cs">"acrobat reader"</span>, <span class="ck">"machineCount"</span>: 340}}
+{<span class="ck">"op"</span>: <span class="cs">"node"</span>, <span class="ck">"type"</span>: <span class="cs">"inv:Software"</span>, <span class="ck">"key"</span>: {<span class="ck">"publisher"</span>: <span class="cs">"Microsoft"</span>, <span class="ck">"name"</span>: <span class="cs">"Office"</span>}, <span class="ck">"props"</span>: {<span class="ck">"name"</span>: <span class="cs">"Office"</span>, <span class="ck">"publisher"</span>: <span class="cs">"Microsoft"</span>, <span class="ck">"blockKey"</span>: <span class="cs">"office"</span>, <span class="ck">"machineCount"</span>: 1200}}</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:16px; margin-top:10px; font-size:12px; color:var(--ink);">
+            <div><span class="lbl caps" style="margin-right:5px;">Typical effort:</span>a few hours per source</div>
+            <div><span class="lbl caps" style="margin-right:5px;">Author needs:</span>Python · SDK · plugin.yaml — a technical person (the toolchain would overwhelm a business user)</div>
+            <div><span class="lbl caps" style="margin-right:5px;">Plugin generator skill:</span>included — Claude generates the full plugin scaffold from a sample file</div>
+          </div>
+        </div>
+        <aside class="notes">Answers "every new source will be a project" with a real plugin on screen. The provenance stack answers "where did that number come from". Callouts ①②③ tie to the code.</aside>
+      </section>
+
+      <!-- ── ES 04/07 (Part 2) — Stitching ── -->
+      <section data-marker="ESTATE SCANNER · 04/07 · Part 2">
+        <h2 class="title">Stitching reconciles <span class="grd">the same product across sources</span></h2>
+        <div class="sub" style="margin-bottom:8px;">Part 2 of 2 · Stitchers</div>
+        <div class="stage" style="margin-top:8px;">
+          <div style="display:flex; gap:14px; flex:1; min-height:0;">
+            <div style="width:33%; display:flex; flex-direction:column; gap:0;">
+              <div class="lbl caps" style="margin-bottom:6px;">Before stitching</div>
+              <div style="display:flex; flex-direction:column; gap:4px; margin-bottom:8px;">
+                <div class="stnode stnode-g">WinRAR 7.13 (64-bit) <span class="lbl">(from SCCM)</span></div>
+                <div class="stnode stnode-g">Winrar <span class="lbl">(from Defender)</span></div>
+              </div>
+              <div style="text-align:center; color:var(--accent); font-size:16px; margin:4px 0;">↓ stitch run ↓</div>
+              <div class="lbl caps" style="margin-bottom:6px;">After stitching</div>
+              <div class="stnode stnode-b">WinRAR <span class="lbl" style="color:var(--accent);">cat:Product · File Compression</span></div>
+              <div class="cap" style="margin-top:8px;">The catalogue may provide a capability label (e.g. "File Compression") if the loaded catalog ledger carries a HAS_CAPABILITY edge for that product.</div>
+            </div>
+            <div style="width:35%; display:flex; flex-direction:column; gap:6px;">
+              <div class="lbl caps" style="margin-bottom:4px;">stitchers/estate/stitcher.yaml</div>
+              <div class="cpanel" style="flex:1; font-size:10px;"><span class="ck">- id</span>: same-product-by-name
+  <span class="ck">action</span>: same_as
+  <span class="ck">from</span>:
+    <span class="ck">baseType</span>: System   <span class="cc"># inv:Software, cat:Product,</span>
+    <span class="ck">key</span>: [name]         <span class="cc"># appcat:Application — all at once</span>
+  <span class="ck">to</span>:
+    <span class="ck">baseType</span>: System
+    <span class="ck">key</span>: [name]
+  <span class="ck">normalise</span>:
+    - lowercase
+    - <span class="cs">'regex_replace(\b(x64|x86|64-bit|32-bit)\b, )'</span>
+    - <span class="cs">'regex_replace(v?\d+(\.\d+)+, )'</span>
+    - <span class="cs">'regex_replace([^a-z0-9 ]+, )'</span>
+    - <span class="cs">'regex_replace(\s+, )'</span>
+    - trim
+  <span class="ck">confidence</span>: 0.8</div>
+            </div>
+            <div style="width:32%; display:flex; flex-direction:column; gap:7px;">
+              <div class="lbl caps" style="margin-bottom:4px;">Stitch-run receipt</div>
+              <div class="cpanel" style="font-size:9.5px;">{
+  <span class="ck">"run"</span>:       <span class="cs">"estate-reconcile-a3f9c1"</span>,
+  <span class="ck">"created"</span>:   847,
+  <span class="ck">"removed"</span>:   0,
+  <span class="ck">"merged"</span>:    312,
+  <span class="ck">"conflicts"</span>: [],
+  <span class="ck">"rules"</span>: {
+    <span class="ck">"same-product-by-name"</span>:
+      { <span class="ck">"created"</span>: 831, <span class="ck">"removed"</span>: 0 },
+    <span class="ck">"same-host-by-shortname"</span>:
+      { <span class="ck">"created"</span>:  16, <span class="ck">"removed"</span>: 0 }
+  }
+}</div>
+              <div style="font-size:11.5px; color:var(--ink); display:flex; flex-direction:column; gap:4px;">
+                <div><b class="h">Created:</b> SAME_AS edges added this run.</div>
+                <div><b class="h">Removed:</b> edges from a prior run no longer matched.</div>
+                <div><b class="h">Merged:</b> entity nodes collapsed by transitive clustering.</div>
+                <div><b class="h">Conflicts:</b> reserved; always <code style="font-size:10px;">[]</code>.</div>
+              </div>
+            </div>
+          </div>
+          <div class="band" style="margin-top:10px;"><b class="h">Same input, same graph.</b> Re-running removes stale edges and re-adds current ones — asserted by <code style="font-size:10px;">test_stitch_integration.py:145</code> (second["removed"] == first["created"], link count unchanged). IDs are derived from the strong key and are stable across runs.</div>
+        </div>
+        <aside class="notes">Key skeptic rebuttal: "Fuzzy matching will merge the wrong things" — the rule is a deterministic regex pipeline on name; normalise steps are explicit and auditable. Conflicts field exists in the receipt schema but is always empty (detection not yet implemented). "Is this the LLM guessing?" — no, the rule is declarative YAML; same input always produces the same SAME_AS edges.</aside>
+      </section>
+
+      <!-- ── ES 04/07 (Part 3) — Views ── -->
+      <section data-marker="ESTATE SCANNER · 04/07 · Part 3">
+        <h2 class="title">A view is a <span class="grd">query + a layout — nothing else</span></h2>
+        <div class="sub" style="margin-bottom:8px;">Part 3 of 3 · plugins/catalog/plugin.yaml · view: installed-not-in-appcat</div>
+        <div class="stage" style="margin-top:8px;">
+          <div style="display:flex; gap:14px; flex:1; min-height:0;">
+            <div style="width:55%; display:flex; flex-direction:column; gap:6px;">
+              <div class="lbl caps" style="margin-bottom:4px;">View definition — installed-not-in-appcat</div>
+              <div class="cpanel" style="flex:1; font-size:9px; line-height:1.45;"><span class="ck">- view</span>: estate.view/v1
+  <span class="ck">id</span>: installed-not-in-appcat
+  <span class="ck">label</span>: <span class="cs">Installed — Not in AppCat</span>
+  <span class="ck">group</span>: Governance
+  <span class="ck">requires</span>: [<span class="cs">"cat:Product"</span>, <span class="cs">"appcat:Application"</span>]  <span class="cc"># ① only shown when both plugins loaded</span>
+  <span class="ck">data</span>:
+    <span class="ck">products</span>:
+      <span class="ck">query</span>:
+        <span class="ck">query</span>: <span class="cs">"estate.query/v1"</span>
+        <span class="ck">start</span>: { <span class="ck">type</span>: <span class="cs">"inv:Software"</span>, <span class="ck">as</span>: s,   <span class="cc"># ② start at installed software</span>
+                 <span class="ck">where</span>: { <span class="ck">machineCount</span>: { <span class="ck">exists</span>: <span class="cs">true</span> } } }
+        <span class="ck">steps</span>:
+          - { <span class="ck">relations</span>: [<span class="cs">"SAME_AS"</span>], <span class="ck">direction</span>: out, <span class="ck">as</span>: e,
+              <span class="ck">to</span>: { <span class="ck">baseType</span>: <span class="cs">"Entity"</span> } }          <span class="cc"># ③ hop to reconciled Entity</span>
+          - { <span class="ck">relations</span>: [<span class="cs">"SAME_AS"</span>], <span class="ck">direction</span>: in, <span class="ck">as</span>: p,
+              <span class="ck">to</span>: { <span class="ck">type</span>: <span class="cs">"cat:Product"</span> } }          <span class="cc"># ④ back to catalogue product</span>
+          - { <span class="ck">relations</span>: [<span class="cs">"SAME_AS"</span>], <span class="ck">direction</span>: out, <span class="ck">as</span>: e2,
+              <span class="ck">to</span>: { <span class="ck">baseType</span>: <span class="cs">"Entity"</span> } }
+          - { <span class="ck">relations</span>: [<span class="cs">"SAME_AS"</span>], <span class="ck">direction</span>: in, <span class="ck">as</span>: a,
+              <span class="ck">to</span>: { <span class="ck">type</span>: <span class="cs">"appcat:Application"</span> },
+              <span class="ck">optional</span>: <span class="cs">true</span> }                       <span class="cc"># ⑤ optional — absent = gap</span>
+        <span class="ck">aggregate</span>:
+          <span class="ck">groupBy</span>:
+            - { <span class="ck">expr</span>: <span class="cs">"p.name"</span>,           <span class="ck">as</span>: product }
+            - { <span class="ck">expr</span>: <span class="cs">"p.classification"</span>, <span class="ck">as</span>: classification }
+          <span class="ck">metrics</span>:
+            - { <span class="ck">fn</span>: sum,           <span class="ck">expr</span>: <span class="cs">"s.machineCount"</span>, <span class="ck">as</span>: machines }
+            - { <span class="ck">fn</span>: countDistinct, <span class="ck">expr</span>: <span class="cs">"a.key"</span>,         <span class="ck">as</span>: appcatRecords }
+          <span class="ck">having</span>: { <span class="ck">appcatRecords</span>: { <span class="ck">eq</span>: 0 } }       <span class="cc"># ⑥ keep only the gaps</span>
+          <span class="ck">orderBy</span>: [{ <span class="ck">by</span>: machines, <span class="ck">dir</span>: desc }]
+  <span class="ck">layout</span>:
+    <span class="ck">component</span>: Stack
+    <span class="ck">children</span>:
+      - <span class="ck">component</span>: DataTable
+        <span class="ck">props</span>:
+          <span class="ck">columns</span>: [product, classification, machines]
+          <span class="ck">formats</span>: { <span class="ck">machines</span>: { <span class="ck">kind</span>: number } }
+          <span class="ck">rows</span>: { $data: products.groups }           <span class="cc"># ⑦ bind query result to table</span></div>
+            </div>
+            <div style="width:45%; display:flex; flex-direction:column; gap:8px;">
+              <div class="lbl caps" style="margin-bottom:2px;">What it renders</div>
+              <div style="font-size:12px; color:var(--ink); line-height:1.5;">A DataTable of paid products installed across N machines with no AppCat registration — ranked by machine footprint, ready to act on. No code, no Cypher.</div>
+              <div class="lbl caps" style="margin-bottom:2px; margin-top:4px;">Annotations</div>
+              <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                <tbody>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:5px 6px; width:30px; font-weight:700; color:var(--accent); vertical-align:top;">①</td>
+                    <td style="padding:5px 6px; color:var(--ink); vertical-align:top;"><b class="h">requires</b> — view stays invisible until both plugin types are loaded; safe to ship with the plugin</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:5px 6px; font-weight:700; color:var(--accent); vertical-align:top;">②–④</td>
+                    <td style="padding:5px 6px; color:var(--ink); vertical-align:top;"><b class="h">steps</b> — graph walk via SAME_AS crosses plugin boundaries (inv → Entity → catalog) without writing Cypher</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:5px 6px; font-weight:700; color:var(--accent); vertical-align:top;">⑤</td>
+                    <td style="padding:5px 6px; color:var(--ink); vertical-align:top;"><b class="h">optional: true</b> — the missing AppCat record IS the finding; optional keeps rows where the join fails</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:5px 6px; font-weight:700; color:var(--accent); vertical-align:top;">⑥</td>
+                    <td style="padding:5px 6px; color:var(--ink); vertical-align:top;"><b class="h">having</b> — filters after aggregation; <code style="font-size:10px;">appcatRecords: {eq: 0}</code> isolates the gap</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:5px 6px; font-weight:700; color:var(--accent); vertical-align:top;">⑦</td>
+                    <td style="padding:5px 6px; color:var(--ink); vertical-align:top;"><b class="h">$data binding</b> — layout and query are separate; swap DataTable for Markdown + a stat and the query stays unchanged</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="band" style="margin-top:10px;">A new view needs only a new start type, different steps, a groupBy/metrics aggregate, and a rows binding — all declarative YAML; no Python, no Cypher, no server code.</div>
+        </div>
+        <aside class="notes">Key claim: "customisation is just YAML, not code." ① shows conditional loading; ⑤ optional is the gap-finding pattern; ⑦ shows layout decoupled from query. Skeptic: "we'd have to learn a new query language" — it's a graph walk as YAML steps; Neo4j stays hidden. The $data binding is the only "magic" — worth naming explicitly.</aside>
+      </section>
+
+      <!-- ── ES 05/07 — Skills ── -->
+      <section data-marker="ESTATE SCANNER · 05/07">
+        <h2 class="title">Skills turn the graph into <span class="grd">savings patterns and initiatives</span></h2>
+        <div class="sub">A skill is a written procedure an agent follows. It reads the graph through MCP and never writes to it.</div>
+        <div class="stage" style="margin-top:8px;">
+          <div style="display:flex; gap:12px; flex:1; min-height:0;">
+            <!-- MCP tool catalogue -->
+            <div style="width:37%; display:flex; flex-direction:column; gap:6px;">
+              <div class="lbl caps" style="margin-bottom:4px;">MCP — apps/server/estate_server/mcp/tools.py</div>
+              <table style="width:100%; border-collapse:collapse; font-size:10px; flex:1;">
+                <thead>
+                  <tr style="background:var(--surface2); border-bottom:1px solid var(--line);">
+                    <th style="padding:3px 8px; text-align:left; font-family:var(--r-heading-font); font-weight:700; color:var(--subtle); font-size:9px; white-space:nowrap;">TOOL</th>
+                    <th style="padding:3px 8px; text-align:left; font-family:var(--r-heading-font); font-weight:700; color:var(--subtle); font-size:9px;">RETURNS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:3px 8px; font-family:'JetBrains Mono','Consolas',monospace; color:var(--accent); white-space:nowrap;">describe_ontology</td>
+                    <td style="padding:3px 8px; color:var(--ink);">types, facets, relations and example questions</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:3px 8px; font-family:'JetBrains Mono','Consolas',monospace; color:var(--accent); white-space:nowrap;">search</td>
+                    <td style="padding:3px 8px; color:var(--ink);">elements matching a text query (lexical or semantic)</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:3px 8px; font-family:'JetBrains Mono','Consolas',monospace; color:var(--accent); white-space:nowrap;">get_element</td>
+                    <td style="padding:3px 8px; color:var(--ink);">full properties of one element by ID</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:3px 8px; font-family:'JetBrains Mono','Consolas',monospace; color:var(--accent); white-space:nowrap;">neighbours</td>
+                    <td style="padding:3px 8px; color:var(--ink);">connected nodes, type-filtered, both directions</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:3px 8px; font-family:'JetBrains Mono','Consolas',monospace; color:var(--accent); white-space:nowrap;">query</td>
+                    <td style="padding:3px 8px; color:var(--ink);">named pattern query (defined in plugin manifest)</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:3px 8px; font-family:'JetBrains Mono','Consolas',monospace; color:var(--accent); white-space:nowrap;">aggregate</td>
+                    <td style="padding:3px 8px; color:var(--ink);">exact counts, sums, averages — never approximated</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:3px 8px; font-family:'JetBrains Mono','Consolas',monospace; color:var(--accent); white-space:nowrap;">analyze</td>
+                    <td style="padding:3px 8px; color:var(--ink);">structural analyses: trace, lineage, slice, coupling</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:3px 8px; font-family:'JetBrains Mono','Consolas',monospace; color:var(--accent); white-space:nowrap;">list_queries</td>
+                    <td style="padding:3px 8px; color:var(--ink);">all named queries available in the project</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:3px 8px; font-family:'JetBrains Mono','Consolas',monospace; color:var(--accent); white-space:nowrap;">run_query</td>
+                    <td style="padding:3px 8px; color:var(--ink);">execute a named query by name with params</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid rgba(139,148,158,0.1);">
+                    <td style="padding:3px 8px; font-family:'JetBrains Mono','Consolas',monospace; color:var(--accent); white-space:nowrap;">list_views</td>
+                    <td style="padding:3px 8px; color:var(--ink);">all views available in the project</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:3px 8px; font-family:'JetBrains Mono','Consolas',monospace; color:var(--accent); white-space:nowrap;">run_view</td>
+                    <td style="padding:3px 8px; color:var(--ink);">execute a named view by name with params</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="cap">All 11 tools are read-only — writes go through the ingest REST API only.</div>
+            </div>
+            <div style="width:1px; background:var(--line); flex-shrink:0;"></div>
+            <!-- Skill 1: explore-estate -->
+            <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+              <div class="lbl caps" style="margin-bottom:4px;">Skill: explore-estate</div>
+              <div class="skill-part">
+                <div class="spl">Asked</div>
+                <div class="spc">"Which tools do the same job as something we already pay for?"</div>
+              </div>
+              <div class="skill-part">
+                <div class="spl">MCP calls</div>
+                <div class="spc mono" style="white-space:pre; font-size:10px;">describe_ontology           → learn types, facets, questions
+run_view("rationalisation") → footprint × alternatives
+aggregate(...)              → exact counts and saving</div>
+              </div>
+              <div class="skill-part" style="flex:1.5;">
+                <div class="spl">Result</div>
+                <div class="spc mono" style="white-space:pre; font-size:10px;">WinRAR [inv:Software · 1,847 machines]
+  → same capability: 7-Zip (free, open source)
+  → potential saving: £31,200 / yr
+  → confidence: 0.91 (fuzzy match + HAS_CAPABILITY)</div>
+              </div>
+            </div>
+            <div style="width:1px; background:var(--line); flex-shrink:0;"></div>
+            <!-- Skill 2: extract-requirements -->
+            <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+              <div class="lbl caps" style="margin-bottom:4px;">Skill: extract-requirements</div>
+              <div class="skill-part">
+                <div class="spl">Asked</div>
+                <div class="spc">"Draft a savings initiative for WinRAR → 7-Zip."</div>
+              </div>
+              <div class="skill-part">
+                <div class="spl">MCP calls</div>
+                <div class="spc mono" style="white-space:pre; font-size:10px;">run_view("rationalisation")  → footprint + cost data
+neighbours("WinRAR entity")  → affected teams / hosts
+query(...)                   → appcat owner + criticality</div>
+              </div>
+              <div class="skill-part" style="flex:1.5;">
+                <div class="spl">Result — initiative one-pager</div>
+                <div class="spc mono" style="white-space:pre; font-size:10px;">Title:             WinRAR → 7-Zip (1,847 machines)
+Affected products: WinRAR 7.x (SCCM + TVM confirmed)
+Owners:            3 AppCat owners (from graph)
+Estimated saving:  £31,200 / yr (listPrice × machineCount)
+Open questions:    - 7-Zip handles .rar for all use cases?
+                   - Silent deploy (SCCM or Tachyon?)</div>
+              </div>
+            </div>
+          </div>
+          <div class="llm-band" style="margin-top:8px;">
+            <div class="llb-l">MCP returns facts from the graph — model writes the analysis — a person decides</div>
+            <div class="llb-r"><b style="font-weight:700;">Skill Workbench</b> — write prompt, replay on mock MCP, compare models for accuracy and cost before deploying</div>
+          </div>
+        </div>
+        <aside class="notes">Key skeptic rebuttals: "The model invents numbers" — every figure in the result came from an MCP call against the graph; show the call chain. "Without the LLM, nothing works" — skills are on top; steps 1–4 (load, integrate, explore, find) work without any model. "Building skills sounds hard" — the Skill Workbench lets you write, replay on mock MCP, and compare models before deploying.</aside>
+      </section>
+
+      <!-- ── ES 06/07 — What it was built for ── -->
+      <section data-marker="ESTATE SCANNER · 06/07">
+        <h2 class="title">Built for distributed software estates — <span class="grd">cost optimisation is one application</span></h2>
+        <div class="sub">Overlays source code, CI/CD, infrastructure and observability into one queryable graph. New questions need new plugins, not a new tool.</div>
+        <div class="stage" style="margin-top:10px;">
+          <table class="est" style="flex:1; overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="width:30%;">Use case</th>
+                <th style="width:35%;">What goes in</th>
+                <th style="width:35%;">What comes out</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="k">EA portfolio &amp; tech-debt map</td>
+                <td>Source code, services, CI/CD pipelines, IaC</td>
+                <td>Application ownership, coupling map, tech-debt heat map</td>
+              </tr>
+              <tr>
+                <td class="k">Migration wave planning</td>
+                <td>Call graphs, interfaces, data accesses, batch jobs</td>
+                <td>Dependency-safe migration waves, Strangler Fig anchors</td>
+              </tr>
+              <tr>
+                <td class="k">Domain-Driven Design</td>
+                <td>Code, bounded contexts, service mesh topology</td>
+                <td>Domain map, coupling violations, refactor targets</td>
+              </tr>
+              <tr>
+                <td class="k">Agentic SDLC — citation traceability</td>
+                <td>Code, knowledge base, spec artefacts</td>
+                <td>Lineage graph: knowledge → spec → code, certification evidence</td>
+              </tr>
+              <tr>
+                <td class="k">Software rationalisation <span class="lbl">(this engagement)</span></td>
+                <td>SCCM, Tachyon, Defender, AppCat</td>
+                <td>Savings candidates, initiatives</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="notes">The estate scanner was built as EA tooling — a live, queryable graph of the distributed software estate overlaying code, CI/CD, infrastructure and observability. The software rationalisation use case adds a commercial data layer (SCCM, TVM, AppCat) to the same architecture. The citation-traceability use case (agentic SDLC) treats the estate scanner graph as a future source for the lineage graph (see "From Citation to Certification" paper). Skeptic: "Everything possible, nothing built" — point to the bottom row: same graph, same plugins, running on Trafigura data today.</aside>
+      </section>
+
+      <!-- ── ES APPENDIX A — Findings + outlook ── -->
+      <section data-marker="ES APPENDIX A">
+        <div class="eyebrow">Estate Scanner · Appendix A</div>
+        <h2 class="title">What Trafigura's data already shows — <span class="grd">and where it leads</span></h2>
+        <div class="sub">3 Trafigura source files · 2,439 records processed · 0 errors</div>
+        <div class="stage" style="margin-top:10px;">
+          <div style="display:flex; gap:10px; margin-bottom:10px;">
+            <div class="card" style="flex:1; text-align:center; padding:12px 10px;">
+              <div style="font-size:38px; font-weight:800; color:var(--accent); line-height:1; font-family:var(--r-heading-font);">130</div>
+              <div style="font-size:10.5px; color:var(--ink); margin-top:5px; line-height:1.3;">capability groups with<br>overlapping products</div>
+            </div>
+            <div class="card" style="flex:1; text-align:center; padding:12px 10px;">
+              <div style="font-size:38px; font-weight:800; color:var(--accent); line-height:1; font-family:var(--r-heading-font);">174</div>
+              <div style="font-size:10.5px; color:var(--ink); margin-top:5px; line-height:1.3;">internal apps with<br>paid components</div>
+            </div>
+            <div class="card" style="flex:1; text-align:center; padding:12px 10px;">
+              <div style="font-size:38px; font-weight:800; color:var(--accent); line-height:1; font-family:var(--r-heading-font);">101</div>
+              <div style="font-size:10.5px; color:var(--ink); margin-top:5px; line-height:1.3;">external paid portals<br>and services</div>
+            </div>
+            <div class="card" style="flex:1; text-align:center; padding:12px 10px;">
+              <div style="font-size:38px; font-weight:800; color:var(--accent); line-height:1; font-family:var(--r-heading-font);">63</div>
+              <div style="font-size:10.5px; color:var(--ink); margin-top:5px; line-height:1.3;">items pending<br>name enrichment</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; flex:1; min-height:0;">
+            <div class="card" style="flex:1; padding:11px 13px; display:flex; flex-direction:column;">
+              <div class="lbl caps" style="margin-bottom:6px;">Immediate actions</div>
+              <ul class="blist sm" style="margin:0; flex:1;">
+                <li>Triage the 130 overlap groups by machine footprint — identify the first initiatives</li>
+                <li>Load procurement and contract data — replace savings estimates with real annual costs</li>
+                <li>Load usage and access logs — surface unused licences and leavers</li>
+                <li>Resolve 63 unrecognised items with vendor and SAM team input</li>
+              </ul>
+            </div>
+            <div class="card" style="flex:1; padding:11px 13px; display:flex; flex-direction:column;">
+              <div class="lbl caps" style="margin-bottom:6px;">Broader estate intelligence</div>
+              <ul class="blist sm" style="margin:0; flex:1;">
+                <li><b class="h">EA portfolio &amp; migration</b> — extend with code, CI/CD and call graphs for migration wave planning</li>
+                <li><b class="h">Domain-Driven Design</b> — service mesh and bounded-context overlays turn the estate into a refactoring map</li>
+                <li><b class="h">Agentic SDLC</b> — the estate graph is the future source for citation lineage: knowledge → spec → code</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Closing slide. Left: findings from the Trafigura run — real numbers from the colleague's analysis of SCCM, Tachyon TVM, and AppCat exports. Right: what comes next — immediate triage actions and the broader estate intelligence horizon (migration planning, DDD, agentic SDLC).</aside>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+  <script src="../../node_modules/reveal.js/plugin/notes/notes.js"></script>
+  <script>
+    document.querySelectorAll('.reveal .slides section[data-marker]').forEach(function (s) {
+      var m = s.dataset.marker;
+      var marker = document.createElement('div');
+      marker.className = 'marker'; marker.textContent = m; s.appendChild(marker);
+      var f = document.createElement('div');
+      f.className = 'deck-footer';
+      f.innerHTML = '<span>EPAM · Trafigura · Estate Scanner — Technical deep dive</span>' +
+                    '<span class="right">' + m + '</span>';
+      s.appendChild(f);
+    });
+    Reveal.initialize({ width: 1280, height: 720, margin: 0, center: false, hash: true, slideNumber: false, transition: 'slide', plugins: [RevealNotes] });
+  </script>
+</body>
+</html>

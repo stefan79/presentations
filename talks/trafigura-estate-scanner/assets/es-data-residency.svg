@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 338" role="img" aria-label="Estate Scanner — data residency diagram">
+<style>
+  :root{
+    --mask:#0f172a; --text:#ffffff; --text-muted:#94a3b8;
+    --accent:#2AA3E6; --teal-stroke:#34d399; --arrow:#64748b; --arrow-emphasis:#34d399;
+    --frontend-fill:rgba(8,51,68,0.40);   --frontend-stroke:#22d3ee;
+    --backend-fill:rgba(6,78,59,0.40);    --backend-stroke:#34d399;
+    --database-fill:rgba(76,29,149,0.40); --database-stroke:#a78bfa;
+    --cloud-fill:rgba(120,53,15,0.30);    --cloud-stroke:#fbbf24;
+    --external-fill:rgba(30,41,59,0.50);  --external-stroke:#94a3b8;
+  }
+  text{ font-family:'DM Sans','Outfit','Helvetica Neue',Arial,sans-serif; }
+  .c-grid{ stroke:transparent; fill:none; }
+  .c-mask{ fill:var(--mask); stroke:none; }
+  .c-frontend{ fill:var(--frontend-fill); stroke:var(--frontend-stroke); }
+  .c-backend{ fill:var(--backend-fill); stroke:var(--backend-stroke); }
+  .c-database{ fill:var(--database-fill); stroke:var(--database-stroke); }
+  .c-cloud{ fill:var(--cloud-fill); stroke:var(--cloud-stroke); }
+  .c-external{ fill:var(--external-fill); stroke:var(--external-stroke); }
+  .t-primary{ fill:var(--text); }
+  .t-muted{ fill:var(--text-muted); }
+  .t-accent{ fill:var(--accent); }
+  .t-database{ fill:var(--database-stroke); }
+  .t-cloud{ fill:var(--cloud-stroke); }
+  .t-teal{ fill:var(--teal-stroke); }
+  .t-edge-default{ fill:var(--arrow); }
+  .t-edge-emphasis{ fill:var(--arrow-emphasis); }
+  .a-default{ stroke:var(--arrow); fill:none; }
+  .a-emphasis{ stroke:var(--arrow-emphasis); fill:none; }
+  .m-default{ fill:var(--arrow); }
+  .m-emphasis{ fill:var(--arrow-emphasis); }
+  .semantic-sigil{ fill:none; stroke:currentColor; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; opacity:0.76; }
+  .semantic-sigil .sigil-fill{ fill:currentColor; stroke:none; }
+  .s-frontend{ color:var(--frontend-stroke); }
+  .s-backend{ color:var(--backend-stroke); }
+  .s-database{ color:var(--database-stroke); }
+  .s-cloud{ color:var(--cloud-stroke); }
+  .s-external{ color:var(--external-stroke); }
+  [data-node-id] > rect:not(.c-mask){ filter:drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
+  .zone-lbl{ font-size:9px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; }
+</style>
+  <title>Estate Scanner — data residency diagram</title>
+  <defs>
+    <marker id="ah"  markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" class="m-default"/></marker>
+    <marker id="ahe" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" class="m-emphasis"/></marker>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0L0 0 0 40" class="c-grid" stroke-width="0.5"/></pattern>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+  <!-- ══ zone containers ══ -->
+
+  <!-- Zone A: Source systems — x=8,y=24,w=140,h=302 -->
+  <rect x="8" y="24" width="140" height="302" rx="10" fill="rgba(30,41,59,0.20)" stroke="#4a5568" stroke-width="1.2" stroke-dasharray="6,3"/>
+  <text x="78" y="40" class="zone-lbl" fill="#64748b" text-anchor="middle">Source systems</text>
+
+  <!-- Zone B: Trafigura hyperscaler account — x=158,y=24,w=376,h=302 (label rendered late, see bottom) -->
+  <rect x="158" y="24" width="376" height="302" rx="10" fill="rgba(42,163,230,0.04)" stroke="var(--accent)" stroke-width="2"/>
+
+  <!-- Zone C: Users — x=544,y=24,w=138,h=302 -->
+  <rect x="544" y="24" width="138" height="302" rx="10" fill="rgba(30,41,59,0.20)" stroke="#4a5568" stroke-width="1.2" stroke-dasharray="6,3"/>
+  <text x="613" y="40" class="zone-lbl" fill="#64748b" text-anchor="middle">Users</text>
+
+  <!-- Zone D: Separate subscription — x=692,y=120,w=120,h=138 -->
+  <rect x="692" y="120" width="120" height="138" rx="8" fill="rgba(120,53,15,0.14)" stroke="var(--cloud-stroke)" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="752" y="135" class="zone-lbl" fill="var(--cloud-stroke)" text-anchor="middle" font-size="8.5">Separate subscription</text>
+
+  <!-- ══ arrows ══ -->
+
+  <!-- Source systems → Scanners+Loaders (at y=94, Scanners center) -->
+  <path d="M148,94 L168,94" class="a-default" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Scanners+Loaders → Estate Scanner runtime -->
+  <path d="M288,94 L300,94" class="a-emphasis" stroke-width="2" marker-end="url(#ahe)"/>
+
+  <!-- Estate Scanner runtime → GraphQL endpoint (upper API port) -->
+  <path d="M424,84 L436,84" class="a-emphasis" stroke-width="1.8" marker-end="url(#ahe)"/>
+
+  <!-- Estate Scanner runtime → MCP endpoint (lower API port) -->
+  <path d="M424,194 L436,194" class="a-emphasis" stroke-width="1.8" marker-end="url(#ahe)"/>
+
+  <!-- GraphQL endpoint → Analysts -->
+  <path d="M532,84 L544,84" class="a-default" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- MCP endpoint → Agent harness -->
+  <path d="M532,194 L544,194" class="a-default" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Agent harness → Model endpoint (separate subscription) -->
+  <path d="M682,194 L692,194" class="a-default" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- ══ nodes — Zone A ══ -->
+
+  <!-- SCCM -->
+  <g data-node-id="sccm" data-node-kind="external"><title>SCCM</title>
+    <rect x="18" y="42" width="120" height="38" rx="5" class="c-mask"/>
+    <rect x="18" y="42" width="120" height="38" rx="5" class="c-external" stroke-width="1.5"/>
+    <g class="semantic-sigil s-external" transform="translate(26,49) scale(0.72)"><rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/><path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/></g>
+    <text x="78" y="65" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">SCCM</text>
+  </g>
+
+  <!-- Tachyon -->
+  <g data-node-id="tachyon" data-node-kind="external"><title>Tachyon</title>
+    <rect x="18" y="84" width="120" height="38" rx="5" class="c-mask"/>
+    <rect x="18" y="84" width="120" height="38" rx="5" class="c-external" stroke-width="1.5"/>
+    <g class="semantic-sigil s-external" transform="translate(26,91) scale(0.72)"><rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/><path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/></g>
+    <text x="78" y="107" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Tachyon</text>
+  </g>
+
+  <!-- Defender TVM -->
+  <g data-node-id="defender" data-node-kind="external"><title>Defender TVM</title>
+    <rect x="18" y="126" width="120" height="38" rx="5" class="c-mask"/>
+    <rect x="18" y="126" width="120" height="38" rx="5" class="c-external" stroke-width="1.5"/>
+    <g class="semantic-sigil s-external" transform="translate(26,133) scale(0.72)"><rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/><path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/></g>
+    <text x="78" y="149" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Defender TVM</text>
+  </g>
+
+  <!-- AppCat -->
+  <g data-node-id="appcat" data-node-kind="external"><title>AppCat</title>
+    <rect x="18" y="168" width="120" height="38" rx="5" class="c-mask"/>
+    <rect x="18" y="168" width="120" height="38" rx="5" class="c-external" stroke-width="1.5"/>
+    <g class="semantic-sigil s-external" transform="translate(26,175) scale(0.72)"><rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/><path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/></g>
+    <text x="78" y="191" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">AppCat</text>
+  </g>
+
+  <!-- Procurement (planned) -->
+  <g data-node-id="procurement" data-node-kind="external"><title>Procurement (planned)</title>
+    <rect x="18" y="210" width="120" height="38" rx="5" class="c-mask"/>
+    <rect x="18" y="210" width="120" height="38" rx="5" fill="rgba(30,41,59,0.20)" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,3"/>
+    <g class="semantic-sigil s-external" transform="translate(26,217) scale(0.72)"><rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/><path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/></g>
+    <text x="78" y="227" class="t-muted" font-size="10" font-weight="600" text-anchor="middle">Procurement</text>
+    <text x="78" y="241" class="t-muted" font-size="8" text-anchor="middle">planned</text>
+  </g>
+
+  <!-- HR · Usage (planned) -->
+  <g data-node-id="hr-usage" data-node-kind="external"><title>HR · Usage (planned)</title>
+    <rect x="18" y="252" width="120" height="38" rx="5" class="c-mask"/>
+    <rect x="18" y="252" width="120" height="38" rx="5" fill="rgba(30,41,59,0.20)" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,3"/>
+    <g class="semantic-sigil s-external" transform="translate(26,259) scale(0.72)"><rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/><path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/></g>
+    <text x="78" y="269" class="t-muted" font-size="10" font-weight="600" text-anchor="middle">HR · Usage</text>
+    <text x="78" y="283" class="t-muted" font-size="8" text-anchor="middle">planned</text>
+  </g>
+
+  <!-- ══ nodes — Zone B ══ -->
+
+  <!-- Scanners + Loaders — x=168,y=44,w=120,h=100 -->
+  <g data-node-id="scanners" data-node-kind="backend"><title>Scanners + Loaders</title>
+    <rect x="168" y="44" width="120" height="100" rx="6" class="c-mask"/>
+    <rect x="168" y="44" width="120" height="100" rx="6" class="c-backend" stroke-width="1.5"/>
+    <g class="semantic-sigil s-backend" transform="translate(178,54) scale(0.82)"><path d="M6 3 3 8l3 5M10 3l3 5-3 5"/></g>
+    <text x="228" y="92" class="t-primary" font-size="11.5" font-weight="600" text-anchor="middle">Scanners</text>
+    <text x="228" y="107" class="t-primary" font-size="11.5" font-weight="600" text-anchor="middle">+ Loaders</text>
+    <text x="228" y="126" class="t-muted" font-size="8.5" text-anchor="middle">admin host · plugins</text>
+  </g>
+
+  <!-- Estate Scanner runtime — x=300,y=44,w=124,h=218 -->
+  <g data-node-id="es-runtime" data-node-kind="database"><title>Estate Scanner runtime</title>
+    <rect x="300" y="44" width="124" height="218" rx="7" class="c-mask"/>
+    <rect x="300" y="44" width="124" height="218" rx="7" class="c-database" stroke-width="2.5"/>
+    <g class="semantic-sigil s-database" transform="translate(312,56) scale(0.92)"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></g>
+    <text x="362" y="132" class="t-primary" font-size="12.5" font-weight="700" text-anchor="middle">Estate Scanner</text>
+    <text x="362" y="147" class="t-primary" font-size="12.5" font-weight="700" text-anchor="middle">runtime</text>
+    <text x="362" y="166" class="t-muted" font-size="9" text-anchor="middle">Graph DB · Search index</text>
+    <text x="362" y="179" class="t-muted" font-size="9" text-anchor="middle">Server · MCP server</text>
+    <text x="362" y="199" class="t-database" font-size="8.5" text-anchor="middle">read-only MCP enforced</text>
+    <text x="362" y="228" class="t-muted" font-size="8.5" text-anchor="middle">no outbound calls</text>
+  </g>
+
+  <!-- GraphQL endpoint — x=436,y=48,w=96,h=72 (upper API port) -->
+  <g data-node-id="graphql-ep" data-node-kind="backend"><title>GraphQL endpoint</title>
+    <rect x="436" y="48" width="96" height="72" rx="6" class="c-mask"/>
+    <rect x="436" y="48" width="96" height="72" rx="6" class="c-backend" stroke-width="1.5"/>
+    <g class="semantic-sigil s-backend" transform="translate(446,57) scale(0.72)"><path d="M6 3 3 8l3 5M10 3l3 5-3 5"/></g>
+    <text x="484" y="82" class="t-primary" font-size="10.5" font-weight="600" text-anchor="middle">GraphQL</text>
+    <text x="484" y="95" class="t-primary" font-size="10.5" font-weight="600" text-anchor="middle">endpoint</text>
+    <text x="484" y="110" class="t-muted" font-size="8" text-anchor="middle">HTTPS · SSO · REST</text>
+  </g>
+
+  <!-- MCP endpoint — x=436,y=158,w=96,h=72 (lower API port) -->
+  <g data-node-id="mcp-ep" data-node-kind="backend"><title>MCP endpoint</title>
+    <rect x="436" y="158" width="96" height="72" rx="6" class="c-mask"/>
+    <rect x="436" y="158" width="96" height="72" rx="6" class="c-backend" stroke-width="1.5"/>
+    <g class="semantic-sigil s-backend" transform="translate(446,167) scale(0.72)"><path d="M6 3 3 8l3 5M10 3l3 5-3 5"/></g>
+    <text x="484" y="192" class="t-primary" font-size="10.5" font-weight="600" text-anchor="middle">MCP</text>
+    <text x="484" y="205" class="t-primary" font-size="10.5" font-weight="600" text-anchor="middle">endpoint</text>
+    <text x="484" y="220" class="t-muted" font-size="8" text-anchor="middle">read-only · audited</text>
+  </g>
+
+  <!-- "No outbound" badge — below ES runtime inside Zone B -->
+  <rect x="306" y="268" width="90" height="24" rx="5" fill="rgba(227,80,80,0.12)" stroke="rgba(227,80,80,0.5)" stroke-width="1"/>
+  <text x="351" y="279" fill="#E35050" font-size="7.5" font-weight="700" text-anchor="middle">✕ no outbound</text>
+  <text x="351" y="288" fill="#E35050" font-size="7" text-anchor="middle">calls from scanner</text>
+
+  <!-- ══ nodes — Zone C ══ -->
+
+  <!-- Analysts -->
+  <g data-node-id="analysts" data-node-kind="frontend"><title>Analysts</title>
+    <rect x="554" y="42" width="118" height="84" rx="6" class="c-mask"/>
+    <rect x="554" y="42" width="118" height="84" rx="6" class="c-frontend" stroke-width="1.5"/>
+    <g class="semantic-sigil s-frontend" transform="translate(564,52) scale(0.78)"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6.5h12"/><circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/><circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/></g>
+    <text x="613" y="82" class="t-primary" font-size="11.5" font-weight="600" text-anchor="middle">Analysts</text>
+    <text x="613" y="97" class="t-muted" font-size="8.5" text-anchor="middle">Estate Scanner UI</text>
+    <text x="613" y="110" class="t-muted" font-size="8" text-anchor="middle">browser · HTTPS · SSO</text>
+  </g>
+
+  <!-- Agent harness -->
+  <g data-node-id="agent-harness" data-node-kind="cloud"><title>Agent harness</title>
+    <rect x="554" y="154" width="118" height="84" rx="6" class="c-mask"/>
+    <rect x="554" y="154" width="118" height="84" rx="6" class="c-cloud" stroke-width="1.5"/>
+    <g class="semantic-sigil s-cloud" transform="translate(564,164) scale(0.78)"><path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/></g>
+    <text x="613" y="192" class="t-primary" font-size="11.5" font-weight="600" text-anchor="middle">Agent harness</text>
+    <text x="613" y="207" class="t-muted" font-size="8.5" text-anchor="middle">e.g. Claude Cowork</text>
+    <text x="613" y="220" class="t-muted" font-size="8" text-anchor="middle">MCP + model · audited</text>
+  </g>
+
+  <!-- ══ Zone D — Model endpoint (separate subscription) ══ -->
+
+  <!-- Model endpoint -->
+  <g data-node-id="model-ep" data-node-kind="cloud"><title>Model endpoint (separate subscription)</title>
+    <rect x="702" y="140" width="100" height="104" rx="6" class="c-mask"/>
+    <rect x="702" y="140" width="100" height="104" rx="6" class="c-cloud" stroke-width="1.5"/>
+    <g class="semantic-sigil s-cloud" transform="translate(712,150) scale(0.78)"><path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/></g>
+    <text x="752" y="178" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Model</text>
+    <text x="752" y="192" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">endpoint</text>
+    <text x="752" y="210" class="t-muted" font-size="8.5" text-anchor="middle">Bedrock · Azure OAI</text>
+    <text x="752" y="224" class="t-cloud" font-size="8" text-anchor="middle">your choice</text>
+  </g>
+
+  <!-- Zone B label rendered last to appear above node masks -->
+  <rect x="194" y="30" width="304" height="14" rx="2" fill="rgba(42,163,230,0.06)"/>
+  <text x="346" y="40" class="zone-lbl" fill="var(--accent)" text-anchor="middle">Trust boundary · Trafigura hyperscaler account</text>
+
+  <!-- ══ edge labels ══ -->
+  <g><rect x="108" y="86" width="44" height="12" rx="2" class="c-mask"/><text x="130" y="95" class="t-edge-default" font-size="7.5" text-anchor="middle">CSV · XLSX</text></g>
+  <g><rect x="288" y="86" width="16" height="12" rx="2" class="c-mask"/><text x="296" y="95" class="t-edge-emphasis" font-size="7.5" text-anchor="middle">load</text></g>
+  <g><rect x="422" y="76" width="18" height="12" rx="2" class="c-mask"/><text x="431" y="85" class="t-edge-emphasis" font-size="7.5" text-anchor="middle">API</text></g>
+  <g><rect x="422" y="186" width="18" height="12" rx="2" class="c-mask"/><text x="431" y="195" class="t-edge-emphasis" font-size="7.5" text-anchor="middle">MCP</text></g>
+  <g><rect x="530" y="76" width="18" height="12" rx="2" class="c-mask"/><text x="539" y="85" class="t-edge-default" font-size="7.5" text-anchor="middle">SSO</text></g>
+  <g><rect x="530" y="186" width="22" height="12" rx="2" class="c-mask"/><text x="541" y="195" class="t-edge-default" font-size="7.5" text-anchor="middle">MCP</text></g>
+  <g><rect x="678" y="186" width="18" height="12" rx="2" class="c-mask"/><text x="687" y="195" class="t-edge-default" font-size="7.5" text-anchor="middle">API</text></g>
+
+</svg>
