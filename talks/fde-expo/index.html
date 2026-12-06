@@ -39,7 +39,7 @@
   .reveal .days small { font-size:30px; color:#fff; font-weight:400; margin-left:18px; }
   .reveal .shots { position:absolute; left:84px; top:190px; width:1112px; display:grid; grid-template-columns:1fr 1fr; gap:32px; }
   .reveal .shots figure { margin:0; }
-  .reveal .shots img { width:100%; height:430px; object-fit:cover; object-position:top left; border-radius:14px; border:0; box-shadow:none; margin:0; background:#f6f5f3; }
+  .reveal .shots img { width:100%; height:370px; object-fit:cover; object-position:top left; border-radius:14px; border:0; box-shadow:none; margin:0; background:#f6f5f3; }
   .reveal .shots figcaption { margin-top:14px; font-size:22px; color:var(--mute); }
   .reveal .cover h1 { position:absolute; left:84px; top:140px; font-size:84px; line-height:1.02; }
   .reveal .cover p { position:absolute; left:84px; margin:0; }
@@ -54,7 +54,7 @@
   .reveal .big3 p { margin:0 0 34px; font-size:48px; line-height:1.15; font-weight:600; }
   .reveal .big3 p.no { color:var(--mute); }
   .reveal .big3 p.yes { color:var(--accent); font-size:60px; }
-  .reveal .note { position:absolute; left:84px; top:640px; width:1112px; font-size:22px; color:var(--mute); }
+  .reveal .note { position:absolute; left:84px; top:662px; width:1112px; font-size:24px; color:var(--accent); }
   .reveal .cases { position:absolute; left:84px; top:196px; width:1112px; display:grid; grid-template-columns:1fr 1fr; gap:22px 28px; }
   .reveal .cases .case { border-top:3px solid var(--accent); padding-top:12px; }
   .reveal .cases .case h3 { margin:0 0 6px; font-size:19px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; }
@@ -552,7 +552,7 @@ async function sceneAgency(S) {
   const tour = [0, 1, 2, 0, 1, 2];
   for (let k = 0; k < tour.length; k++) {
     const i = tour[k], a = A[i];
-    await Promise.all([S.tw(core, "x", a[0], 1300, ease.inOut), S.tw(core, "y", a[1] + 100, 1300, ease.inOut)]);
+    await Promise.all([S.tw(core, "x", a[0] + (i === 2 ? -105 : 105), 1300, ease.inOut), S.tw(core, "y", a[1] + 14, 1300, ease.inOut)]);
     S.tw(links[i], "r", 1, 500, ease.out); S.tw(links[i], "w", 1.5 + 1.1 * (Math.floor(k / 3) + 1) + 0.4 * (k % 3), 700, ease.out);
     S.tw(anchors[i], "s", 1 + .04 * (k + 1), 700, ease.back);
     S.tw(base, "w", 4 + 2.4 * (k + 1), 700, ease.out);
