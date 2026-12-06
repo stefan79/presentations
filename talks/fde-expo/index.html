@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Tale of Two Cities</title>
+<link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+<link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+<style>
+  /* Uni colour: one flat blue, white shapes, one accent. System fonts only (offline-safe for a live stream). */
+  :root { --bg:#0f2d6b; --fg:#ffffff; --mute:rgba(255,255,255,.62); --dim:rgba(255,255,255,.28); --accent:#ffc83d;
+          --r-background-color:#0f2d6b; --r-main-color:#fff; --r-heading-color:#fff;
+          --r-main-font:"Helvetica Neue", Arial, sans-serif; --r-heading-font:"Helvetica Neue", Arial, sans-serif; }
+  html, body, .reveal-viewport { background:var(--bg); }
+  .reveal { font-size:30px; color:var(--fg); font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .reveal .controls { color:var(--accent); }
+  .reveal .progress { color:var(--accent); height:4px; }
+  .reveal h1, .reveal h2 { text-transform:none; letter-spacing:-.01em; font-weight:650; margin:0; }
+  .reveal .slides section { text-align:left; padding:0 84px; box-sizing:border-box; }
+  .reveal .kicker { position:absolute; left:84px; top:52px; margin:0; font-size:17px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); }
+  .reveal .head { position:absolute; left:84px; top:84px; width:1112px; font-size:46px; line-height:1.12; margin:0; }
+  .reveal .scene { position:absolute; left:0; top:180px; width:1280px; height:540px; }
+  .reveal .lbl  { font:600 22px "Helvetica Neue", Arial, sans-serif; fill:#fff; text-anchor:middle; }
+  .reveal .sub  { font:400 18px "Helvetica Neue", Arial, sans-serif; fill:rgba(255,255,255,.7); text-anchor:middle; }
+  .reveal .acc  { fill:var(--accent); }
+  .reveal .big  { font:650 26px "Helvetica Neue", Arial, sans-serif; fill:#fff; text-anchor:middle; }
+  .reveal .stack { position:absolute; left:84px; top:200px; width:1112px; }
+  .reveal .stack p { margin:0 0 26px; font-size:36px; line-height:1.25; }
+  .reveal .stack p b { color:var(--accent); font-weight:650; }
+  .reveal .stack p.small { font-size:24px; color:var(--mute); }
+  .reveal .fragment { transition:opacity .6s ease, transform .6s ease; }
+  .reveal .fragment:not(.visible) { transform:translateY(14px); }
+  .reveal .timeline { position:absolute; left:84px; top:230px; width:1112px; display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+  .reveal .timeline .step { border-top:3px solid var(--dim); padding-top:18px; }
+  .reveal .timeline .step.visible { border-top-color:var(--accent); }
+  .reveal .timeline .step h3 { margin:0 0 10px; font-size:22px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  .reveal .timeline .step p { margin:0; font-size:26px; line-height:1.3; }
+  .reveal .days { position:absolute; left:84px; top:540px; font-size:92px; font-weight:700; color:var(--accent); line-height:1; }
+  .reveal .days small { font-size:30px; color:#fff; font-weight:400; margin-left:18px; }
+  .reveal .shots { position:absolute; left:84px; top:190px; width:1112px; display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .reveal .shots figure { margin:0; }
+  .reveal .shots img { width:100%; height:430px; object-fit:cover; object-position:top left; border-radius:14px; border:0; box-shadow:none; margin:0; background:#f6f5f3; }
+  .reveal .shots figcaption { margin-top:14px; font-size:22px; color:var(--mute); }
+  .reveal .cover h1 { position:absolute; left:84px; top:140px; font-size:84px; line-height:1.02; }
+  .reveal .cover p { position:absolute; left:84px; margin:0; }
+  .reveal .cover .tag { top:330px; font-size:30px; color:var(--mute); width:760px; }
+  .reveal .cover .who { top:52px; font-size:17px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1 · cover -->
+  <section class="cover">
+    <p class="who">EPAM FDE Expo · 8 December 2026</p>
+    <h1>A Tale of<br>Two Cities</h1>
+    <p class="tag">From individual AI productivity to collective intelligence</p>
+    <svg class="scene" data-scene="title" viewBox="0 0 1280 540"></svg>
+    <aside class="notes">Stefan Siprell. Two cities, one question: why do some teams multiply each other while others keep repeating each other? 20 minutes, then 5 for questions. No client names.</aside>
+  </section>
+
+  <!-- 2 · city 1: phases -->
+  <section>
+    <p class="kicker">City 1</p>
+    <h2 class="head">Phases, interfaces, responsibilities</h2>
+    <svg class="scene" data-scene="lanes" viewBox="0 0 1280 540"></svg>
+    <aside class="notes">This model worked. Sales sells a deck, concept writes a SOW fixed to a delivery model, delivery builds. Every handoff has a defined artefact, so every silo can keep its own tools and its own context. The context dots stay in their lane, which is exactly the point. Don't call it bad: it fitted its world.</aside>
+  </section>
+
+  <!-- 3 · failure story -->
+  <section>
+    <p class="kicker">City 1 in practice</p>
+    <h2 class="head">What happens when the context stays in the lane</h2>
+    <div class="timeline">
+      <div class="step fragment" data-fragment-index="1"><h3>Handed over</h3><p>We aligned on the approach and gave the developers the material.</p></div>
+      <div class="step fragment" data-fragment-index="2"><h3>Decided alone</h3><p>No conversation with the people involved. “Too complicated.” “We don't need this.”</p></div>
+      <div class="step fragment" data-fragment-index="3"><h3>The loop</h3><p>We talked to them, broke it down, and the developers wrote delivery plans for what is in and out of scope.</p></div>
+      <div class="step fragment" data-fragment-index="4"><h3>Meanwhile</h3><p>The whole scope from those meetings was built.</p></div>
+    </div>
+    <div class="days fragment" data-fragment-index="4">3 days<small>for the entire scope</small></div>
+    <aside class="notes">No names, no customer, no team. Bite-sized information with no shared context cost us the conversation. The planning about scope took longer than building it. Pause on the three days. Lesson: the failure was not the developers, it was the model: information was cut into pieces and handed over, instead of shared.</aside>
+  </section>
+
+  <!-- 4 · what AI changed -->
+  <section>
+    <p class="kicker">What changed</p>
+    <h2 class="head">We all share the same AI</h2>
+    <div class="stack">
+      <p class="fragment" data-fragment-index="1">Anything you can describe can be <b>re-implemented</b>. A SOW for a classic application stops being the product.</p>
+      <p class="fragment" data-fragment-index="2">Ideas are copyable. A <b>running solution</b> is not.</p>
+      <p class="fragment" data-fragment-index="3">Disruption moves faster than a large project can earn a reference. <b>Reference selling slows down.</b></p>
+    </div>
+    <aside class="notes">Customers paste our ideas into their own prompts. What keeps value is experience and running solutions. A demo takes days and is cheaper than a concept deck. Careful: say 'a SOW fixed to a delivery model', not 'no contracts'. Regulated clients still sign contracts.</aside>
+  </section>
+
+  <!-- 5 · shift left -->
+  <section>
+    <p class="kicker">Shift left</p>
+    <h2 class="head">Arrive with the solution, not a deck</h2>
+    <svg class="scene" data-scene="blur" viewBox="0 0 1280 540"></svg>
+    <aside class="notes">Same lanes. Now the prototype exists before the sale, solutioning moves to the front, and the lanes blur. The context no longer fits inside any one lane: tooling, alignment and ways of working can't be defined inside delivery any more. They have to span sales, account, delivery and FDE. That needs a technical foundation under all of them.</aside>
+  </section>
+
+  <!-- 6 · the foundation -->
+  <section>
+    <p class="kicker">The foundation</p>
+    <h2 class="head">Shift left needs a technical foundation</h2>
+    <svg class="scene" data-scene="foundation" viewBox="0 0 1280 540"></svg>
+    <aside class="notes">Example: instead of a virtual event storming that ends in delivering prompt results. The structure of the application landscape comes from the Estate Scanner. The skill to run the event storming comes from the Skill Workbench: we share skills, not generated artefacts. The organisational context comes from the knowledge base: one shared LLM context, anybody can pitch in, and a small team can maintain it. The scanner lets code do the work: the harness walks the AST and the call stack to pick exactly the code that matters, the cleanest and most precise way to load code into an LLM context.</aside>
+  </section>
+
+  <!-- 7 · evidence -->
+  <section>
+    <p class="kicker">The scanner at work</p>
+    <h2 class="head">Structure from code, not from a workshop</h2>
+    <div class="shots">
+      <figure class="fragment" data-fragment-index="1"><img src="assets/scanner-priority.png" alt="Findings ranked by priority with the reason for each rank"><figcaption>Findings ranked by where they sit, with the reason shown</figcaption></figure>
+      <figure class="fragment" data-fragment-index="2"><img src="assets/scanner-blast.png" alt="Blast radius of one finding across workloads"><figcaption>What one function could reach, read from the code</figcaption></figure>
+    </div>
+    <aside class="notes">Public demo estate (the OpenTelemetry demo shop). Never oversell: static scan, nothing live. The point is not security, it is that this structure was loaded, not drawn in a workshop. If the live stack is not up, these are recorded screens, say so.</aside>
+  </section>
+
+  <!-- 8 · city 2: how we organise -->
+  <section>
+    <p class="kicker">City 2</p>
+    <h2 class="head">Stable anchors, a mobile core, one toolchain</h2>
+    <svg class="scene" data-scene="agency" viewBox="0 0 1280 540"></svg>
+    <aside class="notes">An agency model: small teams on overlapping projects, with high confidence. It keeps people together while utilisation varies. Anchors stay in their domain. The mobile core moves between engagements and carries what it learns. Every visit leaves the shared toolchain a bit stronger. Avoid 'fixed teams' and 'rotating teams'. The enemy is anonymous staffing, not movement. The account manager owns the anchor commitment; the core owns the shared base as a product.</aside>
+  </section>
+
+  <!-- 9 · handover -->
+  <section>
+    <p class="kicker">Handover</p>
+    <h2 class="head">From “here is the SOW” to working together</h2>
+    <svg class="scene" data-scene="handover" viewBox="0 0 1280 540"></svg>
+    <aside class="notes">Handover does not disappear, it changes. Not 'here is the SOW, now I leave'. The core works alongside the customer and the anchors. The overlap is longer and more intensive, because FDEs gather more insight in shorter time and the customer's trust grows. This is also the answer to 'that is not forward deployed'.</aside>
+  </section>
+
+  <!-- 10 · close -->
+  <section>
+    <p class="kicker">The bet</p>
+    <h2 class="head">Engagements become smaller and faster</h2>
+    <div class="stack">
+      <p class="fragment" data-fragment-index="1">If we are wrong, <b>you will see it here first</b>: teams that still arrive with decks keep winning.</p>
+      <p class="fragment" data-fragment-index="2">On Monday: <b>pick one thing your team keeps re-explaining</b>, and put it where everybody can use it.</p>
+      <p class="small fragment" data-fragment-index="3">Stefan Siprell · EPAM</p>
+    </div>
+    <aside class="notes">Falsifiable on purpose. Then questions. Plan B for the Q&A if nobody asks: show the knowledge-base idea in one example, or ask the room which context they re-explain most.</aside>
+  </section>
+
+</div></div>
+
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/reveal.js/plugin/notes/notes.js"></script>
+<script>
+/* ═════════════════ animation engine: one rAF loop, state + tweens, per scene ═════════════════ */
+const NS = "http://www.w3.org/2000/svg";
+const ease = {
+  inOut: t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2,
+  out:   t => 1 - Math.pow(1 - t, 3),
+  in:    t => t*t*t,
+  back:  t => { const c1 = 2.1, c3 = c1 + 1; return 1 + c3*Math.pow(t-1, 3) + c1*Math.pow(t-1, 2); },
+  soft:  t => { const c1 = 1.2, c3 = c1 + 1; return 1 + c3*Math.pow(t-1, 3) + c1*Math.pow(t-1, 2); },
+};
+const rnd = (a, b) => a + Math.random() * (b - a);
+const lerp = (a, b, t) => a + (b - a) * t;
+const FAST = /print-pdf|static/.test(location.search);       // PDF export / static: jump to the end state
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+class Scene {
+  constructor(svg) {
+    this.svg = svg; this.ents = []; this.tweens = []; this.dead = false;
+    svg.innerHTML = "";
+    this.defs = el("defs", {}, svg);
+    this.back = el("g", {}, svg); this.mid = el("g", {}, svg); this.front = el("g", {}, svg);
+  }
+  step(now) {
+    for (let i = this.tweens.length - 1; i >= 0; i--) {
+      const t = this.tweens[i];
+      if (now < t.t0) continue;
+      if (t.from === null) t.from = t.o[t.k];
+      const p = Math.min(1, (now - t.t0) / t.ms);
+      t.o[t.k] = t.from + (t.to - t.from) * t.fn(p);
+      if (p >= 1) { this.tweens.splice(i, 1); t.res(); }
+    }
+    for (const e of this.ents) e.update(now);
+  }
+  tw(o, k, to, ms, fn = ease.inOut, delay = 0) {
+    if (this.dead) return new Promise(() => {});
+    if (FAST) { ms = 1; delay = 0; }
+    return new Promise(res => this.tweens.push({ o, k, to, ms, fn, t0: performance.now() + delay, res, from: null }));
+  }
+  wait(ms) { return this.dead ? new Promise(() => {}) : FAST ? Promise.resolve() : new Promise(r => setTimeout(r, ms)); }
+  add(e) { this.ents.push(e); return e; }
+  drop(e) { this.ents = this.ents.filter(x => x !== e); if (e.el) e.el.remove(); }
+  stop() { this.dead = true; this.tweens = []; }
+}
+
+const active = new Set();
+(function loop(now) { active.forEach(S => S.step(now)); requestAnimationFrame(loop); })(performance.now());
+
+function shapePath(kind, r) {
+  const poly = n => Array.from({ length: n }, (_, i) => {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [r * Math.cos(a), r * Math.sin(a)];
+  });
+  const d = pts => "M" + pts.map(p => p.map(v => v.toFixed(1)).join(",")).join("L") + "Z";
+  switch (kind) {
+    case "circle":  return `M${-r},0a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0Z`;
+    case "square":  return d([[-r,-r],[r,-r],[r,r],[-r,r]].map(([x,y]) => [x*.9, y*.9]));
+    case "tri":     return d(poly(3));
+    case "diamond": return d(poly(4));
+    case "hex":     return d(poly(6));
+  }
+}
+
+/* a floating shape: absolute x,y (tweenable) + slow Lissajous drift + breathing + tiny rotation */
+function node(S, kind, r, o = {}) {
+  let host = o.layer || S.mid;
+  if (o.clip) host = el("g", { "clip-path": `url(#${o.clip})` }, host);   // clip in scene coordinates, not in the moving node's
+  const g = el("g", {}, host);
+  const path = el("path", { d: shapePath(kind, r), fill: o.fill || "#fff" }, g);
+  const n = { el: g, path, x: o.x || 0, y: o.y || 0, s: o.s ?? 0, o: o.o ?? 0, amp: o.amp ?? 5, still: !!o.still,
+    ph: rnd(0, 6.28), f: rnd(.8, 1.25), px: o.x || 0, py: o.y || 0,
+    update(t) {
+      const dx = this.amp * (Math.sin(t*.0011*this.f + this.ph) + .5*Math.sin(t*.0023*this.f + this.ph*2));
+      const dy = this.amp * (Math.cos(t*.0013*this.f + this.ph) + .5*Math.cos(t*.0019*this.f + this.ph*3));
+      this.px = this.x + dx; this.py = this.y + dy;
+      const breath = 1 + (this.still ? .012 : .03) * Math.sin(t*.0018*this.f + this.ph);
+      const rot = (this.still ? 0 : 4) * Math.sin(t*.0008*this.f + this.ph);
+      g.setAttribute("transform", `translate(${this.px.toFixed(2)},${this.py.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${Math.max(0, this.s * breath).toFixed(4)})`);
+      g.setAttribute("opacity", Math.max(0, Math.min(1, this.o)).toFixed(3));
+    } };
+  return S.add(n);
+}
+
+/* a curved bond between two nodes; r = share that is drawn */
+function link(S, a, b, o = {}) {
+  const p = el("path", { fill: "none", stroke: o.color || "rgba(255,255,255,.55)", "stroke-linecap": "round", pathLength: 1 }, S.back);
+  const l = { el: p, a, b, r: 0, w: o.w ?? 2, o: o.o ?? 1, bend: o.bend ?? .1, cx: 0, cy: 0,
+    update() {
+      const dx = this.b.px - this.a.px, dy = this.b.py - this.a.py;
+      this.cx = (this.a.px + this.b.px) / 2 - dy * this.bend; this.cy = (this.a.py + this.b.py) / 2 + dx * this.bend;
+      p.setAttribute("d", `M${this.a.px.toFixed(1)},${this.a.py.toFixed(1)}Q${this.cx.toFixed(1)},${this.cy.toFixed(1)} ${this.b.px.toFixed(1)},${this.b.py.toFixed(1)}`);
+      p.setAttribute("stroke-dasharray", "1 1.01"); p.setAttribute("stroke-dashoffset", (1 - this.r).toFixed(4));
+      p.setAttribute("stroke-width", this.w.toFixed(2));
+      p.setAttribute("opacity", this.r < .005 ? 0 : this.o.toFixed(3));
+    } };
+  return S.add(l);
+}
+
+/* dots travelling along a link: information flowing */
+function flow(S, l, n = 3, speed = .00028) {
+  const dots = Array.from({ length: n }, (_, i) => ({ el: el("circle", { r: 4.5, fill: "var(--accent)" }, S.front), ph: i / n }));
+  return S.add({ el: null, update(t) {
+    for (const d of dots) {
+      const u = (t * speed + d.ph) % 1, a = l.a, b = l.b;
+      const x = (1-u)*(1-u)*a.px + 2*(1-u)*u*l.cx + u*u*b.px, y = (1-u)*(1-u)*a.py + 2*(1-u)*u*l.cy + u*u*b.py;
+      d.el.setAttribute("cx", x.toFixed(1)); d.el.setAttribute("cy", y.toFixed(1));
+      d.el.setAttribute("opacity", l.r > .98 ? Math.min(1, Math.sin(u * Math.PI) * 2).toFixed(2) : 0);
+    } } });
+}
+
+/* a straight line / band whose reveal, width and opacity are tweenable */
+function band(S, x1, y1, x2, y2, o = {}) {
+  const p = el("line", { x1, y1, x2, y2, stroke: o.color || "var(--accent)", "stroke-linecap": "round", pathLength: 1 }, o.layer || S.back);
+  if (o.dash) p.setAttribute("stroke-dasharray", o.dash);
+  return S.add({ el: p, r: o.r ?? 0, w: o.w ?? 3, o: o.o ?? 1, update() {
+    if (!o.dash) { p.setAttribute("stroke-dasharray", "1 1.01"); p.setAttribute("stroke-dashoffset", (1 - this.r).toFixed(4)); }
+    p.setAttribute("stroke-width", this.w.toFixed(2)); p.setAttribute("opacity", (this.o * (o.dash ? this.r : 1)).toFixed(3));
+  } });
+}
+
+/* text label with tweenable opacity and vertical offset; optionally follows a node */
+function label(S, x, y, text, cls = "lbl", o = {}) {
+  const t = el("text", { x, y, class: cls }, o.layer || S.front); t.textContent = text;
+  return S.add({ el: t, o: 0, dy: 0, text, follow: o.follow, fdx: o.dx || 0, fdy: o.dy || 0, update() {
+    if (this.follow) { t.setAttribute("x", (this.follow.px + this.fdx).toFixed(1)); t.setAttribute("y", (this.follow.py + this.fdy).toFixed(1)); }
+    t.setAttribute("opacity", this.o.toFixed(3)); t.setAttribute("transform", `translate(0,${this.dy.toFixed(2)})`);
+  }, set(s) { t.textContent = s; } });
+}
+const showL = (S, l, ms = 600) => { l.dy = 10; return Promise.all([S.tw(l, "o", 1, ms, ease.out), S.tw(l, "dy", 0, ms, ease.out)]); };
+const hideL = (S, l, ms = 400) => S.tw(l, "o", 0, ms, ease.in);
+const popIn = (S, n, ms = 800, delay = 0, o = 1) => { S.tw(n, "o", o, ms * .6, ease.out, delay); return S.tw(n, "s", 1, ms, ease.back, delay); };
+
+/* ═════════════════ scenes ═════════════════ */
+const LX = [213, 640, 1067], BX = [427, 853], LY = 250;
+
+function lanesBase(S, instant) {
+  const labels = ["Sales", "Concept", "Delivery"].map((t, i) => label(S, LX[i], 44, t, "sub"));
+  const bounds = BX.map(x => band(S, x, 80, x, 470, { dash: "6 10", color: "rgba(255,255,255,.55)", w: 2 }));
+  const kinds = [["square", 36, "Deck"], ["tri", 40, "SOW"], ["hex", 40, "Code"]];
+  const arte = kinds.map(([k, r], i) => node(S, k, r, { x: LX[i], y: LY, amp: 4 }));
+  const names = kinds.map(([, , t], i) => label(S, LX[i], LY + 100, t, "lbl"));
+  const ctx = LX.map((lx, i) => Array.from({ length: 5 }, (_, j) => {
+    const a = j * 1.26 + i, rr = rnd(95, 150);
+    return node(S, "circle", 8, { x: lx + rr * Math.cos(a), y: LY + rr * .75 * Math.sin(a) - 8, amp: 9, fill: "rgba(255,255,255,.7)" });
+  }));
+  if (instant) {
+    labels.forEach(l => l.o = .8); bounds.forEach(b => b.r = 1); names.forEach(l => l.o = 1);
+    arte.forEach(n => { n.s = 1; n.o = 1; }); ctx.flat().forEach(n => { n.s = 1; n.o = .7; });
+  }
+  return { labels, bounds, arte, names, ctx };
+}
+
+async function sceneLanes(S) {
+  const B = lanesBase(S, false);
+  const baton = node(S, "circle", 10, { fill: "var(--accent)", x: LX[0], y: LY, amp: 0, still: true });
+  const note = label(S, 640, 520, "Clear interfaces. Clear responsibilities. Context stays in the lane.", "sub");
+  await S.wait(300);
+  B.labels.forEach((l, i) => showL(S, l, 500));
+  await Promise.all(B.bounds.map((b, i) => S.tw(b, "r", 1, 900, ease.inOut, i * 200)));
+  for (let i = 0; i < 3; i++) {
+    popIn(S, B.arte[i], 800); showL(S, B.names[i], 500);
+    B.ctx[i].forEach((c, j) => popIn(S, c, 600, 150 + j * 90, .7));
+    await S.wait(900);
+    if (i < 2) {
+      // the baton: the only thing that crosses the boundary
+      baton.o = 1; baton.s = 1; baton.x = LX[i] + 70; baton.y = LY;
+      const x0 = LX[i] + 70, x1 = LX[i + 1] - 70, prog = { t: 0 };
+      S.add({ update() { baton.x = lerp(x0, x1, prog.t); baton.y = LY - 80 * Math.sin(Math.PI * prog.t); } });
+      await S.tw(prog, "t", 1, 1100, ease.inOut);
+      await S.tw(baton, "o", 0, 250);
+    }
+  }
+  showL(S, note, 800);
+}
+
+async function sceneBlur(S) {
+  const B = lanesBase(S, true);
+  const note = label(S, 640, 520, "", "sub");
+  await S.wait(900);
+  // the lanes dissolve; the contexts leak into each other
+  B.bounds.forEach(b => S.tw(b, "o", 0, 1100, ease.inOut));
+  B.labels.forEach(l => S.tw(l, "o", .2, 900));
+  B.ctx.flat().forEach((c, i) => {
+    const a = i * 0.419, rr = rnd(150, 270);
+    S.tw(c, "x", 640 + rr * Math.cos(a) * 1.25, 1800, ease.inOut, i * 40);
+    S.tw(c, "y", LY - 10 + rr * .7 * Math.sin(a), 1800, ease.inOut, i * 40);
+  });
+  await S.wait(900);
+  // the artefacts become one thing: the prototype, in front of the sale
+  B.arte.forEach((n, i) => { S.tw(n, "x", 640, 1100, ease.inOut); S.tw(n, "o", 0, 900, ease.in, 300); S.tw(n, "s", .5, 1100, ease.inOut); });
+  B.names.forEach(l => hideL(S, l, 400));
+  const proto = node(S, "circle", 80, { x: 640, y: LY, amp: 3, still: true });
+  await S.wait(700); await popIn(S, proto, 1000);
+  const t = label(S, 640, LY + 4, "Prototype", "big", { layer: S.front }); t.path = null;
+  t.el.setAttribute("fill", "#0f2d6b"); t.el.style.fill = "#0f2d6b"; showL(S, t, 600);
+  await S.wait(600);
+  // the foundation: everything stands on one shared base
+  const base = band(S, 120, 462, 1160, 462, { w: 4 });
+  await S.tw(base, "r", 1, 1400, ease.inOut);
+  S.tw(base, "w", 14, 1200, ease.out);
+  note.set("Solutioning moves up front. The base has to be shared."); showL(S, note, 800);
+}
+
+async function sceneFoundation(S) {
+  const core = node(S, "circle", 54, { x: 640, y: 215, amp: 3, still: true });
+  const tools = [
+    ["hex",     230, 110, "Estate Scanner",  "structure from the code"],
+    ["tri",    1050, 110, "Skill Workbench", "skills, not artefacts"],
+    ["square",  640, 400, "Knowledge base",  "one shared context"],
+  ].map(([k, x, y, n, s]) => ({ node: node(S, k, 40, { x, y, amp: 5 }), x, y, name: n, role: s }));
+  const names = tools.map(t => label(S, t.x, t.y + 78, t.name, "lbl"));
+  const roles = tools.map(t => label(S, t.x, t.y + 106, t.role, "sub"));
+  const coreL = label(S, 640, 223, "Solution", "big"); coreL.el.style.fill = "#0f2d6b";
+  await S.wait(300);
+  await popIn(S, core, 900);
+  showL(S, coreL, 500);
+  for (let i = 0; i < 3; i++) {
+    popIn(S, tools[i].node, 800); showL(S, names[i], 500); showL(S, roles[i], 500);
+    await S.wait(500);
+    const l = link(S, tools[i].node, core, { color: "var(--accent)", w: 3, bend: i === 1 ? -.12 : .12 });
+    await S.tw(l, "r", 1, 800, ease.inOut);
+    flow(S, l, 3, .00022 + i * .00003);
+    await S.tw(core, "s", 1 + .12 * (i + 1), 700, ease.back);
+    await S.wait(300);
+  }
+}
+
+async function sceneAgency(S) {
+  const A = [[250, 300, "Domain A"], [640, 150, "Domain B"], [1030, 300, "Domain C"]];
+  const base = band(S, 110, 460, 1170, 460, { w: 4 });
+  const baseL = label(S, 640, 508, "One shared toolchain, improved with every visit", "sub");
+  const anchors = A.map(([x, y]) => node(S, "square", 38, { x, y, amp: 3, still: true }));
+  const aLab = A.map(([x, y, n]) => label(S, x, y + 78, n, "lbl"));
+  const stems = A.map(([x, y]) => band(S, x, y + 40, x, 460, { w: 2, color: "rgba(255,255,255,.4)" }));
+  const core = node(S, "circle", 30, { x: 640, y: 330, amp: 6, fill: "var(--accent)" });
+  const coreL = label(S, 0, 0, "Mobile core", "lbl", { follow: core, dy: -52 }); coreL.el.style.fill = "#ffc83d";
+  const aLabTop = label(S, 640, 40, "Stable anchors", "sub");
+  await S.wait(300);
+  await S.tw(base, "r", 1, 1000, ease.inOut); showL(S, baseL, 600);
+  anchors.forEach((a, i) => { popIn(S, a, 800, i * 160); showL(S, aLab[i], 500); S.tw(stems[i], "r", 1, 700, ease.out, 300 + i * 160); });
+  showL(S, aLabTop, 600);
+  await S.wait(900);
+  await popIn(S, core, 800); showL(S, coreL, 500);
+  const links = anchors.map((a, i) => link(S, core, a, { color: "var(--accent)", w: 1.5, bend: i === 1 ? .0 : (i ? -.1 : .1) }));
+  const tour = [0, 1, 2, 0, 1, 2];
+  for (let k = 0; k < tour.length; k++) {
+    const i = tour[k], a = A[i];
+    await Promise.all([S.tw(core, "x", a[0], 1300, ease.inOut), S.tw(core, "y", a[1] + 100, 1300, ease.inOut)]);
+    S.tw(links[i], "r", 1, 500, ease.out); S.tw(links[i], "w", 1.5 + 1.1 * (Math.floor(k / 3) + 1) + 0.4 * (k % 3), 700, ease.out);
+    S.tw(anchors[i], "s", 1 + .04 * (k + 1), 700, ease.back);
+    S.tw(base, "w", 4 + 2.4 * (k + 1), 700, ease.out);
+    await S.wait(400);
+  }
+  await Promise.all([S.tw(core, "x", 640, 1200, ease.inOut), S.tw(core, "y", 330, 1200, ease.inOut)]);
+}
+
+async function sceneHandover(S) {
+  const cx0 = 330, cx1 = 900, CYm = 270;
+  const clipId = "lensclip";
+  const cp = el("clipPath", { id: clipId }, S.defs); el("circle", { cx: cx1, cy: CYm, r: 130 }, cp);
+  const team = node(S, "circle", 130, { x: cx1, y: CYm, amp: 0, still: true, fill: "rgba(255,255,255,.88)" });
+  const core = node(S, "circle", 90, { x: cx0, y: CYm, amp: 3, fill: "rgba(255,255,255,.88)" });
+  const lens = node(S, "circle", 90, { x: cx0, y: CYm, amp: 3, fill: "#ffc83d", layer: S.front, clip: clipId, s: 1, o: 0 });
+  lens.ph = core.ph; lens.f = core.f;
+  S.ents = S.ents.filter(e => e !== lens);
+  S.ents.push({ update(t) { lens.x = core.x; lens.y = core.y; lens.update(t); } });
+  const coreL = label(S, cx0, 0, "Core", "big"); coreL.el.style.fill = "#0f2d6b"; coreL.follow = core; coreL.fdy = 8;
+  const teamL = label(S, cx1 + 40, CYm + 8, "Customer", "big"); teamL.el.style.fill = "#0f2d6b";
+  const phase = label(S, 640, 470, "", "lbl");
+  const sow = node(S, "tri", 22, { x: cx0 + 110, y: CYm, amp: 0, still: true, fill: "var(--accent)" });
+  await S.wait(300);
+  popIn(S, core, 800); await S.wait(200); popIn(S, team, 800); showL(S, coreL, 500); showL(S, teamL, 500);
+  await S.wait(900);
+  // old: throw it over the wall and leave
+  phase.set("Hand over the SOW. Leave."); showL(S, phase, 600);
+  sow.o = 1; sow.s = 1;
+  const prog = { t: 0 }; S.add({ update() { sow.x = lerp(cx0 + 110, cx1 - 130, prog.t); sow.y = CYm - 100 * Math.sin(Math.PI * prog.t); } });
+  await S.tw(prog, "t", 1, 1300, ease.inOut);
+  S.tw(sow, "o", 0, 400);
+  await Promise.all([S.tw(core, "x", 120, 1800, ease.in), S.tw(core, "o", .15, 1800, ease.in), hideL(S, coreL, 800)]);
+  await S.wait(700);
+  // new: come back and stay, the overlap grows
+  hideL(S, phase, 400); await S.wait(450);
+  phase.set("Work together. The overlap is the product."); showL(S, phase, 600);
+  core.o = 1; showL(S, coreL, 700);
+  await S.tw(core, "x", 700, 2200, ease.inOut);
+  lens.o = 1; S.tw(lens, "o", 1, 600);
+  await S.tw(core, "x", 780, 1600, ease.inOut);
+}
+
+async function sceneTitle(S) {
+  // left: isolated shapes, each with its own drift; right: the same shapes, bonded
+  const kinds = ["circle", "square", "tri", "diamond", "hex", "circle"];
+  const L = kinds.map((k, i) => node(S, k, 20, { x: 160 + (i % 3) * 150, y: 330 + Math.floor(i / 3) * 110, amp: 10, o: 0, s: 0, fill: "rgba(255,255,255,.75)" }));
+  const R = kinds.map((k, i) => node(S, k, 20, { x: 790 + (i % 3) * 150, y: 330 + Math.floor(i / 3) * 110, amp: 8, o: 0, s: 0 }));
+  await S.wait(400);
+  L.forEach((n, i) => popIn(S, n, 700, i * 110, .75));
+  R.forEach((n, i) => popIn(S, n, 700, 300 + i * 110));
+  await S.wait(1500);
+  const pairs = [[0,1],[1,2],[3,4],[4,5],[0,3],[1,4],[2,5],[0,4],[1,5]];
+  for (const [a, b] of pairs) { const l = link(S, R[a], R[b], { color: "var(--accent)", w: 2, bend: .08 }); S.tw(l, "r", 1, 700, ease.out); await S.wait(160); }
+}
+
+const SCENES = { title: sceneTitle, lanes: sceneLanes, blur: sceneBlur, foundation: sceneFoundation, agency: sceneAgency, handover: sceneHandover };
+let current = null;
+function startFor(slide) {
+  if (current) { current.stop(); active.delete(current); current = null; }
+  const svg = slide && slide.querySelector("svg.scene");
+  if (!svg) return;
+  const S = new Scene(svg); current = S; active.add(S);
+  SCENES[svg.dataset.scene](S);
+}
+
+Reveal.initialize({ hash: true, center: false, width: 1280, height: 720, margin: 0, transition: "fade", transitionSpeed: "default",
+                    controls: true, progress: true, plugins: [RevealNotes] });
+Reveal.on("ready", e => {
+  if (/print-pdf/.test(location.search)) { document.querySelectorAll("svg.scene").forEach(svg => { const S = new Scene(svg); active.add(S); SCENES[svg.dataset.scene](S); }); }
+  else startFor(e.currentSlide);
+});
+Reveal.on("slidechanged", e => { if (!/print-pdf/.test(location.search)) startFor(e.currentSlide); });
+</script>
+</body>
+</html>
