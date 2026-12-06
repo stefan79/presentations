@@ -63,6 +63,10 @@
   .reveal .bigtxt { position:absolute; left:84px; top:450px; width:1112px; }
   .reveal .bigtxt p { margin:0 0 14px; font-size:34px; line-height:1.25; }
   .reveal .bigtxt p.small { font-size:23px; color:var(--mute); }
+  .reveal .kbov { position:absolute; left:0; top:170px; width:1280px; height:550px; background:#0f2d6b; box-sizing:border-box; padding:34px 84px 0; display:grid; grid-template-columns:1fr 1fr; gap:28px; align-content:start; }
+  .reveal .kbov figure { margin:0; }
+  .reveal .kbov img { width:100%; height:auto; max-height:380px; object-fit:contain; object-position:top left; border-radius:12px; border:0; box-shadow:none; margin:0; background:#1b1b1f; }
+  .reveal .kbov figcaption { margin-top:12px; font-size:21px; color:var(--mute); }
 </style>
 </head>
 <body>
@@ -221,7 +225,11 @@
     <p class="kicker">Tool 2</p>
     <h2 class="head">Knowledge base: one context for everybody</h2>
     <svg class="scene" data-scene="kb" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">TALK TRACK. We all share the same context. Anybody can pitch in: at an advisory session, colleagues loaded their own artefacts straight into it. On a bank project a colleague and I constantly exchange chat messages and quote the knowledge base with citations, which makes the collaboration much smoother. Teams of up to four or five people use it, and we run several instances in parallel. The knowledge base improves by feeding usage back into it, and by anticipating collaboration patterns and workflows and giving them end-to-end support in the skills. CONFIDENTIALITY, be honest: transcripts that go in are cleaned automatically: profanity and anything that does not belong in the context is removed. For some customers, for example the bank with an air gap, we build on our own platform and must not expose personal or critical data. We then generate code from the knowledge base using scaffolds and workarounds: we create data sets on the customer side from the described sources and generate the code from those. [Screenshot of the knowledge base: to be supplied, anonymised.]</aside>
+    <div class="kbov fragment" data-fragment-index="1">
+      <figure><img src="assets/kb-home.png" alt="Home page of a knowledge base site with sections for solution, reference, platform, decisions, open topics, delivery"><figcaption>The knowledge base is a site everybody can open</figcaption></figure>
+      <figure><img src="assets/kb-page.png" alt="A knowledge base page with an id, an owner role, a status and an introduction"><figcaption>Every page has an owner and a status</figcaption></figure>
+    </div>
+    <aside class="notes">TALK TRACK. We all share the same context. Anybody can pitch in: at an advisory session, colleagues loaded their own artefacts straight into it. On a bank project a colleague and I constantly exchange chat messages and quote the knowledge base with citations, which makes the collaboration much smoother. Teams of up to four or five people use it, and we run several instances in parallel. The knowledge base improves by feeding usage back into it, and by anticipating collaboration patterns and workflows and giving them end-to-end support in the skills. CONFIDENTIALITY, be honest: transcripts that go in are cleaned automatically: profanity and anything that does not belong in the context is removed. For some customers, for example the bank with an air gap, we build on our own platform and must not expose personal or critical data. We then generate code from the knowledge base using scaffolds and workarounds: we create data sets on the customer side from the described sources and generate the code from those. Click once: the knowledge base as a site (home page, and a page with its owner and status). Screens are cropped to remove customer-specific names. [Stefan to confirm that these pages may be shown.]</aside>
   </section>
 
   <!-- 16 · estate scanner -->
