@@ -63,7 +63,7 @@
   .reveal .bigtxt { position:absolute; left:84px; top:450px; width:1112px; }
   .reveal .bigtxt p { margin:0 0 14px; font-size:34px; line-height:1.25; }
   .reveal .bigtxt p.small { font-size:23px; color:var(--mute); }
-  .reveal .kbov { position:absolute; left:0; top:170px; width:1280px; height:550px; background:#0f2d6b; box-sizing:border-box; padding:34px 84px 0; display:grid; grid-template-columns:1fr 1fr; gap:28px; align-content:start; }
+  .reveal .kbov { position:absolute; left:0; top:170px; width:1280px; height:536px; background:#0f2d6b; box-sizing:border-box; padding:34px 84px 0; display:grid; grid-template-columns:1fr 1fr; gap:28px; align-content:start; }
   .reveal .kbov figure { margin:0; }
   .reveal .kbov img { width:100%; height:auto; max-height:380px; object-fit:contain; object-position:top left; border-radius:12px; border:0; box-shadow:none; margin:0; background:#1b1b1f; }
   .reveal .kbov figcaption { margin-top:12px; font-size:21px; color:var(--mute); }
@@ -745,7 +745,7 @@ if (/[?&]hint/.test(location.search)) {      // optional on-screen reminder, off
 }
 
 Reveal.initialize({ hash: true, center: false, width: 1280, height: 720, margin: 0, transition: "fade", transitionSpeed: "default",
-                    controls: true, progress: true, plugins: [RevealNotes] });
+                    controls: true, progress: true, pdfSeparateFragments: false, plugins: [RevealNotes] });
 Reveal.on("ready", e => {
   if (/print-pdf/.test(location.search)) { document.querySelectorAll("svg.scene").forEach(svg => { const S = new Scene(svg); active.add(S); SCENES[svg.dataset.scene](S); }); }
   else startFor(e.currentSlide);
