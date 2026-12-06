@@ -324,7 +324,7 @@ function el(tag, attrs = {}, parent) {
 
 class Scene {
   constructor(svg) {
-    this.svg = svg; this.ents = []; this.tweens = []; this.dead = false;
+    this.svg = svg; this.ents = []; this.tweens = []; this.dead = false; this.skip = false; this.done = false; this.timers = [];
     svg.innerHTML = "";
     this.defs = el("defs", {}, svg);
     this.back = el("g", {}, svg); this.mid = el("g", {}, svg); this.front = el("g", {}, svg);
@@ -342,10 +342,23 @@ class Scene {
   }
   tw(o, k, to, ms, fn = ease.inOut, delay = 0) {
     if (this.dead) return new Promise(() => {});
-    if (FAST) { ms = 1; delay = 0; }
+    if (FAST || this.skip) { o[k] = to; return Promise.resolve(); }      // fast-forward: land on the end value at once
     return new Promise(res => this.tweens.push({ o, k, to, ms, fn, t0: performance.now() + delay, res, from: null }));
   }
-  wait(ms) { return this.dead ? new Promise(() => {}) : FAST ? Promise.resolve() : new Promise(r => setTimeout(r, ms)); }
+  wait(ms) {
+    if (this.dead) return new Promise(() => {});
+    if (FAST || this.skip) return Promise.resolve();
+    return new Promise(r => { const id = setTimeout(r, ms); this.timers.push({ id, r }); });
+  }
+  // fast-forward: finish every running tween, release every pending wait; the rest of the script then runs instantly
+  finish() {
+    if (this.skip || this.done || this.dead) return;
+    this.skip = true;
+    for (const t of this.tweens) { t.o[t.k] = t.to; t.res(); }
+    this.tweens = [];
+    for (const t of this.timers) { clearTimeout(t.id); t.r(); }
+    this.timers = [];
+  }
   add(e) { this.ents.push(e); return e; }
   drop(e) { this.ents = this.ents.filter(x => x !== e); if (e.el) e.el.remove(); }
   stop() { this.dead = true; this.tweens = []; }
@@ -710,7 +723,25 @@ function startFor(slide) {
   const svg = slide && slide.querySelector("svg.scene");
   if (!svg) return;
   const S = new Scene(svg); current = S; active.add(S);
-  SCENES[svg.dataset.scene](S);
+  Promise.resolve(SCENES[svg.dataset.scene](S)).then(() => { S.done = true; });
+}
+
+/* Fast-forward: while a scene is still playing, Space / → / ↓ / PageDown (or the next arrow) jumps to its end state.
+   The next press then advances as usual. */
+const FF_KEYS = new Set(["ArrowRight", "ArrowDown", "PageDown", " "]);
+document.addEventListener("keydown", e => {
+  if (!current || current.done || current.skip || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (FF_KEYS.has(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); current.finish(); }
+}, true);
+document.addEventListener("click", e => {
+  if (!current || current.done || current.skip) return;
+  if (e.target.closest && e.target.closest(".navigate-right, .navigate-down")) { e.preventDefault(); e.stopImmediatePropagation(); current.finish(); }
+}, true);
+if (/[?&]hint/.test(location.search)) {      // optional on-screen reminder, off by default (the stream would show it)
+  const h = document.createElement("div");
+  h.style.cssText = "position:fixed;left:14px;bottom:10px;font:13px 'Helvetica Neue',Arial,sans-serif;color:rgba(255,255,255,.45);z-index:50;pointer-events:none";
+  h.textContent = "Space: skip animation"; document.body.appendChild(h);
+  setInterval(() => { h.style.opacity = current && !current.done && !current.skip ? 1 : 0; }, 200);
 }
 
 Reveal.initialize({ hash: true, center: false, width: 1280, height: 720, margin: 0, transition: "fade", transitionSpeed: "default",
