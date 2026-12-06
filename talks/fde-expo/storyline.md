@@ -12,20 +12,31 @@ finished prototypes instead of decks, and keep small teams together at varying u
 [S] supported by the shadow-deck material (docs/storyline.md, slide no.) · [P] Stefan's position/experience,
 say so on stage · [E] estimate, label it · [?] open, needs data or a decision.
 
-## Flow
+## Flow (v2, 18 slides, for a fast speaker: about 65 s per slide, talk tracks are in the speaker notes)
 
-| # | min | Slide | Message | Status |
-|---|---|---|---|---|
-| 1 | 1 | Title | Two cities, one question: why do some teams multiply each other and others repeat each other? | – |
-| 2 | 3 | **City 1: phases** | Clear phases, interfaces and responsibilities; a SOW fixed to a delivery model; handoffs at the boundaries. It worked. | S (chain pre-sales > concept > delivery, sl. 6) |
-| 3 | 3 | **City 1 in practice: a failure** | I found developers, aligned on the approach, gave them the material. They looked at it without ever speaking to the customer or the team and decided on their own: too complicated, we don't need this. Then the loop: we talked to the people involved, broke it down for them, and the developers started writing delivery plans for what is in and out of scope, while the entire scope suggested in the meetings was built in three days. Bite-sized information and no shared context cost us the conversation. | P (my experience; three days is a real figure; no names, no customer, no mention of who the developers were) |
-| 4 | 3 | **What AI changed** | We all share the same AI, so anything describable can be re-implemented. A SOW for a classic application stops being the product. Ideas are copyable; a running solution is not. Reference selling slows down: AI disruption outruns large projects. | S (sl. 4); SOW claim P |
-| 5 | 2 | **Shift left** | Arrive with finished prototypes and solutions, not decks. Solutioning moves in front of the sale. The phases blur. | S (sl. 4, 7, 8) |
-| 6 | 3 | **The foundation shift left needs** | The example: instead of a virtual event storming that ends in delivering prompt results, the structure of the application landscape comes from the Estate Scanner, the skill to run the event storming comes from the Skill Workbench, and the organisational context comes from the knowledge base. Skills are shared, not generated artefacts; the KB is one shared LLM context a small team can maintain; the scanner lets code do the work: the harness walks the AST and call stack to pick exactly the code that matters, the cleanest and most precise way to load code into an LLM context. | P (tools only named in shadow-deck); no token number needed, the precision argument carries it |
-| 7 | 3 | **City 2: how we organise** | Agency model: small teams on overlapping projects with high confidence. Stable anchors, a mobile core, one shared toolchain. This keeps teams together at varying utilisation. | S (sl. 11, 12), agency framing P |
-| 8 | 2 | **Handover becomes working together** | Not "here is the SOW, now I leave". The core works alongside the customer and the domain anchors; handover is longer and more intensive because FDEs gather more insight faster and the customer's trust grows. | P; consistent with the shadow-deck model (handover moves later, not abolished) |
-| 9 | 2 | **Evidence: the Estate Scanner at work** | Opener slides from the Zalando deck (problem, one graph) plus a short live or recorded run on the Astronomy Shop. Anonymised, real / staged / concept labelled. | needs the kind instance running (currently down) and clearance on the client name |
-| 10 | 1 | The bet and the Monday action | Engagements get smaller and faster (falsifiable). What would prove us wrong. One thing to do on Monday. | S (sl. 4) |
+| # | Slide | Message | Visual |
+|---|---|---|---|
+| 1 | Cover | Two cities, one question | shapes alone vs bonded |
+| 2 | Where we come from | We delivered in phases, with people at scale. It worked. [S] | lanes + baton |
+| 3 | AI as a tool for the developer | First wave of AI: individual productivity, nothing shared | 7 developers with halos, no links |
+| 4 | **The game changer** | We had 60,000 developers, the customer did not. Now everyone shares the same LLM; scale stopped being the difference. [P: figure is Stefan's] | crowd vs small team + LLM |
+| 5 | What changes | Anything describable can be re-implemented; ideas copyable; reference selling slows [S sl. 4] | text, 3 clicks |
+| 6 | Old strengths become anti-patterns | Bite-sized info, decks/references, SOW per delivery model, global utilisation, own tooling [P/S] | table, 5 clicks |
+| 7 | An anti-pattern in practice | The failure story, 3 days (no names) [P, real figure] | timeline |
+| 8 | **The answer: shift left** | Arrive with the solution, not a deck; the lanes dissolve; one shared base [S sl. 4,7,8] | lanes dissolve into prototype |
+| 9 | How phases and roles merge | Prototype before the sale; no bite-sized tasks, no SADs; developers can build the factory [P] | text, 3 clicks |
+| 10 | Three tools | Estate Scanner, Skill Workbench, knowledge base feed the solution | foundation |
+| 11 | Tool 1: Skill Workbench | Share skills, not artefacts | copies drift vs one skill |
+| 12 | Tool 2: Knowledge base | One context for everybody; a small team curates | KB hub |
+| 13 | Tool 3: Estate Scanner | Let code do the work; AST + call stack load exactly the right code | scanner screens |
+| 14 | Example: event storming | Structure from scanner, skill from workbench, context from KB | text, 4 clicks |
+| 15 | **In uncertain times, shift the work mode** | Not global optimisation, not ad-hoc team building: working in tribes | text, 3 clicks |
+| 16 | Tribes | Stable anchors, a mobile core, one toolchain [S sl. 11, 12] | anchors + core + growing base |
+| 17 | Handover | From "here is the SOW" to working together | overlap |
+| 18 | The bet | Smaller and faster engagements; falsifiable; Monday action | text |
+
+Open: 'tribes' is new wording. Shadow-deck's model says 'stable anchors, a mobile core, one shared toolchain'; slide 16 maps
+tribes onto exactly that, so the two do not contradict. Confirm with Stefan that 'tribe' is the word he wants on stage.
 
 ## Animation (reveal, replaces the older swap/grow draft)
 - Slide 2: lanes with a shape handed across clean boundaries.

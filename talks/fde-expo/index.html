@@ -45,6 +45,16 @@
   .reveal .cover p { position:absolute; left:84px; margin:0; }
   .reveal .cover .tag { top:330px; font-size:30px; color:var(--mute); width:760px; }
   .reveal .cover .who { top:52px; font-size:17px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); }
+  .reveal .ap { position:absolute; left:84px; top:196px; width:1112px; }
+  .reveal .ap .row { display:grid; grid-template-columns:1fr 54px 1fr; align-items:baseline; padding:14px 0; border-bottom:1px solid var(--dim); font-size:27px; line-height:1.25; }
+  .reveal .ap .row .old { color:var(--mute); text-decoration:line-through; text-decoration-color:rgba(255,255,255,.35); }
+  .reveal .ap .row .arrow { color:var(--accent); text-align:center; }
+  .reveal .ap .row .why { color:#fff; }
+  .reveal .big3 { position:absolute; left:84px; top:230px; width:1112px; }
+  .reveal .big3 p { margin:0 0 34px; font-size:48px; line-height:1.15; font-weight:600; }
+  .reveal .big3 p.no { color:var(--mute); }
+  .reveal .big3 p.yes { color:var(--accent); font-size:60px; }
+  .reveal .note { position:absolute; left:84px; top:640px; width:1112px; font-size:22px; color:var(--mute); }
 </style>
 </head>
 <body>
@@ -56,20 +66,62 @@
     <h1>A Tale of<br>Two Cities</h1>
     <p class="tag">From individual AI productivity to collective intelligence</p>
     <svg class="scene" data-scene="title" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">Stefan Siprell. Two cities, one question: why do some teams multiply each other while others keep repeating each other? 20 minutes, then 5 for questions. No client names.</aside>
+    <aside class="notes">Stefan Siprell. Two cities, one question: why do some teams multiply each other while others keep repeating each other? Twenty minutes, then five for questions. Road map: where we come from, what AI changed, why our old strengths turn into anti-patterns, shift left and the three tools that make it possible, and what that means for how we work. No client names.</aside>
   </section>
 
-  <!-- 2 · city 1: phases -->
+  <!-- 2 · where we come from -->
   <section>
-    <p class="kicker">City 1</p>
-    <h2 class="head">Phases, interfaces, responsibilities</h2>
+    <p class="kicker">Where we come from</p>
+    <h2 class="head">We delivered in phases, with people at scale</h2>
     <svg class="scene" data-scene="lanes" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">This model worked. Sales sells a deck, concept writes a SOW fixed to a delivery model, delivery builds. Every handoff has a defined artefact, so every silo can keep its own tools and its own context. The context dots stay in their lane, which is exactly the point. Don't call it bad: it fitted its world.</aside>
+    <aside class="notes">TALK TRACK. Start with respect: this is how we built a large delivery organisation. Sales sells and hands over a deck. Concept turns it into a SOW that is fixed to a delivery model. Delivery builds. Every handoff has a defined artefact, so every silo can bring its own tools, its own context and its own people. That is what made it possible to staff hundreds of projects at once. Resources are optimised globally: the right skills, in the right place, at the right utilisation. The dots stay in their lane, and that is on purpose, because nobody needs the other lane's context. It worked. Do not call it bad. KEY LINE: this model was fit for its world.</aside>
   </section>
 
-  <!-- 3 · failure story -->
+  <!-- 3 · AI as a tool for developers -->
   <section>
-    <p class="kicker">City 1 in practice</p>
+    <p class="kicker">First chapter of AI</p>
+    <h2 class="head">AI arrives as a tool for the individual developer</h2>
+    <svg class="scene" data-scene="individual" viewBox="0 0 1280 540"></svg>
+    <aside class="notes">TALK TRACK. The first wave of AI fitted straight into that model. It is a tool, it sits in the editor, it makes one developer faster. Nothing about the structure has to change: same phases, same SOW, same handoffs, same bite-sized tasks. That is why it spread so quickly: it asked nobody to change how they work. Every ring here is real productivity for one person. But look at the links: there are none. Each person is faster alone, with their own prompts and their own context. KEY LINE: individual AI productivity. That is the first city, and it is the title of the talk's subtitle.</aside>
+  </section>
+
+  <!-- 4 · the game changer -->
+  <section>
+    <p class="kicker">The game changer</p>
+    <h2 class="head">We had 60,000 developers. The customer did not.</h2>
+    <svg class="scene" data-scene="crowd" viewBox="0 0 1280 540"></svg>
+    <aside class="notes">TALK TRACK. This is the point of the whole talk. For decades, our advantage was scale: a customer could not build a team of that size, so they bought ours. Capacity was the scarce thing. Now the same large language model is available to everyone, to us and to the customer's small team. What the customer's team can produce is multiplied, ours is multiplied too, but the gap that justified our scale is gone. Say it plainly: scale stopped being the difference. [Check: 60,000 is Stefan's figure for the number of developers.] Pause here. This is the turn.</aside>
+  </section>
+
+  <!-- 5 · what that changes -->
+  <section>
+    <p class="kicker">What changes</p>
+    <h2 class="head">Now we all share the same LLM</h2>
+    <div class="stack">
+      <p class="fragment" data-fragment-index="1">Anything you can describe can be <b>re-implemented</b>. A SOW for a classic application stops being the product.</p>
+      <p class="fragment" data-fragment-index="2">Ideas are copyable. A <b>running solution</b> is not.</p>
+      <p class="fragment" data-fragment-index="3">Disruption moves faster than a large project can earn a reference. <b>Reference selling slows down.</b></p>
+    </div>
+    <aside class="notes">TALK TRACK. Three consequences. One: whatever we can describe in a document, an LLM can implement, so the document stops being what the customer pays for. Careful wording: a SOW fixed to a delivery model, not 'no contracts'; regulated clients still sign contracts. Two: customers paste our ideas into their own prompts. What keeps value is experience and running solutions. A working demo takes days and is cheaper than a concept deck. Three: references. AI disruption now happens faster than a large project can deliver and become a reference, so reference selling gets harder every quarter.</aside>
+  </section>
+
+  <!-- 6 · anti-patterns -->
+  <section>
+    <p class="kicker">Old strengths</p>
+    <h2 class="head">They become anti-patterns</h2>
+    <div class="ap">
+      <div class="row fragment" data-fragment-index="1"><span class="old">Bite-sized tasks and information</span><span class="arrow">→</span><span class="why">Nobody holds the whole context</span></div>
+      <div class="row fragment" data-fragment-index="2"><span class="old">Concept decks and references</span><span class="arrow">→</span><span class="why">An idea fits in a prompt; references age faster than projects finish</span></div>
+      <div class="row fragment" data-fragment-index="3"><span class="old">A SOW fixed to a delivery model</span><span class="arrow">→</span><span class="why">The solution can be rebuilt in days; the contract fights the work</span></div>
+      <div class="row fragment" data-fragment-index="4"><span class="old">Global utilisation: anyone, any task</span><span class="arrow">→</span><span class="why">Every new team renegotiates the context</span></div>
+      <div class="row fragment" data-fragment-index="5"><span class="old">Every team builds its own tooling</span><span class="arrow">→</span><span class="why">The customer keeps one toolchain and improves it</span></div>
+    </div>
+    <aside class="notes">TALK TRACK. Go row by row, one click each, and for each say who it hurts. Bite-sized information: it is how you staff at scale, but it removes the conversation. A story is next. Decks and references: they sold us for twenty years, and they are now the cheapest thing to copy. A SOW fixed to a delivery model: it fixes scope before anyone has seen a prototype. Global utilisation: it optimises the resource, not the outcome; every new team starts with onboarding. Own tooling: the customer's small team sticks to one toolchain and improves it every week; we jury-rig something new per project. [P: 'the customer sticks to one toolchain' is Stefan's position, not measured.]</aside>
+  </section>
+
+  <!-- 7 · failure story -->
+  <section>
+    <p class="kicker">An anti-pattern in practice</p>
     <h2 class="head">What happens when the context stays in the lane</h2>
     <div class="timeline">
       <div class="step fragment" data-fragment-index="1"><h3>Handed over</h3><p>We aligned on the approach and gave the developers the material.</p></div>
@@ -78,65 +130,107 @@
       <div class="step fragment" data-fragment-index="4"><h3>Meanwhile</h3><p>The whole scope from those meetings was built.</p></div>
     </div>
     <div class="days fragment" data-fragment-index="4">3 days<small>for the entire scope</small></div>
-    <aside class="notes">No names, no customer, no team. Bite-sized information with no shared context cost us the conversation. The planning about scope took longer than building it. Pause on the three days. Lesson: the failure was not the developers, it was the model: information was cut into pieces and handed over, instead of shared.</aside>
+    <aside class="notes">TALK TRACK. No names, no customer, no team. Tell it plainly. We found developers, aligned on the approach, and gave them the material. They looked at it without ever talking to the people involved and decided on their own that it was too complicated and that we did not need it. Then we ended up in the loop: we talked to the people, broke it down for them, and the developers started writing delivery plans for what is in and out of scope. In the meantime, the entire scope suggested in those meetings was built in three days. PAUSE on the three days. The failure was not the developers. It was the model that cut the information into pieces and handed it over instead of sharing it.</aside>
   </section>
 
-  <!-- 4 · what AI changed -->
+  <!-- 8 · shift left -->
   <section>
-    <p class="kicker">What changed</p>
-    <h2 class="head">We all share the same AI</h2>
-    <div class="stack">
-      <p class="fragment" data-fragment-index="1">Anything you can describe can be <b>re-implemented</b>. A SOW for a classic application stops being the product.</p>
-      <p class="fragment" data-fragment-index="2">Ideas are copyable. A <b>running solution</b> is not.</p>
-      <p class="fragment" data-fragment-index="3">Disruption moves faster than a large project can earn a reference. <b>Reference selling slows down.</b></p>
-    </div>
-    <aside class="notes">Customers paste our ideas into their own prompts. What keeps value is experience and running solutions. A demo takes days and is cheaper than a concept deck. Careful: say 'a SOW fixed to a delivery model', not 'no contracts'. Regulated clients still sign contracts.</aside>
+    <p class="kicker">The answer</p>
+    <h2 class="head">Shift left: arrive with the solution, not a deck</h2>
+    <svg class="scene" data-scene="blur" viewBox="0 0 1280 540"></svg>
+    <aside class="notes">TALK TRACK. Same three lanes as before. Shift left means the work moves to the front: the prototype exists before the sale, solutioning happens in the first conversation. Watch what happens to the lanes: they dissolve, because the context no longer fits inside any one of them. The artefacts merge into one thing, the prototype. And under all of it you need one shared base. Tooling, alignment and ways of working can no longer be defined inside delivery. They have to span sales, account, delivery and the FDEs.</aside>
   </section>
 
-  <!-- 5 · shift left -->
+  <!-- 9 · how we merge -->
   <section>
     <p class="kicker">Shift left</p>
-    <h2 class="head">Arrive with the solution, not a deck</h2>
-    <svg class="scene" data-scene="blur" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">Same lanes. Now the prototype exists before the sale, solutioning moves to the front, and the lanes blur. The context no longer fits inside any one lane: tooling, alignment and ways of working can't be defined inside delivery any more. They have to span sales, account, delivery and FDE. That needs a technical foundation under all of them.</aside>
+    <h2 class="head">How phases and roles merge</h2>
+    <div class="stack">
+      <p class="fragment" data-fragment-index="1">Solutioning moves in front of the sale: <b>we arrive with a finished prototype</b>.</p>
+      <p class="fragment" data-fragment-index="2">Developers no longer get bite-sized tasks. Architects no longer write SADs. <b>Everybody works on the solution.</b></p>
+      <p class="fragment" data-fragment-index="3">A developer who does not want client contact builds <b>the factory</b>: the pipelines that let non-developers define and build the solution.</p>
+    </div>
+    <aside class="notes">TALK TRACK. What does merging look like in practice? One: the prototype is the pitch. Two: roles lose their boundaries. The bite-sized task is gone, and so is the architect who writes a large document and hands it on. Three, and this is the choice every developer now has. Either you work with the client and shape the solution, or you work on the pipelines and the factory that let people who are not developers define and build it. AI is eating the middle: the part that only translates a document into code. [P: roles are Stefan's position and experience, say it as such.]</aside>
   </section>
 
-  <!-- 6 · the foundation -->
+  <!-- 10 · three tools overview -->
   <section>
-    <p class="kicker">The foundation</p>
-    <h2 class="head">Shift left needs a technical foundation</h2>
+    <p class="kicker">Three tools</p>
+    <h2 class="head">What makes shifting left possible</h2>
     <svg class="scene" data-scene="foundation" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">Example: instead of a virtual event storming that ends in delivering prompt results. The structure of the application landscape comes from the Estate Scanner. The skill to run the event storming comes from the Skill Workbench: we share skills, not generated artefacts. The organisational context comes from the knowledge base: one shared LLM context, anybody can pitch in, and a small team can maintain it. The scanner lets code do the work: the harness walks the AST and the call stack to pick exactly the code that matters, the cleanest and most precise way to load code into an LLM context.</aside>
+    <aside class="notes">TALK TRACK. Shift left is not a slogan, it needs a technical foundation. We use three tools. The Estate Scanner gives us the structure from the code. The Skill Workbench gives us the skills. The knowledge base gives us the organisational context. Together they feed the solution. Next three slides: one tool each, one minute each.</aside>
   </section>
 
-  <!-- 7 · evidence -->
+  <!-- 11 · skill workbench -->
   <section>
-    <p class="kicker">The scanner at work</p>
-    <h2 class="head">Structure from code, not from a workshop</h2>
+    <p class="kicker">Tool 1</p>
+    <h2 class="head">Skill Workbench: share skills, not artefacts</h2>
+    <svg class="scene" data-scene="skills" viewBox="0 0 1280 540"></svg>
+    <aside class="notes">TALK TRACK. When one team generates something with an LLM and shares the result, the copy starts to drift the moment it leaves: each team edits its own version. When we share the skill instead, the instructions that produce the result, everybody gets a fresh, consistent result, and the skill gets better once for everybody. That is how we shift left: we share the way of working, not the output of one engagement. Example: the event-storming skill.</aside>
+  </section>
+
+  <!-- 12 · knowledge base -->
+  <section>
+    <p class="kicker">Tool 2</p>
+    <h2 class="head">Knowledge base: one context for everybody</h2>
+    <svg class="scene" data-scene="kb" viewBox="0 0 1280 540"></svg>
+    <aside class="notes">TALK TRACK. We all share the same LLM context. That means anybody can pitch in: a new colleague, a colleague from another account, a sales person who needs an answer on a Friday. The second point is cost: a small team of people can maintain the knowledge base, because the curation is shared work, not a project. Everybody reads, a few curate. Client-specific knowledge stays in the account layer; only sanitised, reusable patterns are promoted to the shared base. [P: ownership split is a proposal: the core owns the shared base as a product.]</aside>
+  </section>
+
+  <!-- 13 · estate scanner -->
+  <section>
+    <p class="kicker">Tool 3</p>
+    <h2 class="head">Estate Scanner: let code do the work</h2>
     <div class="shots">
-      <figure class="fragment" data-fragment-index="1"><img src="assets/scanner-priority.png" alt="Findings ranked by priority with the reason for each rank"><figcaption>Findings ranked by where they sit, with the reason shown</figcaption></figure>
+      <figure class="fragment" data-fragment-index="1"><img src="assets/scanner-priority.png" alt="Findings ranked by priority with the reason for each rank"><figcaption>Ranked by where it sits, with the reason</figcaption></figure>
       <figure class="fragment" data-fragment-index="2"><img src="assets/scanner-blast.png" alt="Blast radius of one finding across workloads"><figcaption>What one function could reach, read from the code</figcaption></figure>
     </div>
-    <aside class="notes">Public demo estate (the OpenTelemetry demo shop). Never oversell: static scan, nothing live. The point is not security, it is that this structure was loaded, not drawn in a workshop. If the live stack is not up, these are recorded screens, say so.</aside>
+    <p class="note fragment" data-fragment-index="3">The harness walks the AST and the call stack and loads exactly the code that matters.</p>
+    <aside class="notes">TALK TRACK. Public demo estate, the OpenTelemetry demo shop. Do not oversell: static scan, nothing live; if the live stack is not up, these are recorded screens, say so. The point is not security. It is where the structure comes from. We make code do its work: the harness walks the AST and the call stack and picks exactly the code that matters. That is the cleanest and most precise way to load code into an LLM context. Nobody draws the structure in a workshop, and nobody pastes files into a prompt.</aside>
   </section>
 
-  <!-- 8 · city 2: how we organise -->
+  <!-- 14 · example: event storming -->
   <section>
-    <p class="kicker">City 2</p>
+    <p class="kicker">Together</p>
+    <h2 class="head">Example: event storming without the workshop</h2>
+    <div class="stack">
+      <p class="fragment" data-fragment-index="1">Not a virtual event storming that ends in delivering prompt results.</p>
+      <p class="fragment" data-fragment-index="2">The <b>structure</b> of the application landscape comes from the Estate Scanner.</p>
+      <p class="fragment" data-fragment-index="3">The <b>skill</b> to run the event storming comes from the Skill Workbench.</p>
+      <p class="fragment" data-fragment-index="4">The <b>organisational context</b> comes from the knowledge base.</p>
+    </div>
+    <aside class="notes">TALK TRACK. How the three tools work together on one concrete job. The usual way: run a virtual event storming with the customer and hand over the prompt results. Our way: the scanner supplies the structure of the landscape, the skill supplies the method, the knowledge base supplies who owns what and why. The workshop then starts from a real picture, not a blank board. This is shifting left in one example.</aside>
+  </section>
+
+  <!-- 15 · disruptive times: work mode -->
+  <section>
+    <p class="kicker">Disruptive times</p>
+    <h2 class="head">In uncertain times, shift the work mode</h2>
+    <div class="big3">
+      <p class="no fragment" data-fragment-index="1">Not global optimisation of resources.</p>
+      <p class="no fragment" data-fragment-index="2">Not ad-hoc team building.</p>
+      <p class="yes fragment" data-fragment-index="3">Working in tribes.</p>
+    </div>
+    <aside class="notes">TALK TRACK. Everything so far was about tools. Tools alone do not do it. When the environment is uncertain, we should not optimise globally for utilisation, because that creates interchangeable people and teams that know nothing. And we should not build a new team for every project, because every new team renegotiates the context. The alternative is a tribe: a stable group that keeps its context, improves a shared toolchain and works on overlapping engagements with high confidence. A bonus: a tribe keeps people together while utilisation varies, which is the question your finance colleagues will ask. Avoid the words 'fixed teams' and 'rotating teams'.</aside>
+  </section>
+
+  <!-- 16 · tribes -->
+  <section>
+    <p class="kicker">Tribes</p>
     <h2 class="head">Stable anchors, a mobile core, one toolchain</h2>
     <svg class="scene" data-scene="agency" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">An agency model: small teams on overlapping projects, with high confidence. It keeps people together while utilisation varies. Anchors stay in their domain. The mobile core moves between engagements and carries what it learns. Every visit leaves the shared toolchain a bit stronger. Avoid 'fixed teams' and 'rotating teams'. The enemy is anonymous staffing, not movement. The account manager owns the anchor commitment; the core owns the shared base as a product.</aside>
+    <aside class="notes">TALK TRACK. What a tribe looks like. The anchors stay in their domain: they hold the customer relationship and the domain knowledge. The mobile core moves between engagements and brings what it learned. Every visit leaves the shared toolchain a bit stronger: that is the thick yellow line growing. Small teams, overlapping projects. Who pays: the account manager owns the anchor commitment; the core owns the shared base as a product. [P: Stefan's proposal, to confirm.]</aside>
   </section>
 
-  <!-- 9 · handover -->
+  <!-- 17 · handover -->
   <section>
     <p class="kicker">Handover</p>
     <h2 class="head">From “here is the SOW” to working together</h2>
     <svg class="scene" data-scene="handover" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">Handover does not disappear, it changes. Not 'here is the SOW, now I leave'. The core works alongside the customer and the anchors. The overlap is longer and more intensive, because FDEs gather more insight in shorter time and the customer's trust grows. This is also the answer to 'that is not forward deployed'.</aside>
+    <aside class="notes">TALK TRACK. Handover does not disappear, it changes. Not 'here is the SOW, now I leave'. The core works alongside the customer and the anchors. The overlap is longer and more intensive, because FDEs gather more insight in shorter time and the customer's trust grows. This is also the answer to 'that is not forward deployed'.</aside>
   </section>
 
-  <!-- 10 · close -->
+  <!-- 18 · close -->
   <section>
     <p class="kicker">The bet</p>
     <h2 class="head">Engagements become smaller and faster</h2>
@@ -459,7 +553,108 @@ async function sceneTitle(S) {
   for (const [a, b] of pairs) { const l = link(S, R[a], R[b], { color: "var(--accent)", w: 2, bend: .08 }); S.tw(l, "r", 1, 700, ease.out); await S.wait(160); }
 }
 
-const SCENES = { title: sceneTitle, lanes: sceneLanes, blur: sceneBlur, foundation: sceneFoundation, agency: sceneAgency, handover: sceneHandover };
+
+function halo(S, n) {
+  const c = el("circle", { fill: "none", stroke: "var(--accent)", "stroke-width": 2.5 }, S.back);
+  return S.add({ el: c, r: 0, o: 0, update() {
+    c.setAttribute("cx", n.px.toFixed(1)); c.setAttribute("cy", n.py.toFixed(1));
+    c.setAttribute("r", this.r.toFixed(1)); c.setAttribute("opacity", this.o.toFixed(3)); } });
+}
+const phyl = (i, k) => [k * Math.sqrt(i) * Math.cos(i * 2.4), k * Math.sqrt(i) * Math.sin(i * 2.4)];
+
+async function sceneIndividual(S) {
+  const top = label(S, 640, 44, "Individual productivity", "sub");
+  const devs = Array.from({ length: 7 }, (_, i) => node(S, "circle", 22, { x: 150 + i * 163, y: 250 + (i % 2 ? 36 : -36), amp: 6 }));
+  const rings = devs.map(d => halo(S, d));
+  const note = label(S, 640, 500, "Every developer faster. Nothing shared.", "sub");
+  showL(S, top, 500);
+  devs.forEach((d, i) => popIn(S, d, 700, i * 130));
+  await S.wait(1200);
+  for (let k = 0; k < 3; k++) {
+    rings.forEach((r, i) => { r.r = 26; r.o = .9; S.tw(r, "r", 52, 1100, ease.out, i * 120); S.tw(r, "o", 0, 1100, ease.in, i * 120); });
+    await S.wait(1500);
+  }
+  rings.forEach(r => { r.r = 40; S.tw(r, "o", .55, 600); });
+  showL(S, note, 800);
+}
+
+async function sceneCrowd(S) {
+  const cxL = 330, cxR = 950, cy = 235;
+  const L = Array.from({ length: 56 }, (_, i) => { const [dx, dy] = phyl(i, 13); return node(S, "circle", 6, { x: cxL + dx, y: cy + dy, amp: 4, fill: "rgba(255,255,255,.85)" }); });
+  const R = Array.from({ length: 6 }, (_, i) => { const [dx, dy] = phyl(i, 13); return node(S, "circle", 6, { x: cxR + dx, y: cy + dy, amp: 4, fill: "rgba(255,255,255,.85)" }); });
+  const X = Array.from({ length: 50 }, (_, i) => { const [dx, dy] = phyl(i + 6, 13); return node(S, "circle", 6, { x: cxR + dx, y: cy + dy, amp: 4, fill: "var(--accent)" }); });
+  const l1 = label(S, cxL, 415, "EPAM", "big"), l1b = label(S, cxL, 446, "60,000 developers", "sub");
+  const l2 = label(S, cxR, 415, "The customer", "big"), l2b = label(S, cxR, 446, "a small team", "sub");
+  const hex = node(S, "hex", 52, { x: 640, y: cy, amp: 4, fill: "var(--accent)" });
+  const hexL = label(S, 640, cy + 90, "The same LLM", "lbl");
+  const note = label(S, 640, 506, "Scale stopped being the difference.", "big");
+  await S.wait(300);
+  L.forEach((n, i) => popIn(S, n, 500, i * 18, .85));
+  await S.wait(1100); showL(S, l1, 500); showL(S, l1b, 500);
+  R.forEach((n, i) => popIn(S, n, 600, 300 + i * 120, .85));
+  await S.wait(1000); showL(S, l2, 500); showL(S, l2b, 500);
+  await S.wait(2200);
+  await popIn(S, hex, 900); showL(S, hexL, 500);
+  const a = link(S, hex, L[0], { color: "var(--accent)", w: 2.5, bend: .1 }), b = link(S, hex, R[0], { color: "var(--accent)", w: 2.5, bend: -.1 });
+  S.tw(a, "r", 1, 900, ease.inOut); await S.tw(b, "r", 1, 900, ease.inOut);
+  await S.wait(500);
+  X.forEach((n, i) => popIn(S, n, 500, i * 40, 1));
+  await S.wait(2400);
+  showL(S, note, 700);
+}
+
+async function sceneSkills(S) {
+  const t1 = label(S, 330, 44, "Generated artefacts", "sub"), t2 = label(S, 950, 44, "Shared skill", "sub");
+  const div = band(S, 640, 80, 640, 470, { w: 1, color: "rgba(255,255,255,.3)" });
+  const src = node(S, "square", 34, { x: 330, y: 130, amp: 3, still: true });
+  const copies = Array.from({ length: 5 }, (_, i) => node(S, "square", 28, { x: 330, y: 130, amp: 3, fill: "rgba(255,255,255,.7)" }));
+  const skill = node(S, "diamond", 44, { x: 950, y: 150, amp: 3, still: true, fill: "var(--accent)" });
+  const teams = Array.from({ length: 5 }, (_, i) => node(S, "circle", 20, { x: 790 + i * 80, y: 380, amp: 5 }));
+  const outs = teams.map(t => node(S, "square", 12, { x: t.x, y: 440, amp: 3, fill: "var(--accent)" }));
+  const n1 = label(S, 330, 500, "Each copy drifts apart.", "sub"), n2 = label(S, 950, 500, "Improved once, used by everybody.", "sub");
+  showL(S, t1, 500); showL(S, t2, 500);
+  await S.tw(div, "r", 1, 800, ease.inOut);
+  await Promise.all([popIn(S, src, 800), popIn(S, skill, 800)]);
+  await S.wait(500);
+  teams.forEach((t, i) => popIn(S, t, 600, i * 120));
+  await S.wait(800);
+  const links = teams.map((t, i) => link(S, skill, t, { color: "var(--accent)", w: 2, bend: (i - 2) * .05 }));
+  await Promise.all(links.map((l, i) => S.tw(l, "r", 1, 700, ease.out, i * 100)));
+  links.forEach(l => flow(S, l, 2, .0003));
+  outs.forEach((o, i) => popIn(S, o, 600, i * 100));
+  // the copies leave the source and drift apart
+  copies.forEach((c, i) => { c.o = .7; c.s = 1; });
+  await Promise.all(copies.map((c, i) => Promise.all([
+    S.tw(c, "x", 150 + i * 90, 1400, ease.inOut, i * 100), S.tw(c, "y", 300 + (i % 2 ? 70 : -10), 1400, ease.inOut, i * 100),
+    S.tw(c, "o", .45 + (i % 3) * .1, 1400, ease.inOut, i * 100)])));
+  copies.forEach((c, i) => { c.amp = 9 + i * 2; });
+  showL(S, n1, 700); showL(S, n2, 700);
+}
+
+async function sceneKb(S) {
+  const cx = 640, cy = 250;
+  const kb = node(S, "square", 54, { x: cx, y: cy, amp: 2, still: true });
+  const kbL = label(S, cx, cy + 9, "KB", "big"); kbL.el.style.fill = "#0f2d6b";
+  const readers = Array.from({ length: 9 }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 9; return node(S, "circle", 16, { x: cx + 330 * Math.cos(a), y: cy + 190 * Math.sin(a), amp: 8 }); });
+  const cur = Array.from({ length: 3 }, (_, i) => { const a = Math.PI / 2 + (i - 1) * .9; return node(S, "circle", 20, { x: cx + 140 * Math.cos(a) * 1.3, y: cy + 140 * Math.sin(a), amp: 4, fill: "var(--accent)" }); });
+  const n1 = label(S, 330, 505, "Anybody can pitch in.", "sub");
+  const n2 = label(S, 950, 505, "A small team keeps it true.", "sub"); n2.el.style.fill = "#ffc83d";
+  await S.wait(300);
+  await popIn(S, kb, 900); showL(S, kbL, 400);
+  readers.forEach((r, i) => popIn(S, r, 600, i * 100));
+  await S.wait(1200);
+  const rl = readers.map((r, i) => link(S, r, kb, { color: "rgba(255,255,255,.5)", w: 1.5, bend: .08 }));
+  await Promise.all(rl.map((l, i) => S.tw(l, "r", 1, 700, ease.out, i * 80)));
+  rl.forEach(l => flow(S, l, 1, .00025));
+  showL(S, n1, 700);
+  await S.wait(700);
+  cur.forEach((c, i) => popIn(S, c, 700, i * 150));
+  const cl = cur.map((c, i) => link(S, c, kb, { color: "var(--accent)", w: 5, bend: 0 }));
+  await Promise.all(cl.map((l, i) => S.tw(l, "r", 1, 700, ease.out, 300 + i * 120)));
+  showL(S, n2, 700);
+}
+
+const SCENES = { individual: sceneIndividual, crowd: sceneCrowd, skills: sceneSkills, kb: sceneKb, title: sceneTitle, lanes: sceneLanes, blur: sceneBlur, foundation: sceneFoundation, agency: sceneAgency, handover: sceneHandover };
 let current = null;
 function startFor(slide) {
   if (current) { current.stop(); active.delete(current); current = null; }
