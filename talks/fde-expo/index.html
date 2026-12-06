@@ -46,7 +46,7 @@
   .reveal .cover .tag { top:330px; font-size:30px; color:var(--mute); width:760px; }
   .reveal .cover .who { top:52px; font-size:17px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); }
   .reveal .ap { position:absolute; left:84px; top:196px; width:1112px; }
-  .reveal .ap .row { display:grid; grid-template-columns:1fr 54px 1fr; align-items:baseline; padding:14px 0; border-bottom:1px solid var(--dim); font-size:27px; line-height:1.25; }
+  .reveal .ap .row { display:grid; grid-template-columns:1fr 54px 1fr; align-items:baseline; padding:10px 0; border-bottom:1px solid var(--dim); font-size:25px; line-height:1.22; }
   .reveal .ap .row .old { color:var(--mute); text-decoration:line-through; text-decoration-color:rgba(255,255,255,.35); }
   .reveal .ap .row .arrow { color:var(--accent); text-align:center; }
   .reveal .ap .row .why { color:#fff; }
@@ -55,18 +55,26 @@
   .reveal .big3 p.no { color:var(--mute); }
   .reveal .big3 p.yes { color:var(--accent); font-size:60px; }
   .reveal .note { position:absolute; left:84px; top:640px; width:1112px; font-size:22px; color:var(--mute); }
+  .reveal .cases { position:absolute; left:84px; top:196px; width:1112px; display:grid; grid-template-columns:1fr 1fr; gap:22px 28px; }
+  .reveal .cases .case { border-top:3px solid var(--accent); padding-top:12px; }
+  .reveal .cases .case h3 { margin:0 0 6px; font-size:19px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  .reveal .cases .case p { margin:0; font-size:23px; line-height:1.3; }
+  .reveal .bignum { position:absolute; left:84px; top:200px; font-size:210px; font-weight:700; color:var(--accent); line-height:1; letter-spacing:-.03em; }
+  .reveal .bigtxt { position:absolute; left:84px; top:450px; width:1112px; }
+  .reveal .bigtxt p { margin:0 0 14px; font-size:34px; line-height:1.25; }
+  .reveal .bigtxt p.small { font-size:23px; color:var(--mute); }
 </style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
 
-  <!-- 1 · cover -->
+<!-- 1 · cover -->
   <section class="cover">
     <p class="who">EPAM FDE Expo · 8 December 2026</p>
     <h1>A Tale of<br>Two Cities</h1>
     <p class="tag">From individual AI productivity to collective intelligence</p>
     <svg class="scene" data-scene="title" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">Stefan Siprell. Two cities, one question: why do some teams multiply each other while others keep repeating each other? Twenty minutes, then five for questions. Road map: where we come from, what AI changed, why our old strengths turn into anti-patterns, shift left and the three tools that make it possible, and what that means for how we work. No client names.</aside>
+    <aside class="notes">Stefan Siprell. Two cities, one question: why do some teams multiply each other while others keep repeating each other? Twenty minutes, then five for questions. Road map: where we come from, what AI changed, why our old strengths turn into anti-patterns, shift left and the three tools that make it possible, and what that means for how we work. No client names. A promise up front: this talk is anecdotes and stories, not data. I will say where something is my own position.</aside>
   </section>
 
   <!-- 2 · where we come from -->
@@ -90,7 +98,7 @@
     <p class="kicker">The game changer</p>
     <h2 class="head">We had 60,000 developers. The customer did not.</h2>
     <svg class="scene" data-scene="crowd" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">TALK TRACK. This is the point of the whole talk. For decades, our advantage was scale: a customer could not build a team of that size, so they bought ours. Capacity was the scarce thing. Now the same large language model is available to everyone, to us and to the customer's small team. What the customer's team can produce is multiplied, ours is multiplied too, but the gap that justified our scale is gone. Say it plainly: scale stopped being the difference. [Check: 60,000 is Stefan's figure for the number of developers.] Pause here. This is the turn.</aside>
+    <aside class="notes">TALK TRACK. This is the point of the whole talk. 60,000 is EPAM's current developer headcount, so use it without hedging. For decades, our advantage was scale: a customer could not build a team of that size, so they bought ours. Capacity was the scarce thing. Now the same large language model is available to everyone, to us and to the customer's small team. What the customer's team can produce is multiplied, ours is multiplied too, but the gap that justified our scale is gone. THE EVIDENCE: we see more and more customer teams building their own factories and trying to bypass the vendor completely. They tell us to our face that they would like to work with us, but they will try it on their own with a language model first. They typically attack thin slivers of a system, not the whole estate. The question we hear: why should we pay you to prompt a language model when we can do this ourselves? That is the game changer. Say it plainly: scale stopped being the difference. Pause here.</aside>
   </section>
 
   <!-- 5 · what that changes -->
@@ -115,25 +123,38 @@
       <div class="row fragment" data-fragment-index="3"><span class="old">A SOW fixed to a delivery model</span><span class="arrow">→</span><span class="why">The solution can be rebuilt in days; the contract fights the work</span></div>
       <div class="row fragment" data-fragment-index="4"><span class="old">Global utilisation: anyone, any task</span><span class="arrow">→</span><span class="why">Every new team renegotiates the context</span></div>
       <div class="row fragment" data-fragment-index="5"><span class="old">Every team builds its own tooling</span><span class="arrow">→</span><span class="why">The customer keeps one toolchain and improves it</span></div>
+      <div class="row fragment" data-fragment-index="6"><span class="old">Explaining features to developers</span><span class="arrow">→</span><span class="why">It is already written down in the knowledge base</span></div>
     </div>
-    <aside class="notes">TALK TRACK. Go row by row, one click each, and for each say who it hurts. Bite-sized information: it is how you staff at scale, but it removes the conversation. A story is next. Decks and references: they sold us for twenty years, and they are now the cheapest thing to copy. A SOW fixed to a delivery model: it fixes scope before anyone has seen a prototype. Global utilisation: it optimises the resource, not the outcome; every new team starts with onboarding. Own tooling: the customer's small team sticks to one toolchain and improves it every week; we jury-rig something new per project. [P: 'the customer sticks to one toolchain' is Stefan's position, not measured.]</aside>
+    <aside class="notes">TALK TRACK. Go row by row, one click each, and for each say who it hurts. Bite-sized information: it is how you staff at scale, but it removes the conversation. Decks and references: they sold us for twenty years and are now the cheapest thing to copy. A SOW fixed to a delivery model: it fixes scope before anyone has seen a prototype. Global utilisation: it optimises the resource, not the outcome; every new team starts with onboarding. Own tooling: the customer's team sticks to one toolchain and improves it every week; we jury-rig something new per project. LAST ROW, my favourite anti-pattern: explaining features to developers after you have already written them into the knowledge base. If it is written down, the developer works from the specification; explaining is the old world coming back. [P: these are Stefan's positions.]</aside>
   </section>
 
-  <!-- 7 · failure story -->
+  <!-- 7 · cost -->
+  <section>
+    <p class="kicker">What the old way costs</p>
+    <h2 class="head">Time lost to context, in my own week</h2>
+    <div class="bignum fragment" data-fragment-index="1">60–70%</div>
+    <div class="bigtxt fragment" data-fragment-index="2">
+      <p>Chasing information. Syncing context. Repeating work.</p>
+      <p class="small">My own estimate, from my own weeks. No study behind it. That is why I reject any engagement where I cannot work with an AI workbench.</p>
+    </div>
+    <aside class="notes">TALK TRACK. Be upfront: this is an anecdote, not data. Over the last months I counted my own time: chasing information, syncing context with colleagues and repeating work somebody else had already done came to roughly 60 to 70 per cent of my week. I keep a small knowledge base of my own to fight it. And I now reject any engagement where I cannot work with an AI workbench. The audience will do the arithmetic for their own week.</aside>
+  </section>
+
+<!-- 8 · failure story -->
   <section>
     <p class="kicker">An anti-pattern in practice</p>
     <h2 class="head">What happens when the context stays in the lane</h2>
     <div class="timeline">
       <div class="step fragment" data-fragment-index="1"><h3>Handed over</h3><p>We aligned on the approach and gave the developers the material.</p></div>
-      <div class="step fragment" data-fragment-index="2"><h3>Decided alone</h3><p>No conversation with the people involved. “Too complicated.” “We don't need this.”</p></div>
-      <div class="step fragment" data-fragment-index="3"><h3>The loop</h3><p>We talked to them, broke it down, and the developers wrote delivery plans for what is in and out of scope.</p></div>
-      <div class="step fragment" data-fragment-index="4"><h3>Meanwhile</h3><p>The whole scope from those meetings was built.</p></div>
+      <div class="step fragment" data-fragment-index="2"><h3>Decided alone</h3><p>Backlogs, personal build pipelines, a mixed-up team, and back to the old concepts.</p></div>
+      <div class="step fragment" data-fragment-index="3"><h3>Four weeks</h3><p>Everybody busy. Nothing the customer could use.</p></div>
+      <div class="step fragment" data-fragment-index="4"><h3>The same scope</h3><p>Delivered on the shared workflows. The customer noticed, and gave us more topics.</p></div>
     </div>
-    <div class="days fragment" data-fragment-index="4">3 days<small>for the entire scope</small></div>
-    <aside class="notes">TALK TRACK. No names, no customer, no team. Tell it plainly. We found developers, aligned on the approach, and gave them the material. They looked at it without ever talking to the people involved and decided on their own that it was too complicated and that we did not need it. Then we ended up in the loop: we talked to the people, broke it down for them, and the developers started writing delivery plans for what is in and out of scope. In the meantime, the entire scope suggested in those meetings was built in three days. PAUSE on the three days. The failure was not the developers. It was the model that cut the information into pieces and handed it over instead of sharing it.</aside>
+    <div class="days fragment" data-fragment-index="4">3 days<small>against four weeks</small></div>
+    <aside class="notes">TALK TRACK. No names, no customer, no team. Tell it plainly. We found developers, aligned on the approach, and gave them the material. For four weeks they built backlogs and personal build pipelines, mixed up the team, and went back to the old concepts. We could deliver all of it in three days on the shared, public workflows. The customer saw the difference, and today they involve us in several more topics. PAUSE on the three days. The failure was not the developers. It was the model: information cut into pieces and handed over instead of shared. Do not name the customer or the team.</aside>
   </section>
 
-  <!-- 8 · shift left -->
+<!-- 9 · shift left -->
   <section>
     <p class="kicker">The answer</p>
     <h2 class="head">Shift left: arrive with the solution, not a deck</h2>
@@ -141,19 +162,45 @@
     <aside class="notes">TALK TRACK. Same three lanes as before. Shift left means the work moves to the front: the prototype exists before the sale, solutioning happens in the first conversation. Watch what happens to the lanes: they dissolve, because the context no longer fits inside any one of them. The artefacts merge into one thing, the prototype. And under all of it you need one shared base. Tooling, alignment and ways of working can no longer be defined inside delivery. They have to span sales, account, delivery and the FDEs.</aside>
   </section>
 
-  <!-- 9 · how we merge -->
+  <!-- 10 · shift left in practice -->
+  <section>
+    <p class="kicker">Shift left in practice</p>
+    <h2 class="head">Show it working: mock, prototype, solution</h2>
+    <div class="cases">
+      <div class="case fragment" data-fragment-index="1"><h3>A retailer</h3><p>We used to bring metrics and approaches; they took notes and compared. With an end-to-end solution the question became: how can we use this, and when? The SOW is lightweight.</p></div>
+      <div class="case fragment" data-fragment-index="2"><h3>A bank: report replacement</h3><p>We were not the incumbent. We were the first vendor to bring a working mock. The next meeting a prototype, then a solution.</p></div>
+      <div class="case fragment" data-fragment-index="3"><h3>A bank: business users</h3><p>A semantic data modelling product, built before the meeting. For business people seeing is believing.</p></div>
+      <div class="case fragment" data-fragment-index="4"><h3>A commodities trader</h3><p>A prototype of the scanner as the accelerator. The SOW was written after we won, around the tooling.</p></div>
+    </div>
+    <aside class="notes">TALK TRACK. Four cases, no names. Retailer: before, we told them about our AI metrics and approaches, they took notes and compared our numbers with theirs and asked how we measured. Going in with an end-to-end solution changed the question to: how can we use this, and when can we use it? They no longer have to prompt a language model again, because we had already understood the problem and solved it. The SOW is more or less dropped; what exists is very lightweight and not final. Bank, report replacement: we were not the incumbent vendor, but the first to bring a working mock. The customer talked to us once and got a mock; talk to us again and you get a prototype; a third time, a solution. That is the new reality. Bank, business users: seeing is believing; they did not need another concept presentation. Commodities trader: the concepts were always the same, so the prototype of the scanner was the differentiator, and the SOW was written afterwards, around the tooling. KEY LINE: show a concept and they think about how to rebuild it themselves. Show something that works and the instinct is to own it, not rebuild it.</aside>
+  </section>
+
+<!-- 11 · how we merge -->
   <section>
     <p class="kicker">Shift left</p>
     <h2 class="head">How phases and roles merge</h2>
     <div class="stack">
       <p class="fragment" data-fragment-index="1">Solutioning moves in front of the sale: <b>we arrive with a finished prototype</b>.</p>
-      <p class="fragment" data-fragment-index="2">Developers no longer get bite-sized tasks. Architects no longer write SADs. <b>Everybody works on the solution.</b></p>
-      <p class="fragment" data-fragment-index="3">A developer who does not want client contact builds <b>the factory</b>: the pipelines that let non-developers define and build the solution.</p>
+      <p class="fragment" data-fragment-index="2">Architecture documents do not disappear. They move into <b>the knowledge base</b>, where everybody can read, change and influence them.</p>
+      <p class="fragment" data-fragment-index="3">No secret interfaces. No hidden pipelines. <b>Everything public.</b></p>
     </div>
-    <aside class="notes">TALK TRACK. What does merging look like in practice? One: the prototype is the pitch. Two: roles lose their boundaries. The bite-sized task is gone, and so is the architect who writes a large document and hands it on. Three, and this is the choice every developer now has. Either you work with the client and shape the solution, or you work on the pipelines and the factory that let people who are not developers define and build it. AI is eating the middle: the part that only translates a document into code. [P: roles are Stefan's position and experience, say it as such.]</aside>
+    <aside class="notes">TALK TRACK. What does merging look like in practice? One: the prototype is the pitch. Two: the architecture document still exists, but it no longer travels from architect to developer. It lives in the knowledge base where anybody can read it, change it and influence it. Three, and be honest about the gap: today developers still want to build their own solution, own their generated code and get the requirements, and they treat their own factory as a personal tool, with no interface to the customer or the architects. That is the next thing to change: no secret interfaces, no hidden pipelines. Everything public. [Do NOT claim that developers are moving to build the factory: that is not what we see.]</aside>
   </section>
 
-  <!-- 10 · three tools overview -->
+  <!-- 12 · forward deployed -->
+  <section>
+    <p class="kicker">Forward deployed</p>
+    <h2 class="head">What it means, the architect's way</h2>
+    <div class="stack">
+      <p class="fragment" data-fragment-index="1">I do not wait for requirements. I <b>infer them</b> from the knowledge base and the language model.</p>
+      <p class="fragment" data-fragment-index="2">I deliver at the beginning. <b>I am not a PowerPoint warrior.</b> I build the solution first.</p>
+      <p class="fragment" data-fragment-index="3">When the flywheel turns, <b>then</b> we onboard more people.</p>
+      <p class="small fragment" data-fragment-index="4">One school of many. EPAM practises several.</p>
+    </div>
+    <aside class="notes">TALK TRACK. Expect the objection: that is not forward deployed. There are many schools of forward-deployed engineering, and EPAM practises several. I come from architecture, and for an architect, forward deployed means: I do not wait for requirements. If I do not get them, I make my own, inferred from the knowledge base and the language model. It also means I deliver at the beginning: I am not a PowerPoint warrior, I build the solution first. Only when the flywheel runs and a solution cycle is working do we onboard more people. [P: Stefan's definition, stated as one school among several.]</aside>
+  </section>
+
+<!-- 13 · three tools overview -->
   <section>
     <p class="kicker">Three tools</p>
     <h2 class="head">What makes shifting left possible</h2>
@@ -161,23 +208,23 @@
     <aside class="notes">TALK TRACK. Shift left is not a slogan, it needs a technical foundation. We use three tools. The Estate Scanner gives us the structure from the code. The Skill Workbench gives us the skills. The knowledge base gives us the organisational context. Together they feed the solution. Next three slides: one tool each, one minute each.</aside>
   </section>
 
-  <!-- 11 · skill workbench -->
+  <!-- 14 · skill workbench -->
   <section>
     <p class="kicker">Tool 1</p>
     <h2 class="head">Skill Workbench: share skills, not artefacts</h2>
     <svg class="scene" data-scene="skills" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">TALK TRACK. When one team generates something with an LLM and shares the result, the copy starts to drift the moment it leaves: each team edits its own version. When we share the skill instead, the instructions that produce the result, everybody gets a fresh, consistent result, and the skill gets better once for everybody. That is how we shift left: we share the way of working, not the output of one engagement. Example: the event-storming skill.</aside>
+    <aside class="notes">TALK TRACK. When one team generates something with an LLM and shares the result, the copy starts to drift the moment it leaves: each team edits its own version. When we share the skill instead, the instructions that produce the result, everybody gets a consistent result, and the skill gets better once for everybody. REAL EXAMPLES: I use skills to build and maintain the knowledge base itself, and skills to model data products from FIBO and technical artefacts. One of them is the logical-model skill: it analyses the ingestion model, proposes the logical model by a rule set with FIBO links and a confidence for each, asks at most seven leading questions, writes the mapping and verifies it. It supports a whole workflow end to end: not just a chat, and not just talking to it individually. [A real skill can be shown on this slide; ask for a clearable screenshot.] Do not quote user numbers for the workbench.</aside>
   </section>
 
-  <!-- 12 · knowledge base -->
+  <!-- 15 · knowledge base -->
   <section>
     <p class="kicker">Tool 2</p>
     <h2 class="head">Knowledge base: one context for everybody</h2>
     <svg class="scene" data-scene="kb" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">TALK TRACK. We all share the same LLM context. That means anybody can pitch in: a new colleague, a colleague from another account, a sales person who needs an answer on a Friday. The second point is cost: a small team of people can maintain the knowledge base, because the curation is shared work, not a project. Everybody reads, a few curate. Client-specific knowledge stays in the account layer; only sanitised, reusable patterns are promoted to the shared base. [P: ownership split is a proposal: the core owns the shared base as a product.]</aside>
+    <aside class="notes">TALK TRACK. We all share the same context. Anybody can pitch in: at an advisory session, colleagues loaded their own artefacts straight into it. On a bank project a colleague and I constantly exchange chat messages and quote the knowledge base with citations, which makes the collaboration much smoother. Teams of up to four or five people use it, and we run several instances in parallel. The knowledge base improves by feeding usage back into it, and by anticipating collaboration patterns and workflows and giving them end-to-end support in the skills. CONFIDENTIALITY, be honest: transcripts that go in are cleaned automatically: profanity and anything that does not belong in the context is removed. For some customers, for example the bank with an air gap, we build on our own platform and must not expose personal or critical data. We then generate code from the knowledge base using scaffolds and workarounds: we create data sets on the customer side from the described sources and generate the code from those. [Screenshot of the knowledge base: to be supplied, anonymised.]</aside>
   </section>
 
-  <!-- 13 · estate scanner -->
+  <!-- 16 · estate scanner -->
   <section>
     <p class="kicker">Tool 3</p>
     <h2 class="head">Estate Scanner: let code do the work</h2>
@@ -185,24 +232,24 @@
       <figure class="fragment" data-fragment-index="1"><img src="assets/scanner-priority.png" alt="Findings ranked by priority with the reason for each rank"><figcaption>Ranked by where it sits, with the reason</figcaption></figure>
       <figure class="fragment" data-fragment-index="2"><img src="assets/scanner-blast.png" alt="Blast radius of one finding across workloads"><figcaption>What one function could reach, read from the code</figcaption></figure>
     </div>
-    <p class="note fragment" data-fragment-index="3">The harness walks the AST and the call stack and loads exactly the code that matters.</p>
-    <aside class="notes">TALK TRACK. Public demo estate, the OpenTelemetry demo shop. Do not oversell: static scan, nothing live; if the live stack is not up, these are recorded screens, say so. The point is not security. It is where the structure comes from. We make code do its work: the harness walks the AST and the call stack and picks exactly the code that matters. That is the cleanest and most precise way to load code into an LLM context. Nobody draws the structure in a workshop, and nobody pastes files into a prompt.</aside>
+    <p class="note fragment" data-fragment-index="3">Parse once, index once. Any LLM toolchain queries it over MCP. No tokens to load.</p>
+    <aside class="notes">TALK TRACK. Public demo estate, the OpenTelemetry demo shop. Do not oversell: static scan, nothing live; if the live stack is not up, these are recorded screens, say so. This one is a security view, but that is not what we mainly use the scanner for. Mainly it serves domain-driven design, strangling and migration planning. The economics are the point: loading it costs no tokens. Parsing code takes a few hours, writing a plugin takes a few hours, and the scanner has a built-in MCP interface, an index and a vector store, so it is immediately available to any toolchain that is based on a language model. The harness walks the AST and the call stack and picks exactly the code that matters: the cleanest and most precise way to load code into an LLM context.</aside>
   </section>
 
-  <!-- 14 · example: event storming -->
+  <!-- 17 · example -->
   <section>
     <p class="kicker">Together</p>
-    <h2 class="head">Example: event storming without the workshop</h2>
+    <h2 class="head">Example: carving up a legacy estate</h2>
     <div class="stack">
-      <p class="fragment" data-fragment-index="1">Not a virtual event storming that ends in delivering prompt results.</p>
-      <p class="fragment" data-fragment-index="2">The <b>structure</b> of the application landscape comes from the Estate Scanner.</p>
-      <p class="fragment" data-fragment-index="3">The <b>skill</b> to run the event storming comes from the Skill Workbench.</p>
-      <p class="fragment" data-fragment-index="4">The <b>organisational context</b> comes from the knowledge base.</p>
+      <p class="fragment" data-fragment-index="1">Not a workshop that draws the estate on a whiteboard.</p>
+      <p class="fragment" data-fragment-index="2">The <b>structure</b> of the landscape comes from the Estate Scanner.</p>
+      <p class="fragment" data-fragment-index="3">The <b>method</b> comes from a shared skill.</p>
+      <p class="fragment" data-fragment-index="4">The <b>context</b>: who owns what, and why, comes from the knowledge base.</p>
     </div>
-    <aside class="notes">TALK TRACK. How the three tools work together on one concrete job. The usual way: run a virtual event storming with the customer and hand over the prompt results. Our way: the scanner supplies the structure of the landscape, the skill supplies the method, the knowledge base supplies who owns what and why. The workshop then starts from a real picture, not a blank board. This is shifting left in one example.</aside>
+    <aside class="notes">TALK TRACK. How the three tools work together on one job: domain-driven decomposition, strangling and migration planning. The scanner supplies the structure of the landscape from the code, a skill supplies the method, the knowledge base supplies who owns what and why. The planning session then starts from a real picture, not a blank board. [Check wording with Stefan: the scanner is not used for event storming.]</aside>
   </section>
 
-  <!-- 15 · disruptive times: work mode -->
+  <!-- 18 · work mode -->
   <section>
     <p class="kicker">Disruptive times</p>
     <h2 class="head">In uncertain times, shift the work mode</h2>
@@ -211,35 +258,35 @@
       <p class="no fragment" data-fragment-index="2">Not ad-hoc team building.</p>
       <p class="yes fragment" data-fragment-index="3">Working in tribes.</p>
     </div>
-    <aside class="notes">TALK TRACK. Everything so far was about tools. Tools alone do not do it. When the environment is uncertain, we should not optimise globally for utilisation, because that creates interchangeable people and teams that know nothing. And we should not build a new team for every project, because every new team renegotiates the context. The alternative is a tribe: a stable group that keeps its context, improves a shared toolchain and works on overlapping engagements with high confidence. A bonus: a tribe keeps people together while utilisation varies, which is the question your finance colleagues will ask. Avoid the words 'fixed teams' and 'rotating teams'.</aside>
+    <aside class="notes">TALK TRACK. Everything so far was about tools. Tools alone do not do it. When the environment is uncertain, we should not optimise globally for utilisation, because that creates interchangeable people and teams that know nothing. And we should not build a new team for every project, because every new team renegotiates the context. The alternative is a tribe: a stable group that keeps its context, improves a shared toolchain and works on overlapping engagements with high confidence. Be honest on stage: no tribe exists today. This is my task for 2027, to start building tribes around the verticals in Central Europe.</aside>
   </section>
 
-  <!-- 16 · tribes -->
+  <!-- 19 · tribes -->
   <section>
-    <p class="kicker">Tribes</p>
+    <p class="kicker">Tribes · the plan for 2027</p>
     <h2 class="head">Stable anchors, a mobile core, one toolchain</h2>
     <svg class="scene" data-scene="agency" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">TALK TRACK. What a tribe looks like. The anchors stay in their domain: they hold the customer relationship and the domain knowledge. The mobile core moves between engagements and brings what it learned. Every visit leaves the shared toolchain a bit stronger: that is the thick yellow line growing. Small teams, overlapping projects. Who pays: the account manager owns the anchor commitment; the core owns the shared base as a product. [P: Stefan's proposal, to confirm.]</aside>
+    <aside class="notes">TALK TRACK. What a tribe looks like. The anchors stay in their domain: they hold the customer relationship and the domain knowledge. The mobile core moves between engagements and brings what it learned. Every visit leaves the shared toolchain a bit stronger. WHO PAYS: the anchor is a hard sell. Ideally the account pays for the anchor, who works at about 50 per cent on projects. There are several ways: a colleague paid by the account to do pre-sales; or, as I do, work in fixed-price projects and try to generate additional revenue there. Our job as FDEs is to make the compromises available. In addition, EPAM pays for unbooked time and I use that time for pre-sales, so we are not asking for additional money. SMALL PROOF: on a bank engagement I work with two developers around generated artefacts, and it works very well. We work only at knowledge-base level and the generated code is on spot; we never needed more than one attempt to fix a bug or implement something new. WHERE IT FAILS: when teams do not gel and stick to the old world. [P: Stefan's experience; no data.] [Check: what exactly is meant by 'unbooked time'.]</aside>
   </section>
 
-  <!-- 17 · handover -->
+  <!-- 20 · team grows -->
   <section>
-    <p class="kicker">Handover</p>
-    <h2 class="head">From “here is the SOW” to working together</h2>
-    <svg class="scene" data-scene="handover" viewBox="0 0 1280 540"></svg>
-    <aside class="notes">TALK TRACK. Handover does not disappear, it changes. Not 'here is the SOW, now I leave'. The core works alongside the customer and the anchors. The overlap is longer and more intensive, because FDEs gather more insight in shorter time and the customer's trust grows. This is also the answer to 'that is not forward deployed'.</aside>
+    <p class="kicker">Delivery</p>
+    <h2 class="head">The team grows around the delivery</h2>
+    <svg class="scene" data-scene="growth" viewBox="0 0 1280 540"></svg>
+    <aside class="notes">TALK TRACK. This is not a handover. We do not hand over to a delivery organisation and then kick off delivery. Delivery starts before the sale starts. We grow the team as we iterate, and iterate, and iterate: a mock in the first meeting, a prototype in the second, a solution in the third. Each step brings more people in. This is also the way to answer the question of what happens after the sale: nothing breaks, because the team that built the first mock is still in the room. [Do not claim that a handover process exists or works today.]</aside>
   </section>
 
-  <!-- 18 · close -->
+  <!-- 21 · close -->
   <section>
     <p class="kicker">The bet</p>
     <h2 class="head">Engagements become smaller and faster</h2>
     <div class="stack">
       <p class="fragment" data-fragment-index="1">If we are wrong, <b>you will see it here first</b>: teams that still arrive with decks keep winning.</p>
-      <p class="fragment" data-fragment-index="2">On Monday: <b>pick one thing your team keeps re-explaining</b>, and put it where everybody can use it.</p>
+      <p class="fragment" data-fragment-index="2">On Monday, look at every artefact you are building. <b>Pick one, and instead of building it, provide the skills, the context and the runtime</b> so somebody else can generate it without you.</p>
       <p class="small fragment" data-fragment-index="3">Stefan Siprell · EPAM</p>
     </div>
-    <aside class="notes">Falsifiable on purpose. Then questions. Plan B for the Q&A if nobody asks: show the knowledge-base idea in one example, or ask the room which context they re-explain most.</aside>
+    <aside class="notes">Falsifiable on purpose. Monday's question is: shift left. Look at every artefact you are building this week, and ask whether you could provide the skills, the context and the runtime so that somebody else can generate it on their own, without your involvement. Then questions. Plan B for the Q&A if nobody asks: show the knowledge-base idea in one example, or ask the room which context they re-explain most. If asked who pays: unbooked time and the account, see slide 19. If asked for data: there is none; these are stories.</aside>
   </section>
 
 </div></div>
@@ -506,38 +553,28 @@ async function sceneAgency(S) {
   await Promise.all([S.tw(core, "x", 640, 1200, ease.inOut), S.tw(core, "y", 330, 1200, ease.inOut)]);
 }
 
-async function sceneHandover(S) {
-  const cx0 = 330, cx1 = 900, CYm = 270;
-  const clipId = "lensclip";
-  const cp = el("clipPath", { id: clipId }, S.defs); el("circle", { cx: cx1, cy: CYm, r: 130 }, cp);
-  const team = node(S, "circle", 130, { x: cx1, y: CYm, amp: 0, still: true, fill: "rgba(255,255,255,.88)" });
-  const core = node(S, "circle", 90, { x: cx0, y: CYm, amp: 3, fill: "rgba(255,255,255,.88)" });
-  const lens = node(S, "circle", 90, { x: cx0, y: CYm, amp: 3, fill: "#ffc83d", layer: S.front, clip: clipId, s: 1, o: 0 });
-  lens.ph = core.ph; lens.f = core.f;
-  S.ents = S.ents.filter(e => e !== lens);
-  S.ents.push({ update(t) { lens.x = core.x; lens.y = core.y; lens.update(t); } });
-  const coreL = label(S, cx0, 0, "Core", "big"); coreL.el.style.fill = "#0f2d6b"; coreL.follow = core; coreL.fdy = 8;
-  const teamL = label(S, cx1 + 40, CYm + 8, "Customer", "big"); teamL.el.style.fill = "#0f2d6b";
-  const phase = label(S, 640, 470, "", "lbl");
-  const sow = node(S, "tri", 22, { x: cx0 + 110, y: CYm, amp: 0, still: true, fill: "var(--accent)" });
+async function sceneGrowth(S) {
+  const X = [250, 640, 1030], Y = 235, R = [40, 62, 86], T = [2, 5, 8];
+  const names = ["Mock", "Prototype", "Solution"], when = ["First meeting", "Second meeting", "Third meeting"];
+  const cores = X.map((x, i) => node(S, "circle", R[i], { x, y: Y, amp: 3, still: true }));
+  const nl = names.map((n, i) => label(S, X[i], Y + R[i] + 100, n, "big"));
+  const wl = when.map((n, i) => label(S, X[i], Y + R[i] + 130, n, "sub"));
+  const foot = label(S, 640, 508, "Delivery starts before the sale. The team grows as we iterate.", "sub");
+  const arrows = [0, 1].map(i => band(S, X[i] + R[i] + 100, Y, X[i + 1] - R[i + 1] - 100, Y, { w: 3 }));
   await S.wait(300);
-  popIn(S, core, 800); await S.wait(200); popIn(S, team, 800); showL(S, coreL, 500); showL(S, teamL, 500);
-  await S.wait(900);
-  // old: throw it over the wall and leave
-  phase.set("Hand over the SOW. Leave."); showL(S, phase, 600);
-  sow.o = 1; sow.s = 1;
-  const prog = { t: 0 }; S.add({ update() { sow.x = lerp(cx0 + 110, cx1 - 130, prog.t); sow.y = CYm - 100 * Math.sin(Math.PI * prog.t); } });
-  await S.tw(prog, "t", 1, 1300, ease.inOut);
-  S.tw(sow, "o", 0, 400);
-  await Promise.all([S.tw(core, "x", 120, 1800, ease.in), S.tw(core, "o", .15, 1800, ease.in), hideL(S, coreL, 800)]);
-  await S.wait(700);
-  // new: come back and stay, the overlap grows
-  hideL(S, phase, 400); await S.wait(450);
-  phase.set("Work together. The overlap is the product."); showL(S, phase, 600);
-  core.o = 1; showL(S, coreL, 700);
-  await S.tw(core, "x", 700, 2200, ease.inOut);
-  lens.o = 1; S.tw(lens, "o", 1, 600);
-  await S.tw(core, "x", 780, 1600, ease.inOut);
+  for (let i = 0; i < 3; i++) {
+    popIn(S, cores[i], 800); showL(S, nl[i], 500); showL(S, wl[i], 500);
+    const team = Array.from({ length: T[i] }, (_, j) => {
+      const ang = -Math.PI / 2 + j * 2 * Math.PI / T[i] + i * .4, rr = R[i] + 52;
+      return node(S, "circle", 11, { x: X[i] + rr * Math.cos(ang), y: Y + rr * .85 * Math.sin(ang), amp: 6, fill: "var(--accent)" });
+    });
+    team.forEach((t, j) => popIn(S, t, 600, 300 + j * 110));
+    await S.wait(900 + T[i] * 110);
+    const ls = team.map(t => link(S, t, cores[i], { color: "rgba(255,200,61,.7)", w: 1.5, bend: .06 }));
+    await Promise.all(ls.map((l, j) => S.tw(l, "r", 1, 500, ease.out, j * 60)));
+    if (i < 2) { await S.tw(arrows[i], "r", 1, 900, ease.inOut); await S.wait(300); }
+  }
+  showL(S, foot, 800);
 }
 
 async function sceneTitle(S) {
@@ -588,6 +625,7 @@ async function sceneCrowd(S) {
   const hex = node(S, "hex", 52, { x: 640, y: cy, amp: 4, fill: "var(--accent)" });
   const hexL = label(S, 640, cy + 90, "The same LLM", "lbl");
   const note = label(S, 640, 506, "Scale stopped being the difference.", "big");
+  const quote = label(S, 640, 70, "“Why should we pay you to prompt a language model?”", "sub"); quote.el.style.fontStyle = "italic"; quote.el.style.fontSize = "24px";
   await S.wait(300);
   L.forEach((n, i) => popIn(S, n, 500, i * 18, .85));
   await S.wait(1100); showL(S, l1, 500); showL(S, l1b, 500);
@@ -599,7 +637,9 @@ async function sceneCrowd(S) {
   S.tw(a, "r", 1, 900, ease.inOut); await S.tw(b, "r", 1, 900, ease.inOut);
   await S.wait(500);
   X.forEach((n, i) => popIn(S, n, 500, i * 40, 1));
-  await S.wait(2400);
+  await S.wait(1600);
+  showL(S, quote, 700);
+  await S.wait(1800);
   showL(S, note, 700);
 }
 
@@ -612,6 +652,7 @@ async function sceneSkills(S) {
   const teams = Array.from({ length: 5 }, (_, i) => node(S, "circle", 20, { x: 790 + i * 80, y: 380, amp: 5 }));
   const outs = teams.map(t => node(S, "square", 12, { x: t.x, y: 440, amp: 3, fill: "var(--accent)" }));
   const n1 = label(S, 330, 500, "Each copy drifts apart.", "sub"), n2 = label(S, 950, 500, "Improved once, used by everybody.", "sub");
+  const real = label(S, 950, 232, "e.g. logical-model: FIBO links, confidence, max. 7 questions", "sub"); real.el.style.fontSize = "16px";
   showL(S, t1, 500); showL(S, t2, 500);
   await S.tw(div, "r", 1, 800, ease.inOut);
   await Promise.all([popIn(S, src, 800), popIn(S, skill, 800)]);
@@ -628,7 +669,7 @@ async function sceneSkills(S) {
     S.tw(c, "x", 150 + i * 90, 1400, ease.inOut, i * 100), S.tw(c, "y", 300 + (i % 2 ? 70 : -10), 1400, ease.inOut, i * 100),
     S.tw(c, "o", .45 + (i % 3) * .1, 1400, ease.inOut, i * 100)])));
   copies.forEach((c, i) => { c.amp = 9 + i * 2; });
-  showL(S, n1, 700); showL(S, n2, 700);
+  showL(S, n1, 700); showL(S, n2, 700); showL(S, real, 700);
 }
 
 async function sceneKb(S) {
@@ -637,8 +678,8 @@ async function sceneKb(S) {
   const kbL = label(S, cx, cy + 9, "KB", "big"); kbL.el.style.fill = "#0f2d6b";
   const readers = Array.from({ length: 9 }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 9; return node(S, "circle", 16, { x: cx + 330 * Math.cos(a), y: cy + 190 * Math.sin(a), amp: 8 }); });
   const cur = Array.from({ length: 3 }, (_, i) => { const a = Math.PI / 2 + (i - 1) * .9; return node(S, "circle", 20, { x: cx + 140 * Math.cos(a) * 1.3, y: cy + 140 * Math.sin(a), amp: 4, fill: "var(--accent)" }); });
-  const n1 = label(S, 330, 505, "Anybody can pitch in.", "sub");
-  const n2 = label(S, 950, 505, "A small team keeps it true.", "sub"); n2.el.style.fill = "#ffc83d";
+  const n1 = label(S, 330, 505, "Anybody can pitch in with their artefacts.", "sub");
+  const n2 = label(S, 950, 505, "Teams of 4–5, several instances in parallel.", "sub"); n2.el.style.fill = "#ffc83d";
   await S.wait(300);
   await popIn(S, kb, 900); showL(S, kbL, 400);
   readers.forEach((r, i) => popIn(S, r, 600, i * 100));
@@ -654,7 +695,7 @@ async function sceneKb(S) {
   showL(S, n2, 700);
 }
 
-const SCENES = { individual: sceneIndividual, crowd: sceneCrowd, skills: sceneSkills, kb: sceneKb, title: sceneTitle, lanes: sceneLanes, blur: sceneBlur, foundation: sceneFoundation, agency: sceneAgency, handover: sceneHandover };
+const SCENES = { individual: sceneIndividual, crowd: sceneCrowd, skills: sceneSkills, kb: sceneKb, title: sceneTitle, lanes: sceneLanes, blur: sceneBlur, foundation: sceneFoundation, agency: sceneAgency, growth: sceneGrowth };
 let current = null;
 function startFor(slide) {
   if (current) { current.stop(); active.delete(current); current = null; }
